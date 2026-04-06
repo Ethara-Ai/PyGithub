@@ -63,9 +63,7 @@ class AdvisoryCreditDetailed(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._state: Attribute[str] = NotSet
-        self._type: Attribute[str] = NotSet
-        self._user: Attribute[github.NamedUser.NamedUser] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__(
@@ -80,26 +78,21 @@ class AdvisoryCreditDetailed(NonCompletableGithubObject):
         """
         :type: string
         """
-        return self._state.value
+        pass
 
     @property
     def type(self) -> str:
         """
         :type: string
         """
-        return self._type.value
+        pass
 
     @property
     def user(self) -> github.NamedUser.NamedUser:
         """
         :type: :class:`github.NamedUser.NamedUser`
         """
-        return self._user.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "state" in attributes:  # pragma no branch
-            self._state = self._makeStringAttribute(attributes["state"])
-        if "type" in attributes:  # pragma no branch
-            self._type = self._makeStringAttribute(attributes["type"])
-        if "user" in attributes:  # pragma no branch
-            self._user = self._makeClassAttribute(github.NamedUser.NamedUser, attributes["user"])
+        pass

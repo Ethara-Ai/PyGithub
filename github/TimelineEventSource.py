@@ -59,22 +59,18 @@ class TimelineEventSource(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._issue: Attribute[Issue] = NotSet
-        self._type: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"type": self._type.value})
 
     @property
     def issue(self) -> Issue:
-        return self._issue.value
+        pass
 
     @property
     def type(self) -> str:
-        return self._type.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "issue" in attributes:  # pragma no branch
-            self._issue = self._makeClassAttribute(github.Issue.Issue, attributes["issue"])
-        if "type" in attributes:  # pragma no branch
-            self._type = self._makeStringAttribute(attributes["type"])
+        pass

@@ -49,26 +49,15 @@ class DependabotAlertAdvisory(AdvisoryBase):
     """
 
     def _initAttributes(self) -> None:
-        super()._initAttributes()
-        self._references: Attribute[list[dict]] = NotSet
-        self._vulnerabilities: Attribute[list[DependabotAlertVulnerability]] = NotSet
+        pass
 
     @property
     def references(self) -> list[dict]:
-        return self._references.value
+        pass
 
     @property
     def vulnerabilities(self) -> list[DependabotAlertVulnerability]:
-        return self._vulnerabilities.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "references" in attributes:
-            self._references = self._makeListOfDictsAttribute(
-                attributes["references"],
-            )
-        if "vulnerabilities" in attributes:
-            self._vulnerabilities = self._makeListOfClassesAttribute(
-                github.DependabotAlertVulnerability.DependabotAlertVulnerability,
-                attributes["vulnerabilities"],
-            )
-        super()._useAttributes(attributes)
+        pass

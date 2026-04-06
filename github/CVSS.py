@@ -57,26 +57,19 @@ class CVSS(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._score: Attribute[Decimal] = NotSet
-        self._vector_string: Attribute[str] = NotSet
-        self._version: Attribute[Decimal] = NotSet
+        pass
 
     @property
     def score(self) -> Decimal:
-        return self._score.value
+        pass
 
     @property
     def vector_string(self) -> str:
-        return self._vector_string.value
+        pass
 
     @property
     def version(self) -> Decimal:
         return self._version.value
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "score" in attributes and attributes["score"] is not None:  # pragma no branch
-            # ensure string so we don't have all the float extra nonsense
-            self._score = self._makeDecimalAttribute(Decimal(str(attributes["score"])))
-        if "vector_string" in attributes and attributes["vector_string"] is not None:  # pragma no branch
-            self._vector_string = self._makeStringAttribute(attributes["vector_string"])
-            self._version = self._makeDecimalAttribute(Decimal(self.vector_string.split(":")[1].split("/")[0]))
+        pass

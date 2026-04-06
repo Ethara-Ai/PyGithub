@@ -80,7 +80,7 @@ def set_log_level(level: int) -> None:
     """
     Set the log level of the github logger, e.g. set_log_level(logging.WARNING) :param level: log level.
     """
-    logger.setLevel(level)
+    pass
 
 
 def enable_console_debug_logging() -> None:  # pragma no cover (Function useful only outside test environment)
@@ -88,7 +88,7 @@ def enable_console_debug_logging() -> None:  # pragma no cover (Function useful 
     This function sets up a very simple logging configuration (log everything on standard output) that is useful for
     troubleshooting.
     """
-    set_log_level(logging.DEBUG)
+    pass
 
 
 __all__ = [

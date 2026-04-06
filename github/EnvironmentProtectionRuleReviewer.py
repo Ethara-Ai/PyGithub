@@ -62,27 +62,21 @@ class EnvironmentProtectionRuleReviewer(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._reviewer: Attribute[github.NamedUser.NamedUser | github.Team.Team] = NotSet
-        self._type: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"type": self._type.value})
 
     @property
     def reviewer(self) -> NamedUser | Team:
-        return self._reviewer.value
+        pass
 
     @property
     def type(self) -> str:
-        return self._type.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "reviewer" in attributes:  # pragma no branch
-            self._reviewer = self._makeUnionClassAttributeFromTypeKeyAndValueKey(
-                "type", "reviewer", None, attributes, (github.NamedUser.NamedUser, "User"), (github.Team.Team, "Team")
-            )
-        if "type" in attributes:  # pragma no branch
-            self._type = self._makeStringAttribute(attributes["type"])
+        pass
 
 
 class ReviewerParams:
@@ -97,7 +91,4 @@ class ReviewerParams:
         self.id = id_
 
     def _asdict(self) -> dict:
-        return {
-            "type": self.type,
-            "id": self.id,
-        }
+        pass

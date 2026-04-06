@@ -69,107 +69,71 @@ class Enterprise(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._avatar_url: Attribute[str] = NotSet
-        self._created_at: Attribute[datetime] = NotSet
-        self._description: Attribute[str] = NotSet
-        self._html_url: Attribute[str] = NotSet
-        self._id: Attribute[int] = NotSet
-        self._name: Attribute[str] = NotSet
-        self._node_id: Attribute[str] = NotSet
-        self._slug: Attribute[str] = NotSet
-        self._updated_at: Attribute[datetime] = NotSet
-        self._url: Attribute[str] = NotSet
-        self._website_url: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"slug": self._slug.value})
 
     @property
     def avatar_url(self) -> str:
-        return self._avatar_url.value
+        pass
 
     @property
     def created_at(self) -> datetime:
-        return self._created_at.value
+        pass
 
     @property
     def description(self) -> str:
-        return self._description.value
+        pass
 
     @property
     @deprecated("Use slug instead")
     def enterprise(self) -> str:
         # alias for slug
-        return self._slug.value
+        pass
 
     @property
     def html_url(self) -> str:
-        return self._html_url.value
+        pass
 
     @property
     def id(self) -> int:
-        return self._id.value
+        pass
 
     @property
     def name(self) -> str:
-        return self._name.value
+        pass
 
     @property
     def node_id(self) -> str:
-        return self._node_id.value
+        pass
 
     @property
     def slug(self) -> str:
-        return self._slug.value
+        pass
 
     @property
     def updated_at(self) -> datetime:
-        return self._updated_at.value
+        pass
 
     @property
     def url(self) -> str:
-        if is_undefined(self._url) and is_defined(self._slug):
-            self._url = self._makeStringAttribute(f"/enterprises/{self.slug}")
-        return self._url.value
+        pass
 
     @property
     def website_url(self) -> str:
-        return self._website_url.value
+        pass
 
     @staticmethod
     def from_slug(requester: Requester, slug: str) -> Enterprise:
-        return github.Enterprise.Enterprise(requester, {}, {"slug": slug})
+        pass
 
     def get_consumed_licenses(self, *, licence_users_per_page: int | None = None) -> EnterpriseConsumedLicenses:
         """
         :calls: `GET /enterprises/{enterprise}/consumed-licenses <https://docs.github.com/en/enterprise-cloud@latest/rest/enterprise-admin/license#list-enterprise-consumed-licenses>`_
         :param licence_users_per_page: int Number of users retrieved with the licences. Iterating over users property will fetch pages of this size. The default page size is 30, the maximum is 100.
         """
-        # licence_users_per_page asserted in EnterpriseConsumedLicenses(CompletableGithubObjectWithPaginatedProperty)
-        return github.EnterpriseConsumedLicenses.EnterpriseConsumedLicenses(
-            self._requester, url=self.url + "/consumed-licenses", per_page=licence_users_per_page
-        )
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "avatar_url" in attributes:  # pragma no branch
-            self._avatar_url = self._makeStringAttribute(attributes["avatar_url"])
-        if "created_at" in attributes:  # pragma no branch
-            self._created_at = self._makeDatetimeAttribute(attributes["created_at"])
-        if "description" in attributes:  # pragma no branch
-            self._description = self._makeStringAttribute(attributes["description"])
-        if "html_url" in attributes:  # pragma no branch
-            self._html_url = self._makeStringAttribute(attributes["html_url"])
-        if "id" in attributes:  # pragma no branch
-            self._id = self._makeIntAttribute(attributes["id"])
-        if "name" in attributes:  # pragma no branch
-            self._name = self._makeStringAttribute(attributes["name"])
-        if "node_id" in attributes:  # pragma no branch
-            self._node_id = self._makeStringAttribute(attributes["node_id"])
-        if "slug" in attributes:  # pragma no branch
-            self._slug = self._makeStringAttribute(attributes["slug"])
-        if "updated_at" in attributes:  # pragma no branch
-            self._updated_at = self._makeDatetimeAttribute(attributes["updated_at"])
-        if "url" in attributes:  # pragma no branch
-            self._url = self._makeStringAttribute(attributes["url"])
-        if "website_url" in attributes:  # pragma no branch
-            self._website_url = self._makeStringAttribute(attributes["website_url"])
+        pass

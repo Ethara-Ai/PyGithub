@@ -61,25 +61,21 @@ class Check(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._app_id: Attribute[int] = NotSet
-        self._context: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"app_id": self._app_id.value, "context": self._context.value})
 
     @property
     def app_id(self) -> int:
-        return self._app_id.value
+        pass
 
     @property
     def context(self) -> str:
-        return self._context.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "app_id" in attributes:  # pragma no branch
-            self._app_id = self._makeIntAttribute(attributes["app_id"])
-        if "context" in attributes:  # pragma no branch
-            self._context = self._makeStringAttribute(attributes["context"])
+        pass
 
 
 class RequiredStatusChecks(CompletableGithubObject):
@@ -97,56 +93,34 @@ class RequiredStatusChecks(CompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._checks: Attribute[list[Check]] = NotSet
-        self._contexts: Attribute[list[str]] = NotSet
-        self._contexts_url: Attribute[str] = NotSet
-        self._enforcement_level: Attribute[str] = NotSet
-        self._strict: Attribute[bool] = NotSet
-        self._url: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"strict": self._strict.value, "url": self._url.value})
 
     @property
     def checks(self) -> list[Check]:
-        self._completeIfNotSet(self._checks)
-        return self._checks.value
+        pass
 
     @property
     def contexts(self) -> list[str]:
-        self._completeIfNotSet(self._contexts)
-        return self._contexts.value
+        pass
 
     @property
     def contexts_url(self) -> str:
-        self._completeIfNotSet(self._contexts_url)
-        return self._contexts_url.value
+        pass
 
     @property
     def enforcement_level(self) -> str:
-        self._completeIfNotSet(self._enforcement_level)
-        return self._enforcement_level.value
+        pass
 
     @property
     def strict(self) -> bool:
-        self._completeIfNotSet(self._strict)
-        return self._strict.value
+        pass
 
     @property
     def url(self) -> str:
-        self._completeIfNotSet(self._url)
-        return self._url.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "checks" in attributes:  # pragma no branch
-            self._checks = self._makeListOfClassesAttribute(Check, attributes["checks"])
-        if "contexts" in attributes:  # pragma no branch
-            self._contexts = self._makeListOfStringsAttribute(attributes["contexts"])
-        if "contexts_url" in attributes:  # pragma no branch
-            self._contexts_url = self._makeStringAttribute(attributes["contexts_url"])
-        if "enforcement_level" in attributes:  # pragma no branch
-            self._enforcement_level = self._makeStringAttribute(attributes["enforcement_level"])
-        if "strict" in attributes:  # pragma no branch
-            self._strict = self._makeBoolAttribute(attributes["strict"])
-        if "url" in attributes:  # pragma no branch
-            self._url = self._makeStringAttribute(attributes["url"])
+        pass

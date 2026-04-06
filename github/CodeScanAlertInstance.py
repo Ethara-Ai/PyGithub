@@ -51,83 +51,50 @@ class CodeScanAlertInstance(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._analysis_key: Attribute[str] = NotSet
-        self._category: Attribute[str] = NotSet
-        self._classifications: Attribute[list[str]] = NotSet
-        self._commit_sha: Attribute[str] = NotSet
-        self._environment: Attribute[str] = NotSet
-        self._html_url: Attribute[str] = NotSet
-        self._location: Attribute[CodeScanAlertInstanceLocation] = NotSet
-        self._message: Attribute[dict[str, Any]] = NotSet
-        self._ref: Attribute[str] = NotSet
-        self._state: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"ref": self.ref, "analysis_key": self.analysis_key})
 
     @property
     def analysis_key(self) -> str:
-        return self._analysis_key.value
+        pass
 
     @property
     def category(self) -> str:
-        return self._category.value
+        pass
 
     @property
     def classifications(self) -> list[str]:
-        return self._classifications.value
+        pass
 
     @property
     def commit_sha(self) -> str:
-        return self._commit_sha.value
+        pass
 
     @property
     def environment(self) -> str:
-        return self._environment.value
+        pass
 
     @property
     def html_url(self) -> str:
-        return self._html_url.value
+        pass
 
     @property
     def location(self) -> CodeScanAlertInstanceLocation:
-        return self._location.value
+        pass
 
     @property
     def message(self) -> dict[str, Any]:
-        return self._message.value
+        pass
 
     @property
     def ref(self) -> str:
-        return self._ref.value
+        pass
 
     @property
     def state(self) -> str:
-        return self._state.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "analysis_key" in attributes:  # pragma no branch
-            self._analysis_key = self._makeStringAttribute(attributes["analysis_key"])
-        if "category" in attributes:  # pragma no branch
-            self._category = self._makeStringAttribute(attributes["category"])
-        if "classifications" in attributes:  # pragma no branch
-            self._classifications = self._makeListOfStringsAttribute(attributes["classifications"])
-        if "commit_sha" in attributes:  # pragma no branch
-            self._commit_sha = self._makeStringAttribute(attributes["commit_sha"])
-        if "environment" in attributes:  # pragma no branch
-            self._environment = self._makeStringAttribute(attributes["environment"])
-        if "environment" in attributes:  # pragma no branch
-            self._environment = self._makeStringAttribute(attributes["environment"])
-        if "html_url" in attributes:  # pragma no branch
-            self._html_url = self._makeStringAttribute(attributes["html_url"])
-        if "location" in attributes:  # pragma no branch
-            self._location = self._makeClassAttribute(
-                github.CodeScanAlertInstanceLocation.CodeScanAlertInstanceLocation,
-                attributes["location"],
-            )
-        if "message" in attributes:  # pragma no branch
-            self._message = self._makeDictAttribute(attributes["message"])
-        if "ref" in attributes:  # pragma no branch
-            self._ref = self._makeStringAttribute(attributes["ref"])
-        if "state" in attributes:  # pragma no branch
-            self._state = self._makeStringAttribute(attributes["state"])
+        pass

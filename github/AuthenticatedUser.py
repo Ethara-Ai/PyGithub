@@ -158,307 +158,212 @@ class AuthenticatedUser(CompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._avatar_url: Attribute[str] = NotSet
-        self._bio: Attribute[str] = NotSet
-        self._blog: Attribute[str] = NotSet
-        self._business_plus: Attribute[bool] = NotSet
-        self._collaborators: Attribute[int] = NotSet
-        self._company: Attribute[str] = NotSet
-        self._created_at: Attribute[datetime] = NotSet
-        self._disk_usage: Attribute[int] = NotSet
-        self._email: Attribute[str] = NotSet
-        self._events_url: Attribute[str] = NotSet
-        self._followers: Attribute[int] = NotSet
-        self._followers_url: Attribute[str] = NotSet
-        self._following: Attribute[int] = NotSet
-        self._following_url: Attribute[str] = NotSet
-        self._gists_url: Attribute[str] = NotSet
-        self._gravatar_id: Attribute[str] = NotSet
-        self._hireable: Attribute[bool] = NotSet
-        self._html_url: Attribute[str] = NotSet
-        self._id: Attribute[int] = NotSet
-        self._ldap_dn: Attribute[str] = NotSet
-        self._location: Attribute[str] = NotSet
-        self._login: Attribute[str] = NotSet
-        self._name: Attribute[str] = NotSet
-        self._node_id: Attribute[str] = NotSet
-        self._notification_email: Attribute[str] = NotSet
-        self._organizations_url: Attribute[str] = NotSet
-        self._owned_private_repos: Attribute[int] = NotSet
-        self._plan: Attribute[github.Plan.Plan] = NotSet
-        self._private_gists: Attribute[int] = NotSet
-        self._public_gists: Attribute[int] = NotSet
-        self._public_repos: Attribute[int] = NotSet
-        self._received_events_url: Attribute[str] = NotSet
-        self._repos_url: Attribute[str] = NotSet
-        self._site_admin: Attribute[bool] = NotSet
-        self._starred_url: Attribute[str] = NotSet
-        self._subscriptions_url: Attribute[str] = NotSet
-        self._total_private_repos: Attribute[int] = NotSet
-        self._twitter_username: Attribute[str] = NotSet
-        self._two_factor_authentication: Attribute[bool] = NotSet
-        self._type: Attribute[str] = NotSet
-        self._updated_at: Attribute[datetime] = NotSet
-        self._url: Attribute[str] = NotSet
-        self._user_view_type: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"login": self._login.value})
 
     @property
     def avatar_url(self) -> str:
-        self._completeIfNotSet(self._avatar_url)
-        return self._avatar_url.value
+        pass
 
     @property
     def bio(self) -> str:
-        self._completeIfNotSet(self._bio)
-        return self._bio.value
+        pass
 
     @property
     def blog(self) -> str:
-        self._completeIfNotSet(self._blog)
-        return self._blog.value
+        pass
 
     @property
     def business_plus(self) -> bool:
-        self._completeIfNotSet(self._business_plus)
-        return self._business_plus.value
+        pass
 
     @property
     def collaborators(self) -> int:
-        self._completeIfNotSet(self._collaborators)
-        return self._collaborators.value
+        pass
 
     @property
     def company(self) -> str:
-        self._completeIfNotSet(self._company)
-        return self._company.value
+        pass
 
     @property
     def created_at(self) -> datetime:
-        self._completeIfNotSet(self._created_at)
-        return self._created_at.value
+        pass
 
     @property
     def disk_usage(self) -> int:
-        self._completeIfNotSet(self._disk_usage)
-        return self._disk_usage.value
+        pass
 
     @property
     def email(self) -> str:
-        self._completeIfNotSet(self._email)
-        return self._email.value
+        pass
 
     @property
     def events_url(self) -> str:
-        self._completeIfNotSet(self._events_url)
-        return self._events_url.value
+        pass
 
     @property
     def followers(self) -> int:
-        self._completeIfNotSet(self._followers)
-        return self._followers.value
+        pass
 
     @property
     def followers_url(self) -> str:
-        self._completeIfNotSet(self._followers_url)
-        return self._followers_url.value
+        pass
 
     @property
     def following(self) -> int:
-        self._completeIfNotSet(self._following)
-        return self._following.value
+        pass
 
     @property
     def following_url(self) -> str:
-        self._completeIfNotSet(self._following_url)
-        return self._following_url.value
+        pass
 
     @property
     def gists_url(self) -> str:
-        self._completeIfNotSet(self._gists_url)
-        return self._gists_url.value
+        pass
 
     @property
     def gravatar_id(self) -> str:
-        self._completeIfNotSet(self._gravatar_id)
-        return self._gravatar_id.value
+        pass
 
     @property
     def hireable(self) -> bool:
-        self._completeIfNotSet(self._hireable)
-        return self._hireable.value
+        pass
 
     @property
     def html_url(self) -> str:
-        self._completeIfNotSet(self._html_url)
-        return self._html_url.value
+        pass
 
     @property
     def id(self) -> int:
-        self._completeIfNotSet(self._id)
-        return self._id.value
+        pass
 
     @property
     def ldap_dn(self) -> str:
-        self._completeIfNotSet(self._ldap_dn)
-        return self._ldap_dn.value
+        pass
 
     @property
     def location(self) -> str:
-        self._completeIfNotSet(self._location)
-        return self._location.value
+        pass
 
     @property
     def login(self) -> str:
-        self._completeIfNotSet(self._login)
-        return self._login.value
+        pass
 
     @property
     def name(self) -> str:
-        self._completeIfNotSet(self._name)
-        return self._name.value
+        pass
 
     @property
     def node_id(self) -> str:
-        self._completeIfNotSet(self._node_id)
-        return self._node_id.value
+        pass
 
     @property
     def notification_email(self) -> str:
-        self._completeIfNotSet(self._notification_email)
-        return self._notification_email.value
+        pass
 
     @property
     def organizations_url(self) -> str:
-        self._completeIfNotSet(self._organizations_url)
-        return self._organizations_url.value
+        pass
 
     @property
     def owned_private_repos(self) -> int:
-        self._completeIfNotSet(self._owned_private_repos)
-        return self._owned_private_repos.value
+        pass
 
     @property
     def plan(self) -> Plan:
-        self._completeIfNotSet(self._plan)
-        return self._plan.value
+        pass
 
     @property
     def private_gists(self) -> int:
-        self._completeIfNotSet(self._private_gists)
-        return self._private_gists.value
+        pass
 
     @property
     def public_gists(self) -> int:
-        self._completeIfNotSet(self._public_gists)
-        return self._public_gists.value
+        pass
 
     @property
     def public_repos(self) -> int:
-        self._completeIfNotSet(self._public_repos)
-        return self._public_repos.value
+        pass
 
     @property
     def received_events_url(self) -> str:
-        self._completeIfNotSet(self._received_events_url)
-        return self._received_events_url.value
+        pass
 
     @property
     def repos_url(self) -> str:
-        self._completeIfNotSet(self._repos_url)
-        return self._repos_url.value
+        pass
 
     @property
     def site_admin(self) -> bool:
-        self._completeIfNotSet(self._site_admin)
-        return self._site_admin.value
+        pass
 
     @property
     def starred_url(self) -> str:
-        self._completeIfNotSet(self._starred_url)
-        return self._starred_url.value
+        pass
 
     @property
     def subscriptions_url(self) -> str:
-        self._completeIfNotSet(self._subscriptions_url)
-        return self._subscriptions_url.value
+        pass
 
     @property
     def total_private_repos(self) -> int:
-        self._completeIfNotSet(self._total_private_repos)
-        return self._total_private_repos.value
+        pass
 
     @property
     def twitter_username(self) -> str:
-        self._completeIfNotSet(self._twitter_username)
-        return self._twitter_username.value
+        pass
 
     @property
     def two_factor_authentication(self) -> bool:
-        self._completeIfNotSet(self._two_factor_authentication)
-        return self._two_factor_authentication.value
+        pass
 
     @property
     def type(self) -> str:
-        self._completeIfNotSet(self._type)
-        return self._type.value
+        pass
 
     @property
     def updated_at(self) -> datetime:
-        self._completeIfNotSet(self._updated_at)
-        return self._updated_at.value
+        pass
 
     @property
     def url(self) -> str:
-        self._completeIfNotSet(self._url)
-        return self._url.value
+        pass
 
     @property
     def user_view_type(self) -> str:
-        self._completeIfNotSet(self._user_view_type)
-        return self._user_view_type.value
+        pass
 
     def add_to_emails(self, *emails: str) -> None:
         """
         :calls: `POST /user/emails <http://docs.github.com/en/rest/reference/users#emails>`_
         """
-        assert all(isinstance(element, str) for element in emails), emails
-        post_parameters = {"emails": emails}
-        headers, data = self._requester.requestJsonAndCheck("POST", "/user/emails", input=post_parameters)
+        pass
 
     def add_to_following(self, following: NamedUser) -> None:
         """
         :calls: `PUT /user/following/{username} <http://docs.github.com/en/rest/reference/users#followers>`_
         """
-        assert isinstance(following, github.NamedUser.NamedUser), following
-        headers, data = self._requester.requestJsonAndCheck("PUT", f"/user/following/{following._identity}")
+        pass
 
     def add_to_starred(self, starred: Repository) -> None:
         """
         :calls: `PUT /user/starred/{owner}/{repo} <http://docs.github.com/en/rest/reference/activity#starring>`_
         """
-        assert isinstance(starred, github.Repository.Repository), starred
-        headers, data = self._requester.requestJsonAndCheck("PUT", f"/user/starred/{starred._identity}")
+        pass
 
     def add_to_subscriptions(self, subscription: Repository) -> None:
         """
         :calls: `PUT /user/subscriptions/{owner}/{repo} <http://docs.github.com/en/rest/reference/activity#watching>`_
         """
-        assert isinstance(subscription, github.Repository.Repository), subscription
-        headers, data = self._requester.requestJsonAndCheck("PUT", f"/user/subscriptions/{subscription._identity}")
+        pass
 
     def add_to_watched(self, watched: Repository) -> None:
         """
         :calls: `PUT /repos/{owner}/{repo}/subscription <http://docs.github.com/en/rest/reference/activity#watching>`_
         """
-        assert isinstance(watched, github.Repository.Repository), watched
-        headers, data = self._requester.requestJsonAndCheck(
-            "PUT",
-            f"/repos/{watched._identity}/subscription",
-            input={"subscribed": True},
-        )
+        pass
 
     def create_authorization(
         self,
@@ -472,33 +377,7 @@ class AuthenticatedUser(CompletableGithubObject):
         """
         :calls: `POST /authorizations <https://docs.github.com/en/developers/apps/authorizing-oauth-apps>`_
         """
-        assert is_optional_list(scopes, str), scopes
-        assert is_optional(note, str), note
-        assert is_optional(note_url, str), note_url
-        assert is_optional(client_id, str), client_id
-        assert is_optional(client_secret, str), client_secret
-        assert onetime_password is None or isinstance(onetime_password, str), onetime_password
-        post_parameters: dict[str, Any] = NotSet.remove_unset_items(
-            {
-                "scopes": scopes,
-                "note": note,
-                "note_url": note_url,
-                "client_id": client_id,
-                "client_secret": client_secret,
-            }
-        )
-
-        if onetime_password is not None:
-            request_header = {Consts.headerOTP: onetime_password}  # pragma no cover (Should be covered)
-        else:
-            request_header = None
-        headers, data = self._requester.requestJsonAndCheck(
-            "POST",
-            "/authorizations",
-            input=post_parameters,
-            headers=request_header,
-        )
-        return github.Authorization.Authorization(self._requester, headers, data, completed=True)
+        pass
 
     @staticmethod
     def create_fork(
@@ -509,12 +388,7 @@ class AuthenticatedUser(CompletableGithubObject):
         """
         :calls: `POST /repos/{owner}/{repo}/forks <http://docs.github.com/en/rest/reference/repos#forks>`_
         """
-        assert isinstance(repo, github.Repository.Repository), repo
-        return repo.create_fork(
-            organization=github.GithubObject.NotSet,
-            name=name,
-            default_branch_only=default_branch_only,
-        )
+        pass
 
     def create_repo_from_template(
         self,
@@ -527,28 +401,7 @@ class AuthenticatedUser(CompletableGithubObject):
         """
         :calls: `POST /repos/{template_owner}/{template_repo}/generate <https://docs.github.com/en/rest/reference/repos#create-a-repository-using-a-template>`_
         """
-        assert isinstance(name, str), name
-        assert isinstance(repo, github.Repository.Repository), repo
-        assert is_optional(description, str), description
-        assert is_optional(include_all_branches, bool), include_all_branches
-        assert is_optional(private, bool), private
-        post_parameters: dict[str, Any] = NotSet.remove_unset_items(
-            {
-                "name": name,
-                "owner": self.login,
-                "description": description,
-                "include_all_branches": include_all_branches,
-                "private": private,
-            }
-        )
-
-        headers, data = self._requester.requestJsonAndCheck(
-            "POST",
-            f"/repos/{repo.full_name}/generate",
-            input=post_parameters,
-            headers={"Accept": "application/vnd.github.v3+json"},
-        )
-        return github.Repository.Repository(self._requester, headers, data, completed=True)
+        pass
 
     def create_gist(
         self,
@@ -559,17 +412,7 @@ class AuthenticatedUser(CompletableGithubObject):
         """
         :calls: `POST /gists <http://docs.github.com/en/rest/reference/gists>`_
         """
-        assert isinstance(public, bool), public
-        assert all(isinstance(element, github.InputFileContent) for element in files.values()), files
-        assert is_undefined(description) or isinstance(description, str), description
-        post_parameters = {
-            "public": public,
-            "files": {key: value._identity for key, value in files.items()},
-        }
-        if is_defined(description):
-            post_parameters["description"] = description
-        headers, data = self._requester.requestJsonAndCheck("POST", "/gists", input=post_parameters)
-        return github.Gist.Gist(self._requester, headers, data, completed=True)
+        pass
 
     def create_key(self, title: str, key: str) -> UserKey:
         """
@@ -578,14 +421,7 @@ class AuthenticatedUser(CompletableGithubObject):
         :param key: string
         :rtype: :class:`github.UserKey.UserKey`
         """
-        assert isinstance(title, str), title
-        assert isinstance(key, str), key
-        post_parameters = {
-            "title": title,
-            "key": key,
-        }
-        headers, data = self._requester.requestJsonAndCheck("POST", "/user/keys", input=post_parameters)
-        return github.UserKey.UserKey(self._requester, headers, data, completed=True)
+        pass
 
     def create_project(self, name: str, body: Opt[str] = NotSet) -> Project:
         """
@@ -594,19 +430,7 @@ class AuthenticatedUser(CompletableGithubObject):
         :param body: string
         :rtype: :class:`github.Project.Project`
         """
-        assert isinstance(name, str), name
-        assert is_undefined(body) or isinstance(body, str), body
-        post_parameters = {
-            "name": name,
-            "body": body,
-        }
-        headers, data = self._requester.requestJsonAndCheck(
-            "POST",
-            "/user/projects",
-            input=post_parameters,
-            headers={"Accept": Consts.mediaTypeProjectsPreview},
-        )
-        return github.Project.Project(self._requester, headers, data, completed=True)
+        pass
 
     def create_repo(
         self,
@@ -630,45 +454,7 @@ class AuthenticatedUser(CompletableGithubObject):
         """
         :calls: `POST /user/repos <http://docs.github.com/en/rest/reference/repos>`_
         """
-        assert isinstance(name, str), name
-        assert is_optional(description, str), description
-        assert is_optional(homepage, str), homepage
-        assert is_optional(private, bool), private
-        assert is_optional(has_issues, bool), has_issues
-        assert is_optional(has_wiki, bool), has_wiki
-        assert is_optional(has_downloads, bool), has_downloads
-        assert is_optional(has_projects, bool), has_projects
-        assert is_optional(has_discussions, bool), has_discussions
-        assert is_optional(auto_init, bool), auto_init
-        assert is_optional(license_template, str), license_template
-        assert is_optional(gitignore_template, str), gitignore_template
-        assert is_optional(allow_squash_merge, bool), allow_squash_merge
-        assert is_optional(allow_merge_commit, bool), allow_merge_commit
-        assert is_optional(allow_rebase_merge, bool), allow_rebase_merge
-        assert is_optional(delete_branch_on_merge, bool), delete_branch_on_merge
-        post_parameters: dict[str, Any] = NotSet.remove_unset_items(
-            {
-                "name": name,
-                "description": description,
-                "homepage": homepage,
-                "private": private,
-                "has_issues": has_issues,
-                "has_wiki": has_wiki,
-                "has_downloads": has_downloads,
-                "has_projects": has_projects,
-                "has_discussions": has_discussions,
-                "auto_init": auto_init,
-                "license_template": license_template,
-                "gitignore_template": gitignore_template,
-                "allow_squash_merge": allow_squash_merge,
-                "allow_merge_commit": allow_merge_commit,
-                "allow_rebase_merge": allow_rebase_merge,
-                "delete_branch_on_merge": delete_branch_on_merge,
-            }
-        )
-
-        headers, data = self._requester.requestJsonAndCheck("POST", "/user/repos", input=post_parameters)
-        return github.Repository.Repository(self._requester, headers, data, completed=True)
+        pass
 
     def edit(
         self,
@@ -683,67 +469,43 @@ class AuthenticatedUser(CompletableGithubObject):
         """
         :calls: `PATCH /user <http://docs.github.com/en/rest/reference/users>`_
         """
-        assert is_optional(name, str), name
-        assert is_optional(email, str), email
-        assert is_optional(blog, str), blog
-        assert is_optional(company, str), company
-        assert is_optional(location, str), location
-        assert is_optional(hireable, bool), hireable
-        assert is_optional(bio, str), bio
-        post_parameters: dict[str, Any] = NotSet.remove_unset_items(
-            {
-                "name": name,
-                "email": email,
-                "blog": blog,
-                "company": company,
-                "location": location,
-                "hireable": hireable,
-                "bio": bio,
-            }
-        )
-
-        headers, data = self._requester.requestJsonAndCheck("PATCH", "/user", input=post_parameters)
-        self._useAttributes(data)
-        self._set_complete()
+        pass
 
     def get_authorization(self, id: int) -> Authorization:
         """
         :calls: `GET /authorizations/{id} <https://docs.github.com/en/developers/apps/authorizing-oauth-apps>`_
         """
-        assert isinstance(id, int), id
-        headers, data = self._requester.requestJsonAndCheck("GET", f"/authorizations/{id}")
-        return github.Authorization.Authorization(self._requester, headers, data, completed=True)
+        pass
 
     def get_authorizations(self) -> PaginatedList[Authorization]:
         """
         :calls: `GET /authorizations <https://docs.github.com/en/developers/apps/authorizing-oauth-apps>`_
         """
-        return PaginatedList(github.Authorization.Authorization, self._requester, "/authorizations", None)
+        pass
 
     def get_emails(self) -> list[EmailData]:
         """
         :calls: `GET /user/emails <http://docs.github.com/en/rest/reference/users#emails>`_
         """
-        headers, data = self._requester.requestJsonAndCheck("GET", "/user/emails")
-        return [EmailData(**item) for item in data]
+        pass
 
     def get_events(self) -> PaginatedList[Event]:
         """
         :calls: `GET /events <http://docs.github.com/en/rest/reference/activity#events>`_
         """
-        return PaginatedList(github.Event.Event, self._requester, "/events", None)
+        pass
 
     def get_followers(self) -> PaginatedList[NamedUser]:
         """
         :calls: `GET /user/followers <http://docs.github.com/en/rest/reference/users#followers>`_
         """
-        return PaginatedList(github.NamedUser.NamedUser, self._requester, "/user/followers", None)
+        pass
 
     def get_following(self) -> PaginatedList[NamedUser]:
         """
         :calls: `GET /user/following <http://docs.github.com/en/rest/reference/users#followers>`_
         """
-        return PaginatedList(github.NamedUser.NamedUser, self._requester, "/user/following", None)
+        pass
 
     def get_gists(self, since: Opt[datetime] = NotSet) -> PaginatedList[Gist]:
         """
@@ -751,11 +513,7 @@ class AuthenticatedUser(CompletableGithubObject):
         :param since: datetime format YYYY-MM-DDTHH:MM:SSZ
         :rtype: :class:`PaginatedList` of :class:`github.Gist.Gist`
         """
-        assert is_optional(since, datetime), since
-        url_parameters: dict[str, Any] = {}
-        if is_defined(since):
-            url_parameters["since"] = since.strftime("%Y-%m-%dT%H:%M:%SZ")
-        return PaginatedList(github.Gist.Gist, self._requester, "/gists", url_parameters)
+        pass
 
     def get_issues(
         self,
@@ -769,26 +527,7 @@ class AuthenticatedUser(CompletableGithubObject):
         """
         :calls: `GET /issues <http://docs.github.com/en/rest/reference/issues>`_
         """
-        assert is_optional(filter, str), filter
-        assert is_optional(state, str), state
-        assert is_optional_list(labels, github.Label.Label), labels
-        assert is_optional(sort, str), sort
-        assert is_optional(direction, str), direction
-        assert is_optional(since, datetime), since
-        url_parameters: dict[str, Any] = {}
-        if is_defined(filter):
-            url_parameters["filter"] = filter
-        if is_defined(state):
-            url_parameters["state"] = state
-        if is_defined(labels):
-            url_parameters["labels"] = ",".join(label.name for label in labels)
-        if is_defined(sort):
-            url_parameters["sort"] = sort
-        if is_defined(direction):
-            url_parameters["direction"] = direction
-        if is_defined(since):
-            url_parameters["since"] = since.strftime("%Y-%m-%dT%H:%M:%SZ")
-        return PaginatedList(github.Issue.Issue, self._requester, "/issues", url_parameters)
+        pass
 
     def get_user_issues(
         self,
@@ -802,49 +541,25 @@ class AuthenticatedUser(CompletableGithubObject):
         """
         :calls: `GET /user/issues <http://docs.github.com/en/rest/reference/issues>`_
         """
-        assert is_optional(filter, str), filter
-        assert is_optional(state, str), state
-        assert is_optional_list(labels, github.Label.Label), labels
-        assert is_optional(sort, str), sort
-        assert is_optional(direction, str), direction
-        assert is_optional(since, datetime), since
-        url_parameters: dict[str, Any] = {}
-        if is_defined(filter):
-            url_parameters["filter"] = filter
-        if is_defined(state):
-            url_parameters["state"] = state
-        if is_defined(labels):
-            url_parameters["labels"] = ",".join(label.name for label in labels)
-        if is_defined(sort):
-            url_parameters["sort"] = sort
-        if is_defined(direction):
-            url_parameters["direction"] = direction
-        if is_defined(since):
-            url_parameters["since"] = since.strftime("%Y-%m-%dT%H:%M:%SZ")
-        return PaginatedList(github.Issue.Issue, self._requester, "/user/issues", url_parameters)
+        pass
 
     def get_key(self, id: int) -> UserKey:
         """
         :calls: `GET /user/keys/{key_id} <http://docs.github.com/en/rest/reference/users#git-ssh-keys>`_
         """
-        assert isinstance(id, int), id
-        headers, data = self._requester.requestJsonAndCheck("GET", f"/user/keys/{id}")
-        return github.UserKey.UserKey(self._requester, headers, data, completed=True)
+        pass
 
     def get_keys(self) -> PaginatedList[UserKey]:
         """
         :calls: `GET /user/keys <http://docs.github.com/en/rest/reference/users#git-ssh-keys>`_
         """
-        return PaginatedList(github.UserKey.UserKey, self._requester, "/user/keys", None)
+        pass
 
     def get_notification(self, id: str) -> Notification:
         """
         :calls: `GET /notifications/threads/{thread_id} <http://docs.github.com/en/rest/reference/activity#notifications>`_
         """
-
-        assert isinstance(id, str), id
-        headers, data = self._requester.requestJsonAndCheck("GET", f"/notifications/threads/{id}")
-        return github.Notification.Notification(self._requester, headers, data, completed=True)
+        pass
 
     def get_notifications(
         self,
@@ -856,52 +571,25 @@ class AuthenticatedUser(CompletableGithubObject):
         """
         :calls: `GET /notifications <http://docs.github.com/en/rest/reference/activity#notifications>`_
         """
-
-        assert is_optional(all, bool), all
-        assert is_optional(participating, bool), participating
-        assert is_optional(since, datetime), since
-        assert is_optional(before, datetime), before
-
-        params: dict[str, Any] = {}
-        if is_defined(all):
-            # convert True, False to true, false for api parameters
-            params["all"] = "true" if all else "false"
-        if is_defined(participating):
-            # convert True, False to true, false for api parameters
-            params["participating"] = "true" if participating else "false"
-        if is_defined(since):
-            params["since"] = since.strftime("%Y-%m-%dT%H:%M:%SZ")
-        if is_defined(before):
-            params["before"] = before.strftime("%Y-%m-%dT%H:%M:%SZ")
-
-        return PaginatedList(github.Notification.Notification, self._requester, "/notifications", params)
+        pass
 
     def get_organization_events(self, org: Organization) -> PaginatedList[Event]:
         """
         :calls: `GET /users/{username}/events/orgs/{org} <http://docs.github.com/en/rest/reference/activity#events>`_
         """
-        assert isinstance(org, github.Organization.Organization), org
-        return PaginatedList(
-            github.Event.Event,
-            self._requester,
-            f"/users/{self.login}/events/orgs/{org.login}",
-            None,
-        )
+        pass
 
     def get_orgs(self) -> PaginatedList[Organization]:
         """
         :calls: `GET /user/orgs <http://docs.github.com/en/rest/reference/orgs>`_
         """
-        return PaginatedList(github.Organization.Organization, self._requester, "/user/orgs", None)
+        pass
 
     def get_repo(self, name: str) -> Repository:
         """
         :calls: `GET /repos/{owner}/{repo} <http://docs.github.com/en/rest/reference/repos>`_
         """
-        assert isinstance(name, str), name
-        name = urllib.parse.quote(name, safe="")
-        url = f"/repos/{self.login}/{name}"
-        return github.Repository.Repository(self._requester, url=url)
+        pass
 
     def get_repos(
         self,
@@ -914,167 +602,115 @@ class AuthenticatedUser(CompletableGithubObject):
         """
         :calls: `GET /user/repos <http://docs.github.com/en/rest/reference/repos>`_
         """
-        assert is_optional(visibility, str), visibility
-        assert is_optional(affiliation, str), affiliation
-        assert is_optional(type, str), type
-        assert is_optional(sort, str), sort
-        assert is_optional(direction, str), direction
-        url_parameters = NotSet.remove_unset_items(
-            {
-                "visibility": visibility,
-                "affiliation": affiliation,
-                "type": type,
-                "sort": sort,
-                "direction": direction,
-            }
-        )
-        return PaginatedList(github.Repository.Repository, self._requester, "/user/repos", url_parameters)
+        pass
 
     def get_starred(self) -> PaginatedList[Repository]:
         """
         :calls: `GET /user/starred <http://docs.github.com/en/rest/reference/activity#starring>`_
         """
-        return PaginatedList(github.Repository.Repository, self._requester, "/user/starred", None)
+        pass
 
     def get_starred_gists(self) -> PaginatedList[Gist]:
         """
         :calls: `GET /gists/starred <http://docs.github.com/en/rest/reference/gists>`_
         """
-        return PaginatedList(github.Gist.Gist, self._requester, "/gists/starred", None)
+        pass
 
     def get_subscriptions(self) -> PaginatedList[Repository]:
         """
         :calls: `GET /user/subscriptions <http://docs.github.com/en/rest/reference/activity#watching>`_
         """
-        return PaginatedList(github.Repository.Repository, self._requester, "/user/subscriptions", None)
+        pass
 
     def get_teams(self) -> PaginatedList[Team]:
         """
         :calls: `GET /user/teams <http://docs.github.com/en/rest/reference/teams>`_
         """
-        return PaginatedList(github.Team.Team, self._requester, "/user/teams", None)
+        pass
 
     def get_watched(self) -> PaginatedList[Repository]:
         """
         :calls: `GET /user/subscriptions <http://docs.github.com/en/rest/reference/activity#watching>`_
         """
-        return PaginatedList(github.Repository.Repository, self._requester, "/user/subscriptions", None)
+        pass
 
     def get_installations(self) -> PaginatedList[Installation]:
         """
         :calls: `GET /user/installations <http://docs.github.com/en/rest/reference/apps>`_
         """
-        return PaginatedList(
-            github.Installation.Installation,
-            self._requester,
-            "/user/installations",
-            None,
-            headers={"Accept": Consts.mediaTypeIntegrationPreview},
-            list_item="installations",
-        )
+        pass
 
     def has_in_following(self, following: NamedUser) -> bool:
         """
         :calls: `GET /user/following/{username} <http://docs.github.com/en/rest/reference/users#followers>`_
         """
-        assert isinstance(following, github.NamedUser.NamedUser), following
-        status, headers, data = self._requester.requestJson("GET", f"/user/following/{following._identity}")
-        return status == 204
+        pass
 
     def has_in_starred(self, starred: Repository) -> bool:
         """
         :calls: `GET /user/starred/{owner}/{repo} <http://docs.github.com/en/rest/reference/activity#starring>`_
         """
-        assert isinstance(starred, github.Repository.Repository), starred
-        status, headers, data = self._requester.requestJson("GET", f"/user/starred/{starred._identity}")
-        return status == 204
+        pass
 
     def has_in_subscriptions(self, subscription: Repository) -> bool:
         """
         :calls: `GET /user/subscriptions/{owner}/{repo} <http://docs.github.com/en/rest/reference/activity#watching>`_
         """
-        assert isinstance(subscription, github.Repository.Repository), subscription
-        status, headers, data = self._requester.requestJson("GET", f"/user/subscriptions/{subscription._identity}")
-        return status == 204
+        pass
 
     def has_in_watched(self, watched: Repository) -> bool:
         """
         :calls: `GET /repos/{owner}/{repo}/subscription <http://docs.github.com/en/rest/reference/activity#watching>`_
         """
-        assert isinstance(watched, github.Repository.Repository), watched
-        status, headers, data = self._requester.requestJson("GET", f"/repos/{watched._identity}/subscription")
-        return status == 200
+        pass
 
     def mark_notifications_as_read(self, last_read_at: datetime | None = None) -> None:
         """
         :calls: `PUT /notifications <https://docs.github.com/en/rest/reference/activity#notifications>`_
         """
-        if last_read_at is None:
-            last_read_at = datetime.now(timezone.utc)
-        assert isinstance(last_read_at, datetime)
-        put_parameters = {"last_read_at": last_read_at.strftime("%Y-%m-%dT%H:%M:%SZ")}
-
-        headers, data = self._requester.requestJsonAndCheck("PUT", "/notifications", input=put_parameters)
+        pass
 
     def remove_from_emails(self, *emails: str) -> None:
         """
         :calls: `DELETE /user/emails <http://docs.github.com/en/rest/reference/users#emails>`_
         """
-        assert all(isinstance(element, str) for element in emails), emails
-        post_parameters = {"emails": emails}
-        headers, data = self._requester.requestJsonAndCheck("DELETE", "/user/emails", input=post_parameters)
+        pass
 
     def remove_from_following(self, following: NamedUser) -> None:
         """
         :calls: `DELETE /user/following/{username} <http://docs.github.com/en/rest/reference/users#followers>`_
         """
-        assert isinstance(following, github.NamedUser.NamedUser), following
-        headers, data = self._requester.requestJsonAndCheck("DELETE", f"/user/following/{following._identity}")
+        pass
 
     def remove_from_starred(self, starred: Repository) -> None:
         """
         :calls: `DELETE /user/starred/{owner}/{repo} <http://docs.github.com/en/rest/reference/activity#starring>`_
         """
-        assert isinstance(starred, github.Repository.Repository), starred
-        headers, data = self._requester.requestJsonAndCheck("DELETE", f"/user/starred/{starred._identity}")
+        pass
 
     def remove_from_subscriptions(self, subscription: Repository) -> None:
         """
         :calls: `DELETE /user/subscriptions/{owner}/{repo} <http://docs.github.com/en/rest/reference/activity#watching>`_
         """
-        assert isinstance(subscription, github.Repository.Repository), subscription
-        headers, data = self._requester.requestJsonAndCheck("DELETE", f"/user/subscriptions/{subscription._identity}")
+        pass
 
     def remove_from_watched(self, watched: Repository) -> None:
         """
         :calls: `DELETE /repos/{owner}/{repo}/subscription <http://docs.github.com/en/rest/reference/activity#watching>`_
         """
-        assert isinstance(watched, github.Repository.Repository), watched
-        headers, data = self._requester.requestJsonAndCheck("DELETE", f"/repos/{watched._identity}/subscription")
+        pass
 
     def accept_invitation(self, invitation: Invitation | int) -> None:
         """
         :calls: `PATCH /user/repository_invitations/{invitation_id} <https://docs.github.com/en/rest/reference/repos/invitations#>`_
         """
-        assert isinstance(invitation, github.Invitation.Invitation) or isinstance(invitation, int)
-
-        if isinstance(invitation, github.Invitation.Invitation):
-            invitation = invitation.id
-
-        headers, data = self._requester.requestJsonAndCheck(
-            "PATCH", f"/user/repository_invitations/{invitation}", input={}
-        )
+        pass
 
     def get_invitations(self) -> PaginatedList[Invitation]:
         """
         :calls: `GET /user/repository_invitations <https://docs.github.com/en/rest/reference/repos#invitations>`_
         """
-        return PaginatedList(
-            github.Invitation.Invitation,
-            self._requester,
-            "/user/repository_invitations",
-            None,
-        )
+        pass
 
     def create_migration(
         self,
@@ -1085,142 +721,25 @@ class AuthenticatedUser(CompletableGithubObject):
         """
         :calls: `POST /user/migrations <https://docs.github.com/en/rest/reference/migrations>`_
         """
-        assert isinstance(repos, (list, tuple)), repos
-        assert all(isinstance(repo, str) for repo in repos), repos
-        assert is_optional(lock_repositories, bool), lock_repositories
-        assert is_optional(exclude_attachments, bool), exclude_attachments
-        post_parameters: dict[str, Any] = NotSet.remove_unset_items(
-            {
-                "repositories": repos,
-                "lock_repositories": lock_repositories,
-                "exclude_attachments": exclude_attachments,
-            }
-        )
-
-        headers, data = self._requester.requestJsonAndCheck(
-            "POST",
-            "/user/migrations",
-            input=post_parameters,
-            headers={"Accept": Consts.mediaTypeMigrationPreview},
-        )
-        return github.Migration.Migration(self._requester, headers, data, completed=True)
+        pass
 
     def get_migrations(self) -> PaginatedList[Migration]:
         """
         :calls: `GET /user/migrations <https://docs.github.com/en/rest/reference/migrations>`_
         """
-        return PaginatedList(
-            github.Migration.Migration,
-            self._requester,
-            "/user/migrations",
-            None,
-            headers={"Accept": Consts.mediaTypeMigrationPreview},
-        )
+        pass
 
     def get_organization_memberships(self) -> PaginatedList[Membership]:
         """
         :calls: `GET /user/memberships/orgs <https://docs.github.com/en/rest/orgs/members#list-organization-memberships-for-the-authenticated-user>`_
         """
-        return PaginatedList(
-            github.Membership.Membership,
-            self._requester,
-            "/user/memberships/orgs",
-            None,
-        )
+        pass
 
     def get_organization_membership(self, org: str) -> Membership:
         """
         :calls: `GET /user/memberships/orgs/{org} <https://docs.github.com/en/rest/reference/orgs#get-an-organization-membership-for-the-authenticated-user>`_
         """
-        assert isinstance(org, str)
-        org = urllib.parse.quote(org, safe="")
-        headers, data = self._requester.requestJsonAndCheck("GET", f"/user/memberships/orgs/{org}")
-        return github.Membership.Membership(self._requester, headers, data, completed=True)
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "avatar_url" in attributes:  # pragma no branch
-            self._avatar_url = self._makeStringAttribute(attributes["avatar_url"])
-        if "bio" in attributes:  # pragma no branch
-            self._bio = self._makeStringAttribute(attributes["bio"])
-        if "blog" in attributes:  # pragma no branch
-            self._blog = self._makeStringAttribute(attributes["blog"])
-        if "business_plus" in attributes:  # pragma no branch
-            self._business_plus = self._makeBoolAttribute(attributes["business_plus"])
-        if "collaborators" in attributes:  # pragma no branch
-            self._collaborators = self._makeIntAttribute(attributes["collaborators"])
-        if "company" in attributes:  # pragma no branch
-            self._company = self._makeStringAttribute(attributes["company"])
-        if "created_at" in attributes:  # pragma no branch
-            self._created_at = self._makeDatetimeAttribute(attributes["created_at"])
-        if "disk_usage" in attributes:  # pragma no branch
-            self._disk_usage = self._makeIntAttribute(attributes["disk_usage"])
-        if "email" in attributes:  # pragma no branch
-            self._email = self._makeStringAttribute(attributes["email"])
-        if "events_url" in attributes:  # pragma no branch
-            self._events_url = self._makeStringAttribute(attributes["events_url"])
-        if "followers" in attributes:  # pragma no branch
-            self._followers = self._makeIntAttribute(attributes["followers"])
-        if "followers_url" in attributes:  # pragma no branch
-            self._followers_url = self._makeStringAttribute(attributes["followers_url"])
-        if "following" in attributes:  # pragma no branch
-            self._following = self._makeIntAttribute(attributes["following"])
-        if "following_url" in attributes:  # pragma no branch
-            self._following_url = self._makeStringAttribute(attributes["following_url"])
-        if "gists_url" in attributes:  # pragma no branch
-            self._gists_url = self._makeStringAttribute(attributes["gists_url"])
-        if "gravatar_id" in attributes:  # pragma no branch
-            self._gravatar_id = self._makeStringAttribute(attributes["gravatar_id"])
-        if "hireable" in attributes:  # pragma no branch
-            self._hireable = self._makeBoolAttribute(attributes["hireable"])
-        if "html_url" in attributes:  # pragma no branch
-            self._html_url = self._makeStringAttribute(attributes["html_url"])
-        if "id" in attributes:  # pragma no branch
-            self._id = self._makeIntAttribute(attributes["id"])
-        if "ldap_dn" in attributes:  # pragma no branch
-            self._ldap_dn = self._makeStringAttribute(attributes["ldap_dn"])
-        if "location" in attributes:  # pragma no branch
-            self._location = self._makeStringAttribute(attributes["location"])
-        if "login" in attributes:  # pragma no branch
-            self._login = self._makeStringAttribute(attributes["login"])
-        if "name" in attributes:  # pragma no branch
-            self._name = self._makeStringAttribute(attributes["name"])
-        if "node_id" in attributes:  # pragma no branch
-            self._node_id = self._makeStringAttribute(attributes["node_id"])
-        if "notification_email" in attributes:  # pragma no branch
-            self._notification_email = self._makeStringAttribute(attributes["notification_email"])
-        if "organizations_url" in attributes:  # pragma no branch
-            self._organizations_url = self._makeStringAttribute(attributes["organizations_url"])
-        if "owned_private_repos" in attributes:  # pragma no branch
-            self._owned_private_repos = self._makeIntAttribute(attributes["owned_private_repos"])
-        if "plan" in attributes:  # pragma no branch
-            self._plan = self._makeClassAttribute(github.Plan.Plan, attributes["plan"])
-        if "private_gists" in attributes:  # pragma no branch
-            self._private_gists = self._makeIntAttribute(attributes["private_gists"])
-        if "public_gists" in attributes:  # pragma no branch
-            self._public_gists = self._makeIntAttribute(attributes["public_gists"])
-        if "public_repos" in attributes:  # pragma no branch
-            self._public_repos = self._makeIntAttribute(attributes["public_repos"])
-        if "received_events_url" in attributes:  # pragma no branch
-            self._received_events_url = self._makeStringAttribute(attributes["received_events_url"])
-        if "repos_url" in attributes:  # pragma no branch
-            self._repos_url = self._makeStringAttribute(attributes["repos_url"])
-        if "site_admin" in attributes:  # pragma no branch
-            self._site_admin = self._makeBoolAttribute(attributes["site_admin"])
-        if "starred_url" in attributes:  # pragma no branch
-            self._starred_url = self._makeStringAttribute(attributes["starred_url"])
-        if "subscriptions_url" in attributes:  # pragma no branch
-            self._subscriptions_url = self._makeStringAttribute(attributes["subscriptions_url"])
-        if "total_private_repos" in attributes:  # pragma no branch
-            self._total_private_repos = self._makeIntAttribute(attributes["total_private_repos"])
-        if "twitter_username" in attributes:  # pragma no branch
-            self._twitter_username = self._makeStringAttribute(attributes["twitter_username"])
-        if "two_factor_authentication" in attributes:
-            self._two_factor_authentication = self._makeBoolAttribute(attributes["two_factor_authentication"])
-        if "type" in attributes:  # pragma no branch
-            self._type = self._makeStringAttribute(attributes["type"])
-        if "updated_at" in attributes:  # pragma no branch
-            self._updated_at = self._makeDatetimeAttribute(attributes["updated_at"])
-        if "url" in attributes:  # pragma no branch
-            self._url = self._makeStringAttribute(attributes["url"])
-        if "user_view_type" in attributes:  # pragma no branch
-            self._user_view_type = self._makeStringAttribute(attributes["user_view_type"])
+        pass

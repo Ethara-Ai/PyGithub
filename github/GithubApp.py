@@ -75,161 +75,82 @@ class GithubApp(CompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._client_id: Attribute[str] = NotSet
-        self._client_secret: Attribute[str] = NotSet
-        self._created_at: Attribute[datetime] = NotSet
-        self._description: Attribute[str] = NotSet
-        self._events: Attribute[list[str]] = NotSet
-        self._external_url: Attribute[str] = NotSet
-        self._html_url: Attribute[str] = NotSet
-        self._id: Attribute[int] = NotSet
-        self._installations_count: Attribute[int] = NotSet
-        self._name: Attribute[str] = NotSet
-        self._node_id: Attribute[str] = NotSet
-        self._owner: Attribute[NamedUser | Organization | Enterprise] = NotSet
-        self._pem: Attribute[str] = NotSet
-        self._permissions: Attribute[dict[str, str]] = NotSet
-        self._slug: Attribute[str] = NotSet
-        self._updated_at: Attribute[datetime] = NotSet
-        self._url: Attribute[str] = NotSet
-        self._webhook_secret: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"id": self._id.value, "url": self._url.value})
 
     @property
     def client_id(self) -> str:
-        self._completeIfNotSet(self._client_id)
-        return self._client_id.value
+        pass
 
     @property
     def client_secret(self) -> str:
-        self._completeIfNotSet(self._client_secret)
-        return self._client_secret.value
+        pass
 
     @property
     def created_at(self) -> datetime:
-        self._completeIfNotSet(self._created_at)
-        return self._created_at.value
+        pass
 
     @property
     def description(self) -> str:
-        self._completeIfNotSet(self._description)
-        return self._description.value
+        pass
 
     @property
     def events(self) -> list[str]:
-        self._completeIfNotSet(self._events)
-        return self._events.value
+        pass
 
     @property
     def external_url(self) -> str:
-        self._completeIfNotSet(self._external_url)
-        return self._external_url.value
+        pass
 
     @property
     def html_url(self) -> str:
-        self._completeIfNotSet(self._html_url)
-        return self._html_url.value
+        pass
 
     @property
     def id(self) -> int:
-        self._completeIfNotSet(self._id)
-        return self._id.value
+        pass
 
     @property
     def installations_count(self) -> int:
-        self._completeIfNotSet(self._installations_count)
-        return self._installations_count.value
+        pass
 
     @property
     def name(self) -> str:
-        self._completeIfNotSet(self._name)
-        return self._name.value
+        pass
 
     @property
     def node_id(self) -> str:
-        self._completeIfNotSet(self._node_id)
-        return self._node_id.value
+        pass
 
     @property
     def owner(self) -> NamedUser | Organization | Enterprise:
-        self._completeIfNotSet(self._owner)
-        return self._owner.value
+        pass
 
     @property
     def pem(self) -> str:
-        self._completeIfNotSet(self._pem)
-        return self._pem.value
+        pass
 
     @property
     def permissions(self) -> dict[str, str]:
-        self._completeIfNotSet(self._permissions)
-        return self._permissions.value
+        pass
 
     @property
     def slug(self) -> str:
-        self._completeIfNotSet(self._slug)
-        return self._slug.value
+        pass
 
     @property
     def updated_at(self) -> datetime:
-        self._completeIfNotSet(self._updated_at)
-        return self._updated_at.value
+        pass
 
     @property
     def url(self) -> str:
-        return self._url.value
+        pass
 
     @property
     def webhook_secret(self) -> str:
-        self._completeIfNotSet(self._webhook_secret)
-        return self._webhook_secret.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "client_id" in attributes:  # pragma no branch
-            self._client_id = self._makeStringAttribute(attributes["client_id"])
-        if "client_secret" in attributes:  # pragma no branch
-            self._client_secret = self._makeStringAttribute(attributes["client_secret"])
-        if "created_at" in attributes:  # pragma no branch
-            self._created_at = self._makeDatetimeAttribute(attributes["created_at"])
-        if "description" in attributes:  # pragma no branch
-            self._description = self._makeStringAttribute(attributes["description"])
-        if "events" in attributes:  # pragma no branch
-            self._events = self._makeListOfStringsAttribute(attributes["events"])
-        if "external_url" in attributes:  # pragma no branch
-            self._external_url = self._makeStringAttribute(attributes["external_url"])
-        if "html_url" in attributes:  # pragma no branch
-            self._html_url = self._makeStringAttribute(attributes["html_url"])
-        if "id" in attributes:  # pragma no branch
-            self._id = self._makeIntAttribute(attributes["id"])
-        if "installations_count" in attributes:  # pragma no branch
-            self._installations_count = self._makeIntAttribute(attributes["installations_count"])
-        if "name" in attributes:  # pragma no branch
-            self._name = self._makeStringAttribute(attributes["name"])
-        if "node_id" in attributes:  # pragma no branch
-            self._node_id = self._makeStringAttribute(attributes["node_id"])
-        if "owner" in attributes:  # pragma no branch
-            self._owner = self._makeUnionClassAttributeFromTypeKey(
-                "type",
-                "User",
-                attributes["owner"],
-                (github.NamedUser.NamedUser, "User"),
-                (github.Organization.Organization, "Organization"),
-                (github.Enterprise.Enterprise, "Enterprise"),
-            )
-        if "pem" in attributes:  # pragma no branch
-            self._pem = self._makeStringAttribute(attributes["pem"])
-        if "permissions" in attributes:  # pragma no branch
-            self._permissions = self._makeDictAttribute(attributes["permissions"])
-        if "slug" in attributes:  # pragma no branch
-            self._slug = self._makeStringAttribute(attributes["slug"])
-            self._url = self._makeStringAttribute(f"/apps/{attributes['slug']}")
-        if "updated_at" in attributes:  # pragma no branch
-            self._updated_at = self._makeDatetimeAttribute(attributes["updated_at"])
-        if "url" in attributes:
-            # we give precedence to the slug attribute
-            if "slug" not in attributes:
-                self._url = self._makeStringAttribute(attributes["url"])
-        if "webhook_secret" in attributes:  # pragma no branch
-            self._webhook_secret = self._makeStringAttribute(attributes["webhook_secret"])
+        pass

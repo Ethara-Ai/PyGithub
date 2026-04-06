@@ -64,8 +64,7 @@ class RepoCodeSecurityConfig(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._configuration: Attribute[github.CodeSecurityConfig.CodeSecurityConfig] = NotSet
-        self._status: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__(
@@ -76,16 +75,11 @@ class RepoCodeSecurityConfig(NonCompletableGithubObject):
 
     @property
     def configuration(self) -> github.CodeSecurityConfig.CodeSecurityConfig:
-        return self._configuration.value
+        pass
 
     @property
     def status(self) -> str:
-        return self._status.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "configuration" in attributes:  # pragma no branch
-            self._configuration = self._makeClassAttribute(
-                github.CodeSecurityConfig.CodeSecurityConfig, attributes["configuration"]
-            )
-        if "status" in attributes:  # pragma no branch
-            self._status = self._makeStringAttribute(attributes["status"])
+        pass

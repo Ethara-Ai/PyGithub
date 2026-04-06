@@ -46,22 +46,18 @@ class GeneratedReleaseNotes(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._body: Attribute[str] = NotSet
-        self._name: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"name": self._name.value, "body": self._body.value})
 
     @property
     def body(self) -> str:
-        return self._body.value
+        pass
 
     @property
     def name(self) -> str:
-        return self._name.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "body" in attributes:
-            self._body = self._makeStringAttribute(attributes["body"])
-        if "name" in attributes:
-            self._name = self._makeStringAttribute(attributes["name"])
+        pass

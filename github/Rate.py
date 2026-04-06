@@ -61,10 +61,7 @@ class Rate(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._limit: Attribute[int] = NotSet
-        self._remaining: Attribute[int] = NotSet
-        self._reset: Attribute[datetime] = NotSet
-        self._used: Attribute[int] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__(
@@ -77,26 +74,19 @@ class Rate(NonCompletableGithubObject):
 
     @property
     def limit(self) -> int:
-        return self._limit.value
+        pass
 
     @property
     def remaining(self) -> int:
-        return self._remaining.value
+        pass
 
     @property
     def reset(self) -> datetime:
-        return self._reset.value
+        pass
 
     @property
     def used(self) -> int:
-        return self._used.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "limit" in attributes:  # pragma no branch
-            self._limit = self._makeIntAttribute(attributes["limit"])
-        if "remaining" in attributes:  # pragma no branch
-            self._remaining = self._makeIntAttribute(attributes["remaining"])
-        if "reset" in attributes:  # pragma no branch
-            self._reset = self._makeTimestampAttribute(attributes["reset"])
-        if "used" in attributes:  # pragma no branch
-            self._used = self._makeIntAttribute(attributes["used"])
+        pass

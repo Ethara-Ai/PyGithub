@@ -48,12 +48,7 @@ class Variable(CompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._created_at: Attribute[datetime] = NotSet
-        self._name: Attribute[str] = NotSet
-        self._updated_at: Attribute[datetime] = NotSet
-        self._url: Attribute[str] = NotSet
-        self._value: Attribute[str] = NotSet
-        self._variables_url: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"name": self.name})
@@ -63,49 +58,42 @@ class Variable(CompletableGithubObject):
         """
         :type: datetime.datetime
         """
-        self._completeIfNotSet(self._created_at)
-        return self._created_at.value
+        pass
 
     @property
     def name(self) -> str:
         """
         :type: string
         """
-        self._completeIfNotSet(self._name)
-        return self._name.value
+        pass
 
     @property
     def updated_at(self) -> datetime:
         """
         :type: datetime.datetime
         """
-        self._completeIfNotSet(self._updated_at)
-        return self._updated_at.value
+        pass
 
     @property
     def url(self) -> str:
         """
         :type: string
         """
-        # Construct url from variables_url and name, if self._url. is not set
-        if self._url is NotSet:
-            self._url = self._makeStringAttribute(self.variables_url + "/" + self.name)
-        return self._url.value
+        pass
 
     @property
     def value(self) -> str:
         """
         :type: string
         """
-        self._completeIfNotSet(self._value)
-        return self._value.value
+        pass
 
     @property
     def variables_url(self) -> str:
         """
         :type: string
         """
-        return self._variables_url.value
+        pass
 
     def edit(self, value: str) -> bool:
         """
@@ -114,17 +102,7 @@ class Variable(CompletableGithubObject):
         :param value: string
         :rtype: bool
         """
-        assert isinstance(value, str), value
-        patch_parameters = {
-            "name": self.name,
-            "value": value,
-        }
-        status, _, _ = self._requester.requestJson(
-            "PATCH",
-            self.url,
-            input=patch_parameters,
-        )
-        return status == 204
+        pass
 
     def delete(self) -> None:
         """
@@ -133,22 +111,7 @@ class Variable(CompletableGithubObject):
         :calls: `DELETE /repos/{owner}/{repo}/environments/{environment_name}/variables/{name} <https://docs.github.com/rest/actions/variables#delete-an-environment-variable>`_
         :rtype: None
         """
-        self._requester.requestJsonAndCheck("DELETE", self.url)
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "created_at" in attributes:
-            self._created_at = self._makeDatetimeAttribute(attributes["created_at"])
-        if "name" in attributes:
-            self._name = self._makeStringAttribute(attributes["name"])
-        elif "url" in attributes and attributes["url"]:
-            quoted_name = attributes["url"].split("/")[-1]
-            name = urllib.parse.unquote(quoted_name)
-            self._name = self._makeStringAttribute(name)
-        if "updated_at" in attributes:
-            self._updated_at = self._makeDatetimeAttribute(attributes["updated_at"])
-        if "url" in attributes:
-            self._url = self._makeStringAttribute(attributes["url"])
-        if "value" in attributes:
-            self._value = self._makeStringAttribute(attributes["value"])
-        if "variables_url" in attributes:
-            self._variables_url = self._makeStringAttribute(attributes["variables_url"])
+        pass

@@ -283,9 +283,7 @@ class Github:
         :return: new Github instance
 
         """
-        kwargs = self.__requester.kwargs
-        kwargs.update(lazy=lazy)
-        return Github(**kwargs)
+        pass
 
     def close(self) -> None:
         """Close connections to the server. Alternatively, use the Github
@@ -296,7 +294,7 @@ class Github:
           with github.Github(...) as gh:
             # do something
         """
-        self.__requester.close()
+        pass
 
     def __enter__(self) -> Github:
         return self
@@ -312,24 +310,24 @@ class Github:
         For example, to make requests to API endpoints not yet supported by PyGitHub.
 
         """
-        return self.__requester
+        pass
 
     @property
     def FIX_REPO_GET_GIT_REF(self) -> bool:
-        return self.__requester.FIX_REPO_GET_GIT_REF
+        pass
 
     @FIX_REPO_GET_GIT_REF.setter
     def FIX_REPO_GET_GIT_REF(self, value: bool) -> None:
-        self.__requester.FIX_REPO_GET_GIT_REF = value
+        pass
 
     # v3: Remove this property? Why should it be necessary to read/modify it after construction
     @property
     def per_page(self) -> int:
-        return self.__requester.per_page
+        pass
 
     @per_page.setter
     def per_page(self, value: int) -> None:
-        self.__requester.per_page = value
+        pass
 
     # v3: Provide a unified way to access values of headers of last response
     # v3: (and add/keep ad hoc properties for specific useful headers like rate limiting, oauth scopes, etc.)
@@ -339,19 +337,14 @@ class Github:
         """
         First value is requests remaining, second value is request limit.
         """
-        remaining, limit = self.__requester.rate_limiting
-        if limit < 0:
-            self.get_rate_limit()
-        return self.__requester.rate_limiting
+        pass
 
     @property
     def rate_limiting_resettime(self) -> int:
         """
         Unix timestamp indicating when rate limiting will reset.
         """
-        if self.__requester.rate_limiting_resettime == 0:
-            self.get_rate_limit()
-        return self.__requester.rate_limiting_resettime
+        pass
 
     def get_rate_limit(self) -> RateLimitOverview:
         """
@@ -360,63 +353,39 @@ class Github:
         :calls: `GET /rate_limit <https://docs.github.com/en/rest/reference/rate-limit>`_
 
         """
-        headers, data = self.__requester.requestJsonAndCheck("GET", "/rate_limit")
-        return RateLimitOverview(self.__requester, headers, data)
+        pass
 
     @property
     def oauth_scopes(self) -> list[str] | None:
         """
         :type: list of string
         """
-        return self.__requester.oauth_scopes
+        pass
 
     def get_license(self, key: Opt[str] = NotSet) -> License:
         """
         :calls: `GET /license/{license} <https://docs.github.com/en/rest/reference/licenses#get-a-license>`_
         """
-
-        assert isinstance(key, str), key
-        key = urllib.parse.quote(key)
-        headers, data = self.__requester.requestJsonAndCheck("GET", f"/licenses/{key}")
-        return github.License.License(self.__requester, headers, data, completed=True)
+        pass
 
     def get_licenses(self) -> PaginatedList[License]:
         """
         :calls: `GET /licenses <https://docs.github.com/en/rest/reference/licenses#get-all-commonly-used-licenses>`_
         """
-
-        url_parameters: dict[str, Any] = {}
-
-        return PaginatedList(github.License.License, self.__requester, "/licenses", url_parameters)
+        pass
 
     def get_events(self) -> PaginatedList[Event]:
         """
         :calls: `GET /events <https://docs.github.com/en/rest/reference/activity#list-public-events>`_
         """
-
-        return PaginatedList(github.Event.Event, self.__requester, "/events", None)
+        pass
 
     # v3: remove lazy argument, laziness is fully controlled via requester
     def get_user(self, login: Opt[str] = NotSet, lazy: Opt[bool] = NotSet) -> NamedUser | AuthenticatedUser:
         """
         :calls: `GET /users/{username} <https://docs.github.com/en/rest/reference/users>`_ or `GET /user <https://docs.github.com/en/rest/reference/users>`_
         """
-        requester = self.__requester.withLazy(lazy)
-        if is_undefined(login):
-            url = "/user"
-            # default is to return a lazy completable AuthenticatedUser
-            # v3: given github.Github(lazy=True) is now default, remove completed=False here
-            return github.AuthenticatedUser.AuthenticatedUser(
-                requester, url=url, completed=False if is_undefined(lazy) else None
-            )
-        else:
-            assert isinstance(login, str), login
-            login = urllib.parse.quote(login)
-            url = f"/users/{login}"
-            # always return a completed NamedUser
-            # v3: remove complete() here and make this as lazy as github.Github is
-            user = github.NamedUser.NamedUser(requester, url=url)
-            return user.complete() if is_undefined(lazy) else user
+        pass
 
     def get_user_by_id(self, user_id: int) -> NamedUser:
         """
@@ -424,43 +393,25 @@ class Github:
         :param user_id: int
         :rtype: :class:`github.NamedUser.NamedUser`
         """
-        assert isinstance(user_id, int), user_id
-        url = f"/user/{user_id}"
-        return github.NamedUser.NamedUser(self.__requester, url=url)
+        pass
 
     def get_users(self, since: Opt[int] = NotSet) -> PaginatedList[NamedUser]:
         """
         :calls: `GET /users <https://docs.github.com/en/rest/reference/users>`_
         """
-        assert since is NotSet or isinstance(since, int), since
-        url_parameters = dict()
-        if since is not NotSet:
-            url_parameters["since"] = since
-        return PaginatedList(github.NamedUser.NamedUser, self.__requester, "/users", url_parameters)
+        pass
 
     def get_organization(self, org: str) -> Organization:
         """
         :calls: `GET /orgs/{org} <https://docs.github.com/en/rest/reference/orgs>`_
         """
-        assert isinstance(org, str), org
-        org = urllib.parse.quote(org, safe="")
-        url = f"/orgs/{org}"
-        return github.Organization.Organization(self.__requester, url=url)
+        pass
 
     def get_organizations(self, since: Opt[int] = NotSet) -> PaginatedList[Organization]:
         """
         :calls: `GET /organizations <https://docs.github.com/en/rest/reference/orgs#list-organizations>`_
         """
-        assert since is NotSet or isinstance(since, int), since
-        url_parameters = dict()
-        if since is not NotSet:
-            url_parameters["since"] = since
-        return PaginatedList(
-            github.Organization.Organization,
-            self.__requester,
-            "/organizations",
-            url_parameters,
-        )
+        pass
 
     # v3: rename enterprise to slug
     def get_enterprise(self, enterprise: str) -> github.Enterprise.Enterprise:
@@ -469,25 +420,14 @@ class Github:
         :param enterprise: string
         :rtype: :class:`Enterprise`
         """
-        assert isinstance(enterprise, str), enterprise
-        # There is no native "/enterprises/{enterprise}" api, so this function is a hub for apis that start with "/enterprise/{enterprise}".
-        return github.Enterprise.Enterprise.from_slug(self.__requester, enterprise)
+        pass
 
     # v3: remove lazy option
     def get_repo(self, full_name_or_id: int | str, lazy: Opt[bool] = NotSet) -> Repository:
         """
         :calls: `GET /repos/{owner}/{repo} <https://docs.github.com/en/rest/reference/repos>`_ or `GET /repositories/{repository_id} <https://docs.github.com/en/rest/reference/repos>`_
         """
-        if is_defined(lazy):
-            warnings.warn(
-                "Argument lazy is deprecated, please use Github(..., lazy=...).get_repo(...) instead",
-                category=DeprecationWarning,
-                stacklevel=2,
-            )
-        assert isinstance(full_name_or_id, (str, int)), full_name_or_id
-        url_base = "/repositories/" if isinstance(full_name_or_id, int) else "/repos/"
-        url = f"{url_base}{full_name_or_id}"
-        return github.Repository.Repository(self.__requester.withLazy(lazy), url=url)
+        pass
 
     def get_repos(
         self,
@@ -499,60 +439,34 @@ class Github:
         :param since: integer
         :param visibility: string ('all','public')
         """
-        assert since is NotSet or isinstance(since, int), since
-        url_parameters: dict[str, Any] = {}
-        if since is not NotSet:
-            url_parameters["since"] = since
-        if visibility is not NotSet:
-            assert visibility in ("public", "all"), visibility
-            url_parameters["visibility"] = visibility
-        return PaginatedList(
-            github.Repository.Repository,
-            self.__requester,
-            "/repositories",
-            url_parameters,
-        )
+        pass
 
     def get_repository_discussion(self, node_id: str, discussion_graphql_schema: str) -> RepositoryDiscussion:
-        return self.__requester.graphql_node_class(
-            node_id, discussion_graphql_schema, github.RepositoryDiscussion.RepositoryDiscussion, "Discussion"
-        )
+        pass
 
     def get_project(self, id: int) -> Project:
         """
         :calls: `GET /projects/{project_id} <https://docs.github.com/en/rest/reference/projects#get-a-project>`_
         """
-        url = f"/projects/{id:d}"
-        return github.Project.Project(self.__requester, url=url, accept=Consts.mediaTypeProjectsPreview)
+        pass
 
     def get_project_column(self, id: int) -> ProjectColumn:
         """
         :calls: `GET /projects/columns/{column_id} <https://docs.github.com/en/rest/reference/projects#get-a-project-column>`_
         """
-        headers, data = self.__requester.requestJsonAndCheck(
-            "GET",
-            "/projects/columns/%d" % id,
-            headers={"Accept": Consts.mediaTypeProjectsPreview},
-        )
-        return github.ProjectColumn.ProjectColumn(self.__requester, headers, data)
+        pass
 
     def get_gist(self, id: str) -> Gist:
         """
         :calls: `GET /gists/{gist_id} <https://docs.github.com/en/rest/reference/gists>`_
         """
-        assert isinstance(id, str), id
-        url = f"/gists/{id}"
-        return github.Gist.Gist(self.__requester, url=url)
+        pass
 
     def get_gists(self, since: Opt[datetime] = NotSet) -> PaginatedList[Gist]:
         """
         :calls: `GET /gists/public <https://docs.github.com/en/rest/reference/gists>`_
         """
-        assert since is NotSet or isinstance(since, datetime), since
-        url_parameters = dict()
-        if is_defined(since):
-            url_parameters["since"] = since.strftime("%Y-%m-%dT%H:%M:%SZ")
-        return PaginatedList(github.Gist.Gist, self.__requester, "/gists/public", url_parameters)
+        pass
 
     def get_global_advisory(self, ghsa_id: str) -> GlobalAdvisory:
         """
@@ -560,10 +474,7 @@ class Github:
         :param ghsa_id: string
         :rtype: :class:`github.GlobalAdvisory.GlobalAdvisory`
         """
-        assert isinstance(ghsa_id, str), ghsa_id
-        ghsa_id = urllib.parse.quote(ghsa_id)
-        headers, data = self.__requester.requestJsonAndCheck("GET", f"/advisories/{ghsa_id}")
-        return github.GlobalAdvisory.GlobalAdvisory(self.__requester, headers, data)
+        pass
 
     def get_global_advisories(
         self,
@@ -604,69 +515,7 @@ class Github:
         :param direction: Optional string
         :rtype: :class:`github.PaginatedList.PaginatedList` of :class:`github.GlobalAdvisory.GlobalAdvisory`
         """
-        assert type is github.GithubObject.NotSet or isinstance(type, str), type
-        assert ghsa_id is github.GithubObject.NotSet or isinstance(ghsa_id, str)
-        assert cve_id is github.GithubObject.NotSet or isinstance(cve_id, str), cve_id
-        assert ecosystem is github.GithubObject.NotSet or isinstance(ecosystem, str), ecosystem
-        assert severity is github.GithubObject.NotSet or isinstance(severity, str), severity
-        assert cwes is github.GithubObject.NotSet or isinstance(cwes, list) or isinstance(cwes, str), cwes
-        assert is_withdrawn is github.GithubObject.NotSet or isinstance(is_withdrawn, bool), is_withdrawn
-        assert affects is github.GithubObject.NotSet or isinstance(affects, list) or isinstance(affects, str), affects
-        assert published is github.GithubObject.NotSet or isinstance(published, str), published
-        assert updated is github.GithubObject.NotSet or isinstance(updated, str), updated
-        assert modified is github.GithubObject.NotSet or isinstance(modified, str), modified
-        assert before is github.GithubObject.NotSet or isinstance(before, str), before
-        assert after is github.GithubObject.NotSet or isinstance(after, str), after
-        assert sort is github.GithubObject.NotSet or isinstance(sort, str), sort
-        assert direction is github.GithubObject.NotSet or isinstance(direction, str), direction
-
-        url_parameters: dict[str, Opt[str | bool]] = dict()
-        if type is not github.GithubObject.NotSet:  # pragma no branch (Should be covered)
-            assert type in ("reviewed", "unreviewed", "malware"), type
-            url_parameters["type"] = type
-        if ghsa_id is not github.GithubObject.NotSet:
-            url_parameters["ghsa_id"] = ghsa_id
-        if cve_id is not github.GithubObject.NotSet:
-            url_parameters["cve_id"] = cve_id
-        # Can be one of: actions, composer, erlang, go, maven, npm, nuget, other, pip, pub, rubygems, rust
-        # Not asserting in that list so that the package doesn't need to be updated when a new ecosystem is added
-        if ecosystem is not github.GithubObject.NotSet:
-            url_parameters["ecosystem"] = ecosystem
-        if severity is not github.GithubObject.NotSet:
-            assert severity in ("null", "low", "medium", "high", "critical"), severity
-            url_parameters["severity"] = severity
-        if cwes is not github.GithubObject.NotSet:
-            if isinstance(cwes, list):
-                cwes = ",".join([str(cwe) for cwe in cwes])
-            url_parameters["cwes"] = cwes
-        if is_withdrawn is not github.GithubObject.NotSet:
-            url_parameters["is_withdrawn"] = is_withdrawn
-        if affects is not github.GithubObject.NotSet:
-            if isinstance(affects, list):
-                affects = ",".join(affects)
-            url_parameters["affects"] = affects
-        if published is not github.GithubObject.NotSet:
-            url_parameters["published"] = published
-        if updated is not github.GithubObject.NotSet:
-            url_parameters["updated"] = updated
-        if modified is not github.GithubObject.NotSet:
-            url_parameters["modified"] = modified
-        if before is not github.GithubObject.NotSet:
-            url_parameters["before"] = before
-        if after is not github.GithubObject.NotSet:
-            url_parameters["after"] = after
-        if sort is not github.GithubObject.NotSet:
-            assert sort in ("published", "updated"), sort
-            url_parameters["sort"] = sort
-        if direction is not github.GithubObject.NotSet:
-            assert direction in ("asc", "desc"), direction
-            url_parameters["direction"] = direction
-        return github.PaginatedList.PaginatedList(
-            github.GlobalAdvisory.GlobalAdvisory,
-            self.__requester,
-            "/advisories",
-            url_parameters,
-        )
+        pass
 
     def search_repositories(
         self,
@@ -682,31 +531,7 @@ class Github:
         :param order: string ('asc', 'desc')
         :param qualifiers: keyword dict query qualifiers
         """
-        assert isinstance(query, str), query
-        url_parameters = dict()
-        if sort is not NotSet:  # pragma no branch (Should be covered)
-            assert sort in ("stars", "forks", "updated"), sort
-            url_parameters["sort"] = sort
-        if order is not NotSet:  # pragma no branch (Should be covered)
-            assert order in ("asc", "desc"), order
-            url_parameters["order"] = order
-
-        query_chunks = []
-        if query:  # pragma no branch (Should be covered)
-            query_chunks.append(query)
-
-        for qualifier, value in qualifiers.items():
-            query_chunks.append(f"{qualifier}:{value}")
-
-        url_parameters["q"] = " ".join(query_chunks)
-        assert url_parameters["q"], "need at least one qualifier"
-
-        return PaginatedList(
-            github.Repository.RepositorySearchResult,
-            self.__requester,
-            "/search/repositories",
-            url_parameters,
-        )
+        pass
 
     def search_users(
         self,
@@ -723,31 +548,7 @@ class Github:
         :param qualifiers: keyword dict query qualifiers
         :rtype: :class:`PaginatedList` of :class:`github.NamedUser.NamedUserSearchResult`
         """
-        assert isinstance(query, str), query
-        url_parameters = dict()
-        if sort is not NotSet:
-            assert sort in ("followers", "repositories", "joined"), sort
-            url_parameters["sort"] = sort
-        if order is not NotSet:
-            assert order in ("asc", "desc"), order
-            url_parameters["order"] = order
-
-        query_chunks = []
-        if query:
-            query_chunks.append(query)
-
-        for qualifier, value in qualifiers.items():
-            query_chunks.append(f"{qualifier}:{value}")
-
-        url_parameters["q"] = " ".join(query_chunks)
-        assert url_parameters["q"], "need at least one qualifier"
-
-        return PaginatedList(
-            github.NamedUser.NamedUserSearchResult,
-            self.__requester,
-            "/search/users",
-            url_parameters,
-        )
+        pass
 
     def search_issues(
         self,
@@ -764,26 +565,7 @@ class Github:
         :param qualifiers: keyword dict query qualifiers
         :rtype: :class:`PaginatedList` of :class:`github.Issue.IssueSearchResult`
         """
-        assert isinstance(query, str), query
-        url_parameters = dict()
-        if sort is not NotSet:
-            assert sort in ("comments", "created", "updated"), sort
-            url_parameters["sort"] = sort
-        if order is not NotSet:
-            assert order in ("asc", "desc"), order
-            url_parameters["order"] = order
-
-        query_chunks = []
-        if query:  # pragma no branch (Should be covered)
-            query_chunks.append(query)
-
-        for qualifier, value in qualifiers.items():
-            query_chunks.append(f"{qualifier}:{value}")
-
-        url_parameters["q"] = " ".join(query_chunks)
-        assert url_parameters["q"], "need at least one qualifier"
-
-        return PaginatedList(github.Issue.IssueSearchResult, self.__requester, "/search/issues", url_parameters)
+        pass
 
     def search_code(
         self,
@@ -802,34 +584,7 @@ class Github:
         :param qualifiers: keyword dict query qualifiers
         :rtype: :class:`PaginatedList` of :class:`github.ContentFile.ContentFileSearchResult`
         """
-        assert isinstance(query, str), query
-        url_parameters = dict()
-        if sort is not NotSet:  # pragma no branch (Should be covered)
-            assert sort in ("indexed",), sort
-            url_parameters["sort"] = sort
-        if order is not NotSet:  # pragma no branch (Should be covered)
-            assert order in ("asc", "desc"), order
-            url_parameters["order"] = order
-
-        query_chunks = []
-        if query:  # pragma no branch (Should be covered)
-            query_chunks.append(query)
-
-        for qualifier, value in qualifiers.items():
-            query_chunks.append(f"{qualifier}:{value}")
-
-        url_parameters["q"] = " ".join(query_chunks)
-        assert url_parameters["q"], "need at least one qualifier"
-
-        headers = {"Accept": Consts.highLightSearchPreview} if highlight else None
-
-        return PaginatedList(
-            github.ContentFile.ContentFileSearchResult,
-            self.__requester,
-            "/search/code",
-            url_parameters,
-            headers=headers,
-        )
+        pass
 
     def search_commits(
         self,
@@ -846,32 +601,7 @@ class Github:
         :param qualifiers: keyword dict query qualifiers
         :rtype: :class:`PaginatedList` of :class:`github.Commit.CommitSearchResult`
         """
-        assert isinstance(query, str), query
-        url_parameters = dict()
-        if sort is not NotSet:
-            assert sort in ("author-date", "committer-date"), sort
-            url_parameters["sort"] = sort
-        if order is not NotSet:
-            assert order in ("asc", "desc"), order
-            url_parameters["order"] = order
-
-        query_chunks = []
-        if query:
-            query_chunks.append(query)
-
-        for qualifier, value in qualifiers.items():
-            query_chunks.append(f"{qualifier}:{value}")
-
-        url_parameters["q"] = " ".join(query_chunks)
-        assert url_parameters["q"], "need at least one qualifier"
-
-        return PaginatedList(
-            github.Commit.CommitSearchResult,
-            self.__requester,
-            "/search/commits",
-            url_parameters,
-            headers={"Accept": Consts.mediaTypeCommitSearchPreview},
-        )
+        pass
 
     def search_topics(self, query: str, **qualifiers: Any) -> PaginatedList[Topic]:
         """
@@ -880,26 +610,7 @@ class Github:
         :param qualifiers: keyword dict query qualifiers
         :rtype: :class:`PaginatedList` of :class:`github.Topic.Topic`
         """
-        assert isinstance(query, str), query
-        url_parameters = dict()
-
-        query_chunks = []
-        if query:  # pragma no branch (Should be covered)
-            query_chunks.append(query)
-
-        for qualifier, value in qualifiers.items():
-            query_chunks.append(f"{qualifier}:{value}")
-
-        url_parameters["q"] = " ".join(query_chunks)
-        assert url_parameters["q"], "need at least one qualifier"
-
-        return PaginatedList(
-            github.Topic.Topic,
-            self.__requester,
-            "/search/topics",
-            url_parameters,
-            headers={"Accept": Consts.mediaTypeTopicsPreview},
-        )
+        pass
 
     def render_markdown(self, text: str, context: Opt[Repository] = NotSet) -> str:
         """
@@ -908,31 +619,20 @@ class Github:
         :param context: :class:`github.Repository.Repository`
         :rtype: string
         """
-        assert isinstance(text, str), text
-        assert context is NotSet or isinstance(context, github.Repository.Repository), context
-        post_parameters = {"text": text}
-        if is_defined(context):
-            post_parameters["mode"] = "gfm"
-            post_parameters["context"] = context._identity
-        status, headers, data = self.__requester.requestJson("POST", "/markdown", input=post_parameters)
-        return data
+        pass
 
     def get_hook(self, name: str) -> HookDescription:
         """
         :calls: `GET /hooks/{name} <https://docs.github.com/en/rest/reference/repos#webhooks>`_
         """
-        assert isinstance(name, str), name
-        name = urllib.parse.quote(name, safe="")
-        headers, attributes = self.__requester.requestJsonAndCheck("GET", f"/hooks/{name}")
-        return HookDescription(self.__requester, headers, attributes)
+        pass
 
     def get_hooks(self) -> list[HookDescription]:
         """
         :calls: `GET /hooks <https://docs.github.com/en/rest/reference/repos#webhooks>`_
         :rtype: list of :class:`github.HookDescription.HookDescription`
         """
-        headers, data = self.__requester.requestJsonAndCheck("GET", "/hooks")
-        return [HookDescription(self.__requester, headers, attributes) for attributes in data]
+        pass
 
     def get_hook_delivery(self, hook_id: int, delivery_id: int) -> HookDelivery:
         """
@@ -941,10 +641,7 @@ class Github:
         :param delivery_id: integer
         :rtype: :class:`HookDelivery`
         """
-        assert isinstance(hook_id, int), hook_id
-        assert isinstance(delivery_id, int), delivery_id
-        headers, attributes = self.__requester.requestJsonAndCheck("GET", f"/hooks/{hook_id}/deliveries/{delivery_id}")
-        return HookDelivery(self.__requester, headers, attributes)
+        pass
 
     def get_hook_deliveries(self, hook_id: int) -> list[HookDeliverySummary]:
         """
@@ -952,33 +649,26 @@ class Github:
         :param hook_id: integer
         :rtype: list of :class:`HookDeliverySummary`
         """
-        assert isinstance(hook_id, int), hook_id
-        headers, data = self.__requester.requestJsonAndCheck("GET", f"/hooks/{hook_id}/deliveries")
-        return [HookDeliverySummary(self.__requester, headers, attributes) for attributes in data]
+        pass
 
     def get_gitignore_templates(self) -> list[str]:
         """
         :calls: `GET /gitignore/templates <https://docs.github.com/en/rest/reference/gitignore>`_
         """
-        headers, data = self.__requester.requestJsonAndCheck("GET", "/gitignore/templates")
-        return data
+        pass
 
     def get_gitignore_template(self, name: str) -> GitignoreTemplate:
         """
         :calls: `GET /gitignore/templates/{name} <https://docs.github.com/en/rest/reference/gitignore>`_
         """
-        assert isinstance(name, str), name
-        name = urllib.parse.quote(name)
-        headers, attributes = self.__requester.requestJsonAndCheck("GET", f"/gitignore/templates/{name}")
-        return github.GitignoreTemplate.GitignoreTemplate(self.__requester, headers, attributes)
+        pass
 
     def get_emojis(self) -> dict[str, str]:
         """
         :calls: `GET /emojis <https://docs.github.com/en/rest/reference/emojis>`_
         :rtype: dictionary of type => url for emoji`
         """
-        headers, attributes = self.__requester.requestJsonAndCheck("GET", "/emojis")
-        return attributes
+        pass
 
     def create_from_raw_data(
         self, klass: type[TGithubObject], raw_data: dict[str, Any], headers: dict[str, str | int] | None = None
@@ -993,12 +683,7 @@ class Github:
         :rtype: instance of class ``klass``
 
         """
-        if headers is None:
-            headers = {}
-
-        if issubclass(klass, CompletableGithubObject):
-            return klass(self.__requester, headers, raw_data, completed=True)  # type: ignore
-        return klass(self.__requester, headers, raw_data)
+        pass
 
     def dump(self, obj: GithubObject, file: BinaryIO, protocol: int = 0) -> None:
         """
@@ -1012,7 +697,7 @@ class Github:
             stream-format>`_
 
         """
-        pickle.dump((obj.__class__, obj.raw_data, obj.raw_headers), file, protocol)
+        pass
 
     def load(self, f: BinaryIO) -> Any:
         """
@@ -1022,32 +707,13 @@ class Github:
         :return: the unpickled object
 
         """
-        return self.create_from_raw_data(*pickle.load(f))
+        pass
 
     def get_oauth_application(self, client_id: str, client_secret: str) -> ApplicationOAuth:
-        return github.ApplicationOAuth.ApplicationOAuth(
-            self.__requester,
-            headers={},
-            attributes={"client_id": client_id, "client_secret": client_secret},
-        )
+        pass
 
     def get_app(self, slug: Opt[str] = NotSet) -> GithubApp:
         """
         :calls: `GET /apps/{app_slug} <https://docs.github.com/en/rest/reference/apps>`_ or `GET /app <https://docs.github.com/en/rest/reference/apps>`_
         """
-
-        if slug is NotSet:
-            # with no slug given, calling /app returns the authenticated app,
-            # including the actual /apps/{slug}
-            warnings.warn(
-                "Argument slug is mandatory, calling this method without the slug argument is deprecated, please use "
-                "github.GithubIntegration(auth=github.Auth.AppAuth(...)).get_app() instead",
-                category=DeprecationWarning,
-                stacklevel=2,
-            )
-            return GithubIntegration(**self.__requester.kwargs).get_app()
-        else:
-            assert isinstance(slug, str), slug
-            # with a slug given, we can lazily load the GithubApp
-            slug = urllib.parse.quote(slug, safe="")
-            return github.GithubApp.GithubApp(self.__requester, {}, {"url": f"/apps/{slug}"}, completed=False)
+        pass

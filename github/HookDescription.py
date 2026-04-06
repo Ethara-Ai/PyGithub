@@ -49,36 +49,26 @@ class HookDescription(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._events: Attribute[list[str]] = NotSet
-        self._name: Attribute[str] = NotSet
-        self._schema: Attribute[list[list[str]]] = NotSet
-        self._supported_events: Attribute[list[str]] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"name": self._name.value})
 
     @property
     def events(self) -> list[str]:
-        return self._events.value
+        pass
 
     @property
     def name(self) -> str:
-        return self._name.value
+        pass
 
     @property
     def schema(self) -> list[list[str]]:
-        return self._schema.value
+        pass
 
     @property
     def supported_events(self) -> list[str]:
-        return self._supported_events.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "events" in attributes:  # pragma no branch
-            self._events = self._makeListOfStringsAttribute(attributes["events"])
-        if "name" in attributes:  # pragma no branch
-            self._name = self._makeStringAttribute(attributes["name"])
-        if "schema" in attributes:  # pragma no branch
-            self._schema = self._makeListOfListOfStringsAttribute(attributes["schema"])
-        if "supported_events" in attributes:  # pragma no branch
-            self._supported_events = self._makeListOfStringsAttribute(attributes["supported_events"])
+        pass

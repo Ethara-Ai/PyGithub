@@ -62,55 +62,36 @@ class EnvironmentProtectionRule(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._id: Attribute[int] = NotSet
-        self._node_id: Attribute[str] = NotSet
-        self._prevent_self_review: Attribute[bool] = NotSet
-        self._reviewers: Attribute[list[EnvironmentProtectionRuleReviewer]] = NotSet
-        self._type: Attribute[str] = NotSet
-        self._wait_timer: Attribute[int] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"id": self._id.value})
 
     @property
     def id(self) -> int:
-        return self._id.value
+        pass
 
     @property
     def node_id(self) -> str:
-        return self._node_id.value
+        pass
 
     @property
     def prevent_self_review(self) -> bool:
-        return self._prevent_self_review.value
+        pass
 
     @property
     def reviewers(
         self,
     ) -> list[EnvironmentProtectionRuleReviewer]:
-        return self._reviewers.value
+        pass
 
     @property
     def type(self) -> str:
-        return self._type.value
+        pass
 
     @property
     def wait_timer(self) -> int:
-        return self._wait_timer.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "id" in attributes:  # pragma no branch
-            self._id = self._makeIntAttribute(attributes["id"])
-        if "node_id" in attributes:  # pragma no branch
-            self._node_id = self._makeStringAttribute(attributes["node_id"])
-        if "prevent_self_review" in attributes:
-            self._prevent_self_review = self._makeBoolAttribute(attributes["prevent_self_review"])
-        if "reviewers" in attributes:  # pragma no branch
-            self._reviewers = self._makeListOfClassesAttribute(
-                github.EnvironmentProtectionRuleReviewer.EnvironmentProtectionRuleReviewer,
-                attributes["reviewers"],
-            )
-        if "type" in attributes:  # pragma no branch
-            self._type = self._makeStringAttribute(attributes["type"])
-        if "wait_timer" in attributes:  # pragma no branch
-            self._wait_timer = self._makeIntAttribute(attributes["wait_timer"])
+        pass

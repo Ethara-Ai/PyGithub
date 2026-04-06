@@ -65,147 +65,84 @@ class CodeScanAlert(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._assignees: Attribute[list[NamedUser]] = NotSet
-        self._created_at: Attribute[datetime] = NotSet
-        self._dismissal_approved_by: Attribute[NamedUser | Organization] = NotSet
-        self._dismissed_at: Attribute[datetime | None] = NotSet
-        self._dismissed_by: Attribute[NamedUser | None] = NotSet
-        self._dismissed_comment: Attribute[str | None] = NotSet
-        self._dismissed_reason: Attribute[str | None] = NotSet
-        self._fixed_at: Attribute[datetime | None] = NotSet
-        self._html_url: Attribute[str] = NotSet
-        self._instances_url: Attribute[str] = NotSet
-        self._most_recent_instance: Attribute[CodeScanAlertInstance] = NotSet
-        self._number: Attribute[int] = NotSet
-        self._rule: Attribute[CodeScanRule] = NotSet
-        self._state: Attribute[str] = NotSet
-        self._tool: Attribute[CodeScanTool] = NotSet
-        self._updated_at: Attribute[datetime] = NotSet
-        self._url: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"number": self.number, "id": self.rule.id})
 
     @property
     def assignees(self) -> list[NamedUser]:
-        return self._assignees.value
+        pass
 
     @property
     def created_at(self) -> datetime:
-        return self._created_at.value
+        pass
 
     @property
     def dismissal_approved_by(self) -> NamedUser | Organization:
-        return self._dismissal_approved_by.value
+        pass
 
     @property
     def dismissed_at(self) -> datetime | None:
-        return self._dismissed_at.value
+        pass
 
     @property
     def dismissed_by(self) -> NamedUser | None:
-        return self._dismissed_by.value
+        pass
 
     @property
     def dismissed_comment(self) -> str | None:
-        return self._dismissed_comment.value
+        pass
 
     @property
     def dismissed_reason(self) -> str | None:
-        return self._dismissed_reason.value
+        pass
 
     @property
     def fixed_at(self) -> datetime | None:
-        return self._fixed_at.value
+        pass
 
     @property
     def html_url(self) -> str:
-        return self._html_url.value
+        pass
 
     @property
     def instances_url(self) -> str:
-        return self._instances_url.value
+        pass
 
     @property
     def most_recent_instance(self) -> CodeScanAlertInstance:
-        return self._most_recent_instance.value
+        pass
 
     @property
     def number(self) -> int:
-        return self._number.value
+        pass
 
     @property
     def rule(self) -> CodeScanRule:
-        return self._rule.value
+        pass
 
     @property
     def state(self) -> str:
-        return self._state.value
+        pass
 
     @property
     def tool(self) -> CodeScanTool:
-        return self._tool.value
+        pass
 
     @property
     def updated_at(self) -> datetime:
-        return self._updated_at.value
+        pass
 
     @property
     def url(self) -> str:
-        return self._url.value
+        pass
 
     def get_instances(self) -> PaginatedList[CodeScanAlertInstance]:
         """
         :calls: `GET /repos/{owner}/{repo}/code-scanning/alerts/{alert_number}/instances <https://docs.github.com/en/rest/code-scanning/code-scanning#list-instances-of-a-code-scanning-alert>`_
         """
-        return PaginatedList(
-            github.CodeScanAlertInstance.CodeScanAlertInstance,
-            self._requester,
-            self.instances_url,
-            None,
-        )
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "assignees" in attributes:  # pragma no branch
-            self._assignees = self._makeListOfClassesAttribute(github.NamedUser.NamedUser, attributes["assignees"])
-        if "created_at" in attributes:  # pragma no branch
-            self._created_at = self._makeDatetimeAttribute(attributes["created_at"])
-        if "dismissal_approved_by" in attributes:  # pragma no branch
-            self._dismissal_approved_by = self._makeUnionClassAttributeFromTypeKey(
-                "type",
-                "User",
-                attributes["dismissal_approved_by"],
-                (github.NamedUser.NamedUser, "User"),
-                (github.Organization.Organization, "Organization"),
-            )
-        if "dismissed_at" in attributes:  # pragma no branch
-            self._dismissed_at = self._makeDatetimeAttribute(attributes["dismissed_at"])
-        if "dismissed_by" in attributes:  # pragma no branch
-            self._dismissed_by = self._makeClassAttribute(github.NamedUser.NamedUser, attributes["dismissed_by"])
-        if "dismissed_comment" in attributes:  # pragma no branch
-            self._dismissed_comment = self._makeStringAttribute(attributes["dismissed_comment"])
-        if "dismissed_reason" in attributes:  # pragma no branch
-            self._dismissed_reason = self._makeStringAttribute(attributes["dismissed_reason"])
-        if "fixed_at" in attributes:  # pragma no branch
-            self._fixed_at = self._makeDatetimeAttribute(attributes["fixed_at"])
-        if "html_url" in attributes:  # pragma no branch
-            self._html_url = self._makeStringAttribute(attributes["html_url"])
-        if "instances_url" in attributes:  # pragma no branch
-            self._instances_url = self._makeStringAttribute(attributes["instances_url"])
-        if "most_recent_instance" in attributes:  # pragma no branch
-            self._most_recent_instance = self._makeClassAttribute(
-                github.CodeScanAlertInstance.CodeScanAlertInstance,
-                attributes["most_recent_instance"],
-            )
-        if "number" in attributes:  # pragma no branch
-            self._number = self._makeIntAttribute(attributes["number"])
-        if "rule" in attributes:  # pragma no branch
-            self._rule = self._makeClassAttribute(github.CodeScanRule.CodeScanRule, attributes["rule"])
-        if "state" in attributes:  # pragma no branch
-            self._state = self._makeStringAttribute(attributes["state"])
-        if "tool" in attributes:  # pragma no branch
-            self._tool = self._makeClassAttribute(github.CodeScanTool.CodeScanTool, attributes["tool"])
-        if "updated_at" in attributes:  # pragma no branch
-            self._updated_at = self._makeDatetimeAttribute(attributes["updated_at"])
-        if "url" in attributes:  # pragma no branch
-            self._url = self._makeStringAttribute(attributes["url"])
+        pass

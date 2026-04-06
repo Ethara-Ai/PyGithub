@@ -65,156 +65,80 @@ class BranchProtection(github.GithubObject.CompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._allow_deletions: Attribute[bool] = NotSet
-        self._allow_force_pushes: Attribute[bool] = NotSet
-        self._allow_fork_syncing: Attribute[bool] = NotSet
-        self._block_creations: Attribute[bool] = NotSet
-        self._enabled: Attribute[bool] = NotSet
-        self._enforce_admins: Attribute[bool] = NotSet
-        self._lock_branch: Attribute[bool] = NotSet
-        self._name: Attribute[str] = NotSet
-        self._protection_url: Attribute[str] = NotSet
-        self._required_conversation_resolution: Attribute[bool] = NotSet
-        self._required_linear_history: Attribute[bool] = github.GithubObject.NotSet
-        self._required_pull_request_reviews: Attribute[RequiredPullRequestReviews] = NotSet
-        self._required_signatures: Attribute[bool] = NotSet
-        self._required_status_checks: Attribute[RequiredStatusChecks] = NotSet
-        self._restrictions: Attribute[dict[str, Any]] = NotSet
-        self._team_push_restrictions: Opt[str] = NotSet
-        self._url: Attribute[str] = NotSet
-        self._user_push_restrictions: Opt[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"url": self._url.value})
 
     @property
     def allow_deletions(self) -> bool:
-        self._completeIfNotSet(self._allow_deletions)
-        return self._allow_deletions.value
+        pass
 
     @property
     def allow_force_pushes(self) -> bool:
-        self._completeIfNotSet(self._allow_force_pushes)
-        return self._allow_force_pushes.value
+        pass
 
     @property
     def allow_fork_syncing(self) -> bool:
-        self._completeIfNotSet(self._allow_fork_syncing)
-        return self._allow_fork_syncing.value
+        pass
 
     @property
     def block_creations(self) -> bool:
-        return self._block_creations.value
+        pass
 
     @property
     def enabled(self) -> bool:
-        return self._enabled.value
+        pass
 
     @property
     def enforce_admins(self) -> bool:
-        self._completeIfNotSet(self._enforce_admins)
-        return self._enforce_admins.value
+        pass
 
     @property
     def lock_branch(self) -> bool:
-        self._completeIfNotSet(self._lock_branch)
-        return self._lock_branch.value
+        pass
 
     @property
     def name(self) -> str:
-        return self._name.value
+        pass
 
     @property
     def protection_url(self) -> str:
-        return self._protection_url.value
+        pass
 
     @property
     def required_conversation_resolution(self) -> bool:
-        self._completeIfNotSet(self._required_conversation_resolution)
-        return self._required_conversation_resolution.value
+        pass
 
     @property
     def required_linear_history(self) -> bool:
-        self._completeIfNotSet(self._required_linear_history)
-        return self._required_linear_history.value
+        pass
 
     @property
     def required_pull_request_reviews(self) -> RequiredPullRequestReviews:
-        self._completeIfNotSet(self._required_pull_request_reviews)
-        return self._required_pull_request_reviews.value
+        pass
 
     @property
     def required_signatures(self) -> bool:
-        return self._required_signatures.value
+        pass
 
     @property
     def required_status_checks(self) -> RequiredStatusChecks:
-        self._completeIfNotSet(self._required_status_checks)
-        return self._required_status_checks.value
+        pass
 
     @property
     def restrictions(self) -> dict[str, Any]:
-        return self._restrictions.value
+        pass
 
     @property
     def url(self) -> str:
-        return self._url.value
+        pass
 
     def get_user_push_restrictions(self) -> PaginatedList[NamedUser] | None:
-        if not is_defined(self._user_push_restrictions):
-            return None
-        return PaginatedList(
-            github.NamedUser.NamedUser,
-            self._requester,
-            self._user_push_restrictions,
-            None,
-        )
+        pass
 
     def get_team_push_restrictions(self) -> PaginatedList[Team] | None:
-        if not is_defined(self._team_push_restrictions):
-            return None
-        return github.PaginatedList.PaginatedList(github.Team.Team, self._requester, self._team_push_restrictions, None)
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "allow_deletions" in attributes:  # pragma no branch
-            self._allow_deletions = self._makeBoolAttribute(attributes["allow_deletions"]["enabled"])
-        if "allow_force_pushes" in attributes:  # pragma no branch
-            self._allow_force_pushes = self._makeBoolAttribute(attributes["allow_force_pushes"]["enabled"])
-        if "allow_fork_syncing" in attributes:  # pragma no branch
-            self._allow_fork_syncing = self._makeBoolAttribute(attributes["allow_fork_syncing"]["enabled"])
-        if "block_creations" in attributes:  # pragma no branch
-            self._block_creations = self._makeBoolAttribute(attributes["block_creations"]["enabled"])
-        if "enabled" in attributes:  # pragma no branch
-            self._enabled = self._makeBoolAttribute(attributes["enabled"])
-        if "enforce_admins" in attributes:  # pragma no branch
-            self._enforce_admins = self._makeBoolAttribute(attributes["enforce_admins"]["enabled"])
-        if "lock_branch" in attributes:  # pragma no branch
-            self._lock_branch = self._makeBoolAttribute(attributes["lock_branch"]["enabled"])
-        if "name" in attributes:  # pragma no branch
-            self._name = self._makeStringAttribute(attributes["name"])
-        if "protection_url" in attributes:  # pragma no branch
-            self._protection_url = self._makeStringAttribute(attributes["protection_url"])
-        if "required_conversation_resolution" in attributes:  # pragma no branch
-            self._required_conversation_resolution = self._makeBoolAttribute(
-                attributes["required_conversation_resolution"]["enabled"]
-            )
-        if "required_linear_history" in attributes:  # pragma no branch
-            self._required_linear_history = self._makeBoolAttribute(attributes["required_linear_history"]["enabled"])
-        if "required_pull_request_reviews" in attributes:  # pragma no branch
-            self._required_pull_request_reviews = self._makeClassAttribute(
-                github.RequiredPullRequestReviews.RequiredPullRequestReviews,
-                attributes["required_pull_request_reviews"],
-            )
-        if "required_signatures" in attributes:  # pragma no branch
-            self._required_signatures = self._makeBoolAttribute(attributes["required_signatures"]["enabled"])
-        if "required_status_checks" in attributes:  # pragma no branch
-            self._required_status_checks = self._makeClassAttribute(
-                github.RequiredStatusChecks.RequiredStatusChecks,
-                attributes["required_status_checks"],
-            )
-        if "restrictions" in attributes:  # pragma no branch
-            self._restrictions = attributes["restrictions"]
-            self._user_push_restrictions = attributes["restrictions"]["users_url"]
-            self._team_push_restrictions = attributes["restrictions"]["teams_url"]
-        if "url" in attributes:  # pragma no branch
-            self._url = self._makeStringAttribute(attributes["url"])
+        pass

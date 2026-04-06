@@ -103,22 +103,19 @@ class PaginatedListBase(Generic[T]):
             yield from newElements
 
     def _isBiggerThan(self, index: int) -> bool:
-        return len(self.__elements) > index or self._couldGrow()
+        pass
 
     def __fetchToIndex(self, index: int) -> None:
-        while len(self.__elements) <= index and self._couldGrow():
-            self._grow()
+        pass
 
     def _grow(self) -> list[T]:
-        newElements = self._fetchNextPage()
-        self.__elements += newElements
-        return newElements
+        pass
 
     def _clear(self) -> None:
-        self.__elements.clear()
+        pass
 
     def _reverse(self) -> None:
-        self.__elements.reverse()
+        pass
 
     class _Slice:
         def __init__(self, theList: PaginatedListBase[T], theSlice: slice):
@@ -137,7 +134,7 @@ class PaginatedListBase(Generic[T]):
                     return
 
         def __finished(self, index: int) -> bool:
-            return self.__stop is not None and index >= self.__stop
+            pass
 
 
 class PaginatedList(PaginatedListBase[T]):
@@ -249,246 +246,60 @@ class PaginatedList(PaginatedListBase[T]):
 
     @property
     def is_rest(self) -> bool:
-        return self.__is_rest
+        pass
 
     @property
     def is_graphql(self) -> bool:
-        return not self.is_rest
+        pass
 
     def _transformAttributes(self, element: dict[str, Any]) -> dict[str, Any]:
-        if self._attributesTransformer is None:
-            return element
-        return self._attributesTransformer(element)
+        pass
 
     @property
     def totalCount(self) -> int:
-        if self.__totalCount is None:
-            if self.is_rest:
-                params = self.__nextParams.copy()
-                # set per_page = 1 so the totalCount is just the number of pages
-                params.update({"per_page": 1})
-                headers, data = self.__requester.requestJsonAndCheck(
-                    "GET", self.__firstUrl, parameters=params, headers=self.__headers  # type: ignore
-                )
-                links = self.__parseLinkHeader(headers)
-                lastUrl = links.get("last")
-                if lastUrl:
-                    self.__totalCount = int(parse_qs(lastUrl)["page"][0])
-                elif data and "total_count" in data:
-                    self.__totalCount = data["total_count"]
-                elif data:
-                    if isinstance(data, dict):
-                        data = data[self.__list_item]
-                    self.__totalCount = len(data)
-                else:
-                    self.__totalCount = 0
-            else:
-                variables = self.__graphql_variables.copy()
-                if not self._reversed:
-                    variables["first"] = 1
-                    variables["after"] = None
-                else:
-                    variables["last"] = 1
-                    variables["before"] = None
-
-                _, data = self.__requester.graphql_query(self.__graphql_query, variables)  # type: ignore
-                pagination = self._get_graphql_pagination(data["data"], self.__list_item)  # type: ignore
-                self.__totalCount = pagination.get("totalCount")
-        return self.__totalCount  # type: ignore
+        pass
 
     def _getLastPageUrl(self) -> str | None:
-        headers, data = self.__requester.requestJsonAndCheck(
-            "GET", self.__firstUrl, parameters=self.__nextParams, headers=self.__headers  # type: ignore
-        )
-        links = self.__parseLinkHeader(headers)
-        return links.get("last")
+        pass
 
     @property
     def reversed(self) -> PaginatedList[T]:
-        r = PaginatedList(
-            self.__contentClass,
-            self.__requester,
-            self.__firstUrl,
-            self.__firstParams,
-            headers=self.__headers,
-            list_item=self.__list_item,
-            total_count_item=self.__total_count_item,
-            firstData=self.__firstData,
-            firstHeaders=self.__firstHeaders,
-            attributesTransformer=self._attributesTransformer,
-            graphql_query=self.__graphql_query,
-            graphql_variables=self.__graphql_variables,
-        )
-        r.__reverse()
-        return r
+        pass
 
     def __reverse(self) -> None:
-        self._reversed = True
-        if self.is_rest:
-            if self.__lastUrl is None:
-                self.__lastUrl = self._getLastPageUrl()
-            if self.__lastUrl:
-                if self.__lastUrl != self.__firstUrl:
-                    super()._clear()
-                    self.__nextUrl = self.__lastUrl
-                    if self.__nextParams:
-                        # #2929: remove all parameters from self.__nextParams contained in self.__nextUrl
-                        self.__nextParams = {
-                            k: v
-                            for k, v in self.__nextParams.items()
-                            if k not in Requester.get_parameters_of_url(self.__nextUrl).keys()
-                        }
-            super()._reverse()
+        pass
 
     # To support Python's built-in `reversed()` method
     def __reversed__(self) -> PaginatedList[T]:
         return self.reversed
 
     def _couldGrow(self) -> bool:
-        return (
-            self.is_rest
-            and self.__nextUrl is not None
-            or self.is_graphql
-            and (
-                self.__page_info is None
-                or not self._reversed
-                and self.__page_info["hasNextPage"]
-                or self._reversed
-                and self.__page_info["hasPreviousPage"]
-            )
-        )
+        pass
 
     def _get_graphql_pagination(self, data: dict[str, Any], path: list[str]) -> dict[str, Any]:
-        for item in path:
-            if item not in data:
-                raise RuntimeError(f"Pagination path {path} not found in data: {self.paths_of_dict(data)}")
-            data = data[item]
-        return data
+        pass
 
     def _fetchNextPage(self) -> list[T]:
-        if self.is_rest:
-            # REST API pagination
-            headers, data = self.__requester.requestJsonAndCheck(
-                "GET", self.__nextUrl, parameters=self.__nextParams, headers=self.__headers  # type: ignore
-            )
-            data = data if data else []
-            return self._getPage(data, headers)
-        else:
-            # GraphQL API pagination
-            variables = self.__graphql_variables.copy()
-            if not self._reversed:
-                variables["first"] = self.__requester.per_page
-                if self.__page_info is not None:
-                    variables["after"] = self.__page_info["endCursor"]
-            else:
-                variables["last"] = self.__requester.per_page
-                if self.__page_info is not None:
-                    variables["before"] = self.__page_info["startCursor"]
-
-            _, data = self.__requester.graphql_query(self.__graphql_query, variables)  # type: ignore
-
-            pagination = self._get_graphql_pagination(data["data"], self.__list_item)  # type: ignore
-            return self._getPage(pagination, {})
+        pass
 
     def _getPage(self, data: Any, headers: dict[str, str | int] | None) -> list[T]:
-        if self.is_rest:
-            self.__nextUrl = None  # type: ignore
-            if len(data) > 0:
-                links = self.__parseLinkHeader(headers)  # type: ignore
-                if self._reversed:
-                    if "prev" in links:
-                        self.__nextUrl = links["prev"]
-                elif "next" in links:
-                    self.__nextUrl = links["next"]
-                if "last" in links:
-                    self.__lastUrl = links["last"]
-            self.__nextParams = {}
-            if self.__list_item in data:
-                self.__totalCount = data.get(self.__total_count_item)
-                data = data[self.__list_item]
-            content = [
-                self.__contentClass(self.__requester, headers, self._transformAttributes(element))  # type: ignore
-                for element in data
-                if element is not None
-            ]
-            if self._reversed:
-                return content[::-1]
-            return content
-        else:
-            if "pageInfo" not in data:
-                raise RuntimeError(f"Query must provide pagination with pageInfo:\n{self.__graphql_query}")
-
-            self.__page_info = data["pageInfo"]
-            if any(
-                item not in self.__page_info  # type: ignore
-                for item in ["startCursor", "endCursor", "hasNextPage", "hasPreviousPage"]
-            ):
-                raise RuntimeError(f"Query must provide pagination with pageInfo\n{self.__graphql_query}")
-
-            if self.__totalCount is None:
-                if "totalCount" not in data:
-                    raise RuntimeError(f"Query must provide totalCount\n{self.__graphql_query}")
-                self.__totalCount = data["totalCount"]
-
-            if "nodes" not in data:
-                raise RuntimeError(
-                    f"No nodes found under pagination path {self.__list_item}: {self.paths_of_dict(data)}"
-                )
-
-            nodes = data["nodes"]
-            if self._reversed:
-                nodes = nodes[::-1]
-            return [self.__contentClass(self.__requester, {}, element) for element in nodes if element is not None]
+        pass
 
     def __parseLinkHeader(self, headers: dict[str, str | int]) -> dict[str, str]:
-        links = {}
-        if "link" in headers and isinstance(headers["link"], str):
-            linkHeaders = headers["link"].split(", ")
-            for linkHeader in linkHeaders:
-                url, rel, *rest = linkHeader.split("; ")
-                url = url[1:-1]
-                rel = rel[5:-1]
-                links[rel] = url
-        return links
+        pass
 
     def get_page(self, page: int) -> list[T]:
-        if self.is_graphql:
-            raise RuntimeError("Not supported for GraphQL pagination")
-
-        params = dict(self.__firstParams)
-        if page != 0:
-            params["page"] = page + 1
-        if self.__requester.per_page != Consts.DEFAULT_PER_PAGE:
-            params["per_page"] = self.__requester.per_page
-        headers, data = self.__requester.requestJsonAndCheck(
-            "GET", self.__firstUrl, parameters=params, headers=self.__headers  # type: ignore
-        )
-
-        if self.__list_item in data:
-            self.__totalCount = data.get("total_count")
-            data = data[self.__list_item]
-        return [self.__contentClass(self.__requester, headers, self._transformAttributes(element)) for element in data]
+        pass
 
     @classmethod
     def override_attributes(cls, overrides: dict[str, Any]) -> Callable[[dict[str, Any]], dict[str, Any]]:
-        def attributes_transformer(element: dict[str, Any]) -> dict[str, Any]:
-            # Recursively merge overrides with attributes, overriding attributes with overrides
-            element = cls.merge_dicts(element, overrides)
-            return element
-
-        return attributes_transformer
+        pass
 
     @classmethod
     def merge_dicts(cls, d1: dict[str, Any], d2: dict[str, Any]) -> dict[str, Any]:
         # clone d1
-        d1 = d1.copy()
-        for k, v in d2.items():
-            if isinstance(v, dict):
-                d1[k] = cls.merge_dicts(d1.get(k, {}), v)
-            else:
-                d1[k] = v
-        return d1
+        pass
 
     @classmethod
     def paths_of_dict(cls, d: dict) -> dict:
-        return {key: cls.paths_of_dict(val) if isinstance(val, dict) else None for key, val in d.items()}
+        pass

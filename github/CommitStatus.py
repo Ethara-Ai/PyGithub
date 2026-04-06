@@ -65,18 +65,7 @@ class CommitStatus(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._avatar_url: Attribute[str] = NotSet
-        self._context: Attribute[str] = NotSet
-        self._created_at: Attribute[datetime] = NotSet
-        self._creator: Attribute[NamedUser | Organization] = NotSet
-        self._description: Attribute[str] = NotSet
-        self._id: Attribute[int] = NotSet
-        self._node_id: Attribute[str] = NotSet
-        self._required: Attribute[bool] = NotSet
-        self._state: Attribute[str] = NotSet
-        self._target_url: Attribute[str] = NotSet
-        self._updated_at: Attribute[datetime] = NotSet
-        self._url: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__(
@@ -89,80 +78,51 @@ class CommitStatus(NonCompletableGithubObject):
 
     @property
     def avatar_url(self) -> str:
-        return self._avatar_url.value
+        pass
 
     @property
     def context(self) -> str:
-        return self._context.value
+        pass
 
     @property
     def created_at(self) -> datetime:
-        return self._created_at.value
+        pass
 
     @property
     def creator(self) -> NamedUser | Organization:
-        return self._creator.value
+        pass
 
     @property
     def description(self) -> str:
-        return self._description.value
+        pass
 
     @property
     def id(self) -> int:
-        return self._id.value
+        pass
 
     @property
     def node_id(self) -> str:
-        return self._node_id.value
+        pass
 
     @property
     def required(self) -> bool:
-        return self._required.value
+        pass
 
     @property
     def state(self) -> str:
-        return self._state.value
+        pass
 
     @property
     def target_url(self) -> str:
-        return self._target_url.value
+        pass
 
     @property
     def updated_at(self) -> datetime:
-        return self._updated_at.value
+        pass
 
     @property
     def url(self) -> str:
-        return self._url.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "avatar_url" in attributes:  # pragma no branch
-            self._avatar_url = self._makeStringAttribute(attributes["avatar_url"])
-        if "context" in attributes:  # pragma no branch
-            self._context = self._makeStringAttribute(attributes["context"])
-        if "created_at" in attributes:  # pragma no branch
-            self._created_at = self._makeDatetimeAttribute(attributes["created_at"])
-        if "creator" in attributes:  # pragma no branch
-            self._creator = self._makeUnionClassAttributeFromTypeKey(
-                "type",
-                "User",
-                attributes["creator"],
-                (github.NamedUser.NamedUser, "User"),
-                (github.Organization.Organization, "Organization"),
-            )
-        if "description" in attributes:  # pragma no branch
-            self._description = self._makeStringAttribute(attributes["description"])
-        if "id" in attributes:  # pragma no branch
-            self._id = self._makeIntAttribute(attributes["id"])
-        if "node_id" in attributes:  # pragma no branch
-            self._node_id = self._makeStringAttribute(attributes["node_id"])
-        if "required" in attributes:  # pragma no branch
-            self._required = self._makeBoolAttribute(attributes["required"])
-        if "state" in attributes:  # pragma no branch
-            self._state = self._makeStringAttribute(attributes["state"])
-        if "target_url" in attributes:  # pragma no branch
-            self._target_url = self._makeStringAttribute(attributes["target_url"])
-        if "updated_at" in attributes:  # pragma no branch
-            self._updated_at = self._makeDatetimeAttribute(attributes["updated_at"])
-        if "url" in attributes:  # pragma no branch
-            self._url = self._makeStringAttribute(attributes["url"])
+        pass

@@ -47,25 +47,21 @@ class EnvironmentDeploymentBranchPolicy(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._custom_branch_policies: Attribute[bool] = NotSet
-        self._protected_branches: Attribute[bool] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({})
 
     @property
     def custom_branch_policies(self) -> bool:
-        return self._custom_branch_policies.value
+        pass
 
     @property
     def protected_branches(self) -> bool:
-        return self._protected_branches.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "custom_branch_policies" in attributes:  # pragma no branch
-            self._custom_branch_policies = self._makeBoolAttribute(attributes["custom_branch_policies"])
-        if "protected_branches" in attributes:  # pragma no branch
-            self._protected_branches = self._makeBoolAttribute(attributes["protected_branches"])
+        pass
 
 
 class EnvironmentDeploymentBranchPolicyParams:
@@ -80,7 +76,4 @@ class EnvironmentDeploymentBranchPolicyParams:
         self.custom_branch_policies = custom_branch_policies
 
     def _asdict(self) -> dict:
-        return {
-            "protected_branches": self.protected_branches,
-            "custom_branch_policies": self.custom_branch_policies,
-        }
+        pass

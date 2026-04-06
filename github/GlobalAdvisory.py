@@ -54,16 +54,7 @@ class GlobalAdvisory(AdvisoryBase):
     """
 
     def _initAttributes(self) -> None:
-        super()._initAttributes()
-        self._credits: Attribute[list[AdvisoryCreditDetailed]] = NotSet
-        self._epss: Attribute[dict[str, Any]] = NotSet
-        self._github_reviewed_at: Attribute[datetime] = NotSet
-        self._nvd_published_at: Attribute[datetime] = NotSet
-        self._references: Attribute[list[str]] = NotSet
-        self._repository_advisory_url: Attribute[str] = NotSet
-        self._source_code_location: Attribute[str] = NotSet
-        self._type: Attribute[str] = NotSet
-        self._vulnerabilities: Attribute[list[AdvisoryVulnerability]] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"ghsa_id": self.ghsa_id, "summary": self.summary})
@@ -72,69 +63,39 @@ class GlobalAdvisory(AdvisoryBase):
     def credits(
         self,
     ) -> list[AdvisoryCreditDetailed]:
-        return self._credits.value
+        pass
 
     @property
     def epss(self) -> dict[str, Any]:
-        return self._epss.value
+        pass
 
     @property
     def github_reviewed_at(self) -> datetime:
-        return self._github_reviewed_at.value
+        pass
 
     @property
     def nvd_published_at(self) -> datetime:
-        return self._nvd_published_at.value
+        pass
 
     @property
     def references(self) -> list[str]:
-        return self._references.value
+        pass
 
     @property
     def repository_advisory_url(self) -> str:
-        return self._repository_advisory_url.value
+        pass
 
     @property
     def source_code_location(self) -> str:
-        return self._source_code_location.value
+        pass
 
     @property
     def type(self) -> str:
-        return self._type.value
+        pass
 
     @property
     def vulnerabilities(self) -> list[AdvisoryVulnerability]:
-        return self._vulnerabilities.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "credits" in attributes:  # pragma no branch
-            self._credits = self._makeListOfClassesAttribute(
-                github.AdvisoryCreditDetailed.AdvisoryCreditDetailed,
-                attributes["credits"],
-            )
-        if "epss" in attributes:  # pragma no branch
-            self._epss = self._makeDictAttribute(attributes["epss"])
-        if "github_reviewed_at" in attributes:  # pragma no branch
-            assert attributes["github_reviewed_at"] is None or isinstance(
-                attributes["github_reviewed_at"], str
-            ), attributes["github_reviewed_at"]
-            self._github_reviewed_at = self._makeDatetimeAttribute(attributes["github_reviewed_at"])
-        if "nvd_published_at" in attributes:  # pragma no branch
-            assert attributes["nvd_published_at"] is None or isinstance(
-                attributes["nvd_published_at"], str
-            ), attributes["nvd_published_at"]
-            self._nvd_published_at = self._makeDatetimeAttribute(attributes["nvd_published_at"])
-        if "references" in attributes:  # pragma no branch
-            self._references = self._makeListOfStringsAttribute(attributes["references"])
-        if "repository_advisory_url" in attributes:  # pragma no branch
-            self._repository_advisory_url = self._makeStringAttribute(attributes["repository_advisory_url"])
-        if "source_code_location" in attributes:  # pragma no branch
-            self._source_code_location = self._makeStringAttribute(attributes["source_code_location"])
-        if "type" in attributes:  # pragma no branch
-            self._type = self._makeStringAttribute(attributes["type"])
-        if "vulnerabilities" in attributes:
-            self._vulnerabilities = self._makeListOfClassesAttribute(
-                github.AdvisoryVulnerability.AdvisoryVulnerability,
-                attributes["vulnerabilities"],
-            )
-        super()._useAttributes(attributes)
+        pass

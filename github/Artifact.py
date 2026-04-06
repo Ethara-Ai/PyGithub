@@ -66,115 +66,68 @@ class Artifact(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._archive_download_url: Attribute[str] = NotSet
-        self._created_at: Attribute[datetime] = NotSet
-        self._digest: Attribute[str] = NotSet
-        self._expired: Attribute[bool] = NotSet
-        self._expires_at: Attribute[datetime] = NotSet
-        self._head_sha: Attribute[str] = NotSet
-        self._id: Attribute[int] = NotSet
-        self._name: Attribute[str] = NotSet
-        self._node_id: Attribute[str] = NotSet
-        self._size_in_bytes: Attribute[int] = NotSet
-        self._updated_at: Attribute[datetime] = NotSet
-        self._url: Attribute[str] = NotSet
-        self._workflow_run: Attribute[WorkflowRun] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"name": self._name.value, "id": self._id.value})
 
     @property
     def archive_download_url(self) -> str:
-        return self._archive_download_url.value
+        pass
 
     @property
     def created_at(self) -> datetime:
-        return self._created_at.value
+        pass
 
     @property
     def digest(self) -> str:
-        return self._digest.value
+        pass
 
     @property
     def expired(self) -> bool:
-        return self._expired.value
+        pass
 
     @property
     def expires_at(self) -> datetime:
-        return self._expires_at.value
+        pass
 
     @property
     def head_sha(self) -> str:
-        return self._head_sha.value
+        pass
 
     @property
     def id(self) -> int:
-        return self._id.value
+        pass
 
     @property
     def name(self) -> str:
-        return self._name.value
+        pass
 
     @property
     def node_id(self) -> str:
-        return self._node_id.value
+        pass
 
     @property
     def size_in_bytes(self) -> int:
-        return self._size_in_bytes.value
+        pass
 
     @property
     def updated_at(self) -> datetime:
-        return self._updated_at.value
+        pass
 
     @property
     def url(self) -> str:
-        return self._url.value
+        pass
 
     @property
     def workflow_run(self) -> WorkflowRun:
-        return self._workflow_run.value
+        pass
 
     def delete(self) -> bool:
         """
         :calls: `DELETE /repos/{owner}/{repo}/actions/artifacts/{artifact_id} <https://docs.github.com/en/rest/actions/artifacts#delete-an-artifact>`_
         """
-        status, headers, data = self._requester.requestBlob("DELETE", self.url)
-        return status == 204
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "archive_download_url" in attributes:  # pragma no branch
-            self._archive_download_url = self._makeStringAttribute(attributes["archive_download_url"])
-        if "created_at" in attributes:  # pragma no branch
-            assert attributes["created_at"] is None or isinstance(attributes["created_at"], (str,)), attributes[
-                "created_at"
-            ]
-            self._created_at = self._makeDatetimeAttribute(attributes["created_at"])
-        if "digest" in attributes:  # pragma no branch
-            self._digest = self._makeStringAttribute(attributes["digest"])
-        if "expired" in attributes:  # pragma no branch
-            self._expired = self._makeBoolAttribute(attributes["expired"])
-        if "expires_at" in attributes:  # pragma no branch
-            assert attributes["expires_at"] is None or isinstance(attributes["expires_at"], (str,)), attributes[
-                "expires_at"
-            ]
-            self._expires_at = self._makeDatetimeAttribute(attributes["expires_at"])
-        if "head_sha" in attributes:  # pragma no branch
-            self._head_sha = self._makeStringAttribute(attributes["head_sha"])
-        if "id" in attributes:  # pragma no branch
-            self._id = self._makeIntAttribute(attributes["id"])
-        if "name" in attributes:  # pragma no branch
-            self._name = self._makeStringAttribute(attributes["name"])
-        if "node_id" in attributes:  # pragma no branch
-            self._node_id = self._makeStringAttribute(attributes["node_id"])
-        if "size_in_bytes" in attributes:  # pragma no branch
-            self._size_in_bytes = self._makeIntAttribute(attributes["size_in_bytes"])
-        if "updated_at" in attributes:  # pragma no branch
-            assert attributes["updated_at"] is None or isinstance(attributes["updated_at"], (str,)), attributes[
-                "updated_at"
-            ]
-            self._updated_at = self._makeDatetimeAttribute(attributes["updated_at"])
-        if "url" in attributes:  # pragma no branch
-            self._url = self._makeStringAttribute(attributes["url"])
-        if "workflow_run" in attributes:  # pragma no branch
-            self._workflow_run = self._makeClassAttribute(github.WorkflowRun.WorkflowRun, attributes["workflow_run"])
+        pass

@@ -59,9 +59,7 @@ class CodeScanTool(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._guid: Attribute[str] = NotSet
-        self._name: Attribute[str] = NotSet
-        self._version: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__(
@@ -74,20 +72,15 @@ class CodeScanTool(NonCompletableGithubObject):
 
     @property
     def guid(self) -> str:
-        return self._guid.value
+        pass
 
     @property
     def name(self) -> str:
-        return self._name.value
+        pass
 
     @property
     def version(self) -> str:
         return self._version.value
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "guid" in attributes:  # pragma no branch
-            self._guid = self._makeStringAttribute(attributes["guid"])
-        if "name" in attributes:  # pragma no branch
-            self._name = self._makeStringAttribute(attributes["name"])
-        if "version" in attributes:  # pragma no branch
-            self._version = self._makeStringAttribute(attributes["version"])
+        pass

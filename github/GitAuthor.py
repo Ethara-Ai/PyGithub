@@ -65,29 +65,22 @@ class GitAuthor(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._date: Attribute[datetime] = NotSet
-        self._email: Attribute[str] = NotSet
-        self._name: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"name": self._name.value})
 
     @property
     def date(self) -> datetime:
-        return self._date.value
+        pass
 
     @property
     def email(self) -> str:
-        return self._email.value
+        pass
 
     @property
     def name(self) -> str:
-        return self._name.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "date" in attributes:  # pragma no branch
-            self._date = self._makeDatetimeAttribute(attributes["date"])
-        if "email" in attributes:  # pragma no branch
-            self._email = self._makeStringAttribute(attributes["email"])
-        if "name" in attributes:  # pragma no branch
-            self._name = self._makeStringAttribute(attributes["name"])
+        pass

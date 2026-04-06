@@ -74,64 +74,41 @@ class StatsContributor(NonCompletableGithubObject):
         """
 
         def _initAttributes(self) -> None:
-            self._a: Attribute[int] = NotSet
-            self._c: Attribute[int] = NotSet
-            self._d: Attribute[int] = NotSet
-            self._w: Attribute[datetime] = NotSet
+            pass
 
         @property
         def a(self) -> int:
-            return self._a.value
+            pass
 
         @property
         def c(self) -> int:
-            return self._c.value
+            pass
 
         @property
         def d(self) -> int:
-            return self._d.value
+            pass
 
         @property
         def w(self) -> datetime:
-            return self._w.value
+            pass
 
         def _useAttributes(self, attributes: dict[str, Any]) -> None:
-            if "a" in attributes:  # pragma no branch
-                self._a = self._makeIntAttribute(attributes["a"])
-            if "c" in attributes:  # pragma no branch
-                self._c = self._makeIntAttribute(attributes["c"])
-            if "d" in attributes:  # pragma no branch
-                self._d = self._makeIntAttribute(attributes["d"])
-            if "w" in attributes:  # pragma no branch
-                self._w = self._makeTimestampAttribute(attributes["w"])
+            pass
 
     def _initAttributes(self) -> None:
-        self._author: Attribute[NamedUser | Organization] = NotSet
-        self._total: Attribute[int] = NotSet
-        self._weeks: Attribute[list[StatsContributor.Week]] = NotSet
+        pass
 
     @property
     def author(self) -> NamedUser | Organization:
-        return self._author.value
+        pass
 
     @property
     def total(self) -> int:
-        return self._total.value
+        pass
 
     @property
     def weeks(self) -> list[Week]:
-        return self._weeks.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "author" in attributes:  # pragma no branch
-            self._author = self._makeUnionClassAttributeFromTypeKey(
-                "type",
-                "User",
-                attributes["author"],
-                (github.NamedUser.NamedUser, "User"),
-                (github.Organization.Organization, "Organization"),
-            )
-        if "total" in attributes:  # pragma no branch
-            self._total = self._makeIntAttribute(attributes["total"])
-        if "weeks" in attributes:  # pragma no branch
-            self._weeks = self._makeListOfClassesAttribute(self.Week, attributes["weeks"])
+        pass

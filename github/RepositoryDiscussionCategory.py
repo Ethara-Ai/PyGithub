@@ -61,82 +61,51 @@ class RepositoryDiscussionCategory(GraphQlObject, NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._created_at: Attribute[datetime] = NotSet
-        self._description: Attribute[str] = NotSet
-        self._emoji: Attribute[str] = NotSet
-        self._emoji_html: Attribute[str] = NotSet
-        self._id: Attribute[str] = NotSet
-        self._is_answerable: Attribute[bool] = NotSet
-        self._name: Attribute[str] = NotSet
-        self._repository: Attribute[Repository] = NotSet
-        self._slug: Attribute[str] = NotSet
-        self._updated_at: Attribute[datetime] = NotSet
+        pass
 
     @property
     def created_at(self) -> datetime:
-        return self._created_at.value
+        pass
 
     @property
     def description(self) -> str:
-        return self._description.value
+        pass
 
     @property
     def emoji(self) -> str:
-        return self._emoji.value
+        pass
 
     @property
     def emoji_html(self) -> str:
-        return self._emoji_html.value
+        pass
 
     @property
     def id(self) -> str:
-        return self._id.value
+        pass
 
     @property
     def is_answerable(self) -> bool:
-        return self._is_answerable.value
+        pass
 
     @property
     def name(self) -> str:
-        return self._name.value
+        pass
 
     @property
     def node_id(self) -> str:
-        return self.id
+        pass
 
     @property
     def repository(self) -> Repository:
-        return self._repository.value
+        pass
 
     @property
     def slug(self) -> str:
-        return self._slug.value
+        pass
 
     @property
     def updated_at(self) -> datetime:
-        return self._updated_at.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "createdAt" in attributes:  # pragma no branch
-            self._created_at = self._makeDatetimeAttribute(attributes["createdAt"])
-        if "description" in attributes:  # pragma no branch
-            self._description = self._makeStringAttribute(attributes["description"])
-        if "emoji" in attributes:  # pragma no branch
-            self._emoji = self._makeStringAttribute(attributes["emoji"])
-        if "emojiHTML" in attributes:  # pragma no branch
-            self._emoji_html = self._makeStringAttribute(attributes["emojiHTML"])
-        if "id" in attributes:  # pragma no branch
-            self._id = self._makeStringAttribute(attributes["id"])
-        if "isAnswerable" in attributes:  # pragma no branch
-            self._is_answerable = self._makeBoolAttribute(attributes["isAnswerable"])
-        if "name" in attributes:  # pragma no branch
-            self._name = self._makeStringAttribute(attributes["name"])
-        if "repository" in attributes:  # pragma no branch
-            # repository is a REST API object
-            self._repository = self._makeClassAttribute(
-                github.Repository.Repository, as_rest_api_attributes(attributes["repository"])
-            )
-        if "slug" in attributes:  # pragma no branch
-            self._slug = self._makeStringAttribute(attributes["slug"])
-        if "updatedAt" in attributes:  # pragma no branch
-            self._updated_at = self._makeDatetimeAttribute(attributes["updatedAt"])
+        pass

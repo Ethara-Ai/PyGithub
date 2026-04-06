@@ -48,11 +48,7 @@ class CodeScanAlertInstanceLocation(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._end_column: Attribute[int] = NotSet
-        self._end_line: Attribute[int] = NotSet
-        self._path: Attribute[str] = NotSet
-        self._start_column: Attribute[int] = NotSet
-        self._start_line: Attribute[int] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__(
@@ -70,32 +66,23 @@ class CodeScanAlertInstanceLocation(NonCompletableGithubObject):
 
     @property
     def end_column(self) -> int:
-        return self._end_column.value
+        pass
 
     @property
     def end_line(self) -> int:
-        return self._end_line.value
+        pass
 
     @property
     def path(self) -> str:
-        return self._path.value
+        pass
 
     @property
     def start_column(self) -> int:
-        return self._start_column.value
+        pass
 
     @property
     def start_line(self) -> int:
-        return self._start_line.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "end_column" in attributes:  # pragma no branch
-            self._end_column = self._makeIntAttribute(attributes["end_column"])
-        if "end_line" in attributes:  # pragma no branch
-            self._end_line = self._makeIntAttribute(attributes["end_line"])
-        if "path" in attributes:  # pragma no branch
-            self._path = self._makeStringAttribute(attributes["path"])
-        if "start_column" in attributes:  # pragma no branch
-            self._start_column = self._makeIntAttribute(attributes["start_column"])
-        if "start_line" in attributes:  # pragma no branch
-            self._start_line = self._makeIntAttribute(attributes["start_line"])
+        pass

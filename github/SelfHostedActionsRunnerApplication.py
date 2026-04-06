@@ -42,50 +42,34 @@ class SelfHostedActionsRunnerApplication(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._architecture: Attribute[str] = NotSet
-        self._download_url: Attribute[str] = NotSet
-        self._filename: Attribute[str] = NotSet
-        self._os: Attribute[str] = NotSet
-        self._sha256_checksum: Attribute[str] = NotSet
-        self._temp_download_token: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"os": self._os.value})
 
     @property
     def architecture(self) -> str:
-        return self._architecture.value
+        pass
 
     @property
     def download_url(self) -> str:
-        return self._download_url.value
+        pass
 
     @property
     def filename(self) -> str:
-        return self._filename.value
+        pass
 
     @property
     def os(self) -> str:
-        return self._os.value
+        pass
 
     @property
     def sha256_checksum(self) -> str:
-        return self._sha256_checksum.value
+        pass
 
     @property
     def temp_download_token(self) -> str:
-        return self._temp_download_token.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "architecture" in attributes:  # pragma no branch
-            self._architecture = self._makeStringAttribute(attributes["architecture"])
-        if "download_url" in attributes:  # pragma no branch
-            self._download_url = self._makeStringAttribute(attributes["download_url"])
-        if "filename" in attributes:  # pragma no branch
-            self._filename = self._makeStringAttribute(attributes["filename"])
-        if "os" in attributes:
-            self._os = self._makeStringAttribute(attributes["os"])
-        if "sha256_checksum" in attributes:  # pragma no branch
-            self._sha256_checksum = self._makeStringAttribute(attributes["sha256_checksum"])
-        if "temp_download_token" in attributes:  # pragma no branch
-            self._temp_download_token = self._makeStringAttribute(attributes["temp_download_token"])
+        pass

@@ -86,8 +86,7 @@ class GithubRetry(Retry):
         super().__init__(**kwargs)
 
     def new(self, **kw: Any) -> Self:
-        kw.update(dict(secondary_rate_wait=self.secondary_rate_wait))
-        return super().new(**kw)  # type: ignore
+        pass
 
     def increment(  # type: ignore[override]
         self,
@@ -98,137 +97,12 @@ class GithubRetry(Retry):
         _pool: ConnectionPool | None = None,
         _stacktrace: TracebackType | None = None,
     ) -> Retry:
-        if response:
-            # we retry 403 only when there is a Retry-After header (indicating it is retry-able)
-            # or the body message does imply a rate limit error
-            if response.status == 403:
-                self.__log(
-                    logging.INFO,
-                    f"Request {method} {url} failed with {response.status}: {response.reason}",
-                )
-                if "Retry-After" in response.headers:
-                    # Sleeping 'Retry-After' seconds is implemented in urllib3.Retry.sleep() and called by urllib3
-                    self.__log(
-                        logging.INFO,
-                        f'Retrying after {response.headers.get("Retry-After")} seconds',
-                    )
-                else:
-                    content = response.reason
-
-                    # to identify retry-able methods, we inspect the response body
-                    try:
-                        content = self.get_content(response, url)  # type: ignore
-                        content = json.loads(content)  # type: ignore
-                        message = content.get("message")  # type: ignore
-                    except Exception as e:
-                        # we want to fall back to the actual github exception (probably a rate limit error)
-                        # but provide some context why we could not deal with it without another exception
-                        try:
-                            raise RuntimeError("Failed to inspect response message") from e
-                        except RuntimeError as e:
-                            raise GithubException(response.status, content, response.headers) from e  # type: ignore
-
-                    try:
-                        if Requester.isRateLimitError(message):
-                            rate_type = "primary" if Requester.isPrimaryRateLimitError(message) else "secondary"
-                            self.__log(
-                                logging.DEBUG,
-                                f"Response body indicates retry-able {rate_type} rate limit error: {message}",
-                            )
-
-                            # check early that we are retrying at all
-                            retry = super().increment(method, url, response, error, _pool, _stacktrace)
-
-                            # we backoff primary rate limit at least until X-RateLimit-Reset,
-                            # we backoff secondary rate limit at for secondary_rate_wait seconds
-                            backoff = 0.0
-
-                            if Requester.isPrimaryRateLimitError(message):
-                                if "X-RateLimit-Reset" in response.headers:
-                                    value = response.headers.get("X-RateLimit-Reset")
-                                    if value and value.isdigit():
-                                        reset = self.__datetime.fromtimestamp(int(value), timezone.utc)
-                                        delta = reset - self.__datetime.now(timezone.utc)
-                                        resetBackoff = delta.total_seconds()
-
-                                        if resetBackoff > 0:
-                                            self.__log(
-                                                logging.DEBUG,
-                                                f"Reset occurs in {str(delta)} ({value} / {reset})",
-                                            )
-
-                                        # plus 1s as it is not clear when in that second the reset occurs
-                                        backoff = resetBackoff + 1
-                            else:
-                                backoff = self.secondary_rate_wait
-
-                            # we backoff at least retry's next backoff
-                            retry_backoff = retry.get_backoff_time()
-                            if retry_backoff > backoff:
-                                if backoff > 0:
-                                    self.__log(
-                                        logging.DEBUG,
-                                        f"Retry backoff of {retry_backoff}s exceeds "
-                                        f"required rate limit backoff of {backoff}s".replace(".0s", "s"),
-                                    )
-                                backoff = retry_backoff
-
-                            def get_backoff_time() -> float:
-                                return backoff
-
-                            self.__log(
-                                logging.INFO,
-                                f"Setting next backoff to {backoff}s".replace(".0s", "s"),
-                            )
-                            retry.get_backoff_time = get_backoff_time  # type: ignore
-                            return retry
-
-                        self.__log(
-                            logging.DEBUG,
-                            "Response message does not indicate retry-able error",
-                        )
-                        raise Requester.createException(response.status, response.headers, content)  # type: ignore
-                    except (MaxRetryError, GithubException):
-                        raise
-                    except Exception as e:
-                        # we want to fall back to the actual github exception (probably a rate limit error)
-                        # but provide some context why we could not deal with it without another exception
-                        try:
-                            raise RuntimeError("Failed to determine retry backoff") from e
-                        except RuntimeError as e:
-                            raise GithubException(response.status, content, response.headers) from e  # type: ignore
-
-                    raise GithubException(
-                        response.status,  # type: ignore
-                        content,  # type: ignore
-                        response.headers,  # type: ignore
-                    )  # type: ignore
-
-        # retry the request as usual
-        return super().increment(method, url, response, error, _pool, _stacktrace)
+        pass
 
     @staticmethod
     def get_content(resp: HTTPResponse, url: str) -> bytes:  # type: ignore[override]
         # logic taken from HTTPAdapter.build_response (requests.adapters)
-        response = Response()
-
-        # Fallback to None if there's no status_code, for whatever reason.
-        response.status_code = getattr(resp, "status", None)  # type: ignore
-
-        # Make headers case-insensitive.
-        response.headers = CaseInsensitiveDict(getattr(resp, "headers", {}))
-
-        # Set encoding.
-        response.encoding = get_encoding_from_headers(response.headers)
-        response.raw = resp
-        response.reason = response.raw.reason  # type: ignore
-
-        response.url = url
-
-        return response.content
+        pass
 
     def __log(self, level: int, message: str, **kwargs: Any) -> None:
-        if self.__logger is None:
-            self.__logger = logging.getLogger(__name__)
-        if self.__logger.isEnabledFor(level):
-            self.__logger.log(level, message, **kwargs)
+        pass

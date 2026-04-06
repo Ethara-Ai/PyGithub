@@ -69,106 +69,64 @@ class Notification(CompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._id: Attribute[str] = NotSet
-        self._last_read_at: Attribute[datetime] = NotSet
-        self._reason: Attribute[str] = NotSet
-        self._repository: Attribute[github.Repository.Repository] = NotSet
-        self._subject: Attribute[github.NotificationSubject.NotificationSubject] = NotSet
-        self._subscription_url: Attribute[str] = NotSet
-        self._unread: Attribute[bool] = NotSet
-        self._updated_at: Attribute[datetime] = NotSet
-        self._url: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"id": self._id.value, "subject": self._subject.value})
 
     @property
     def id(self) -> str:
-        self._completeIfNotSet(self._id)
-        return self._id.value
+        pass
 
     @property
     def last_read_at(self) -> datetime:
-        self._completeIfNotSet(self._last_read_at)
-        return self._last_read_at.value
+        pass
 
     @property
     def reason(self) -> str:
-        self._completeIfNotSet(self._reason)
-        return self._reason.value
+        pass
 
     @property
     def repository(self) -> github.Repository.Repository:
-        self._completeIfNotSet(self._repository)
-        return self._repository.value
+        pass
 
     @property
     def subject(self) -> github.NotificationSubject.NotificationSubject:
-        self._completeIfNotSet(self._subject)
-        return self._subject.value
+        pass
 
     @property
     def subscription_url(self) -> str:
-        self._completeIfNotSet(self._subscription_url)
-        return self._subscription_url.value
+        pass
 
     @property
     def unread(self) -> bool:
-        self._completeIfNotSet(self._unread)
-        return self._unread.value
+        pass
 
     @property
     def updated_at(self) -> datetime:
-        self._completeIfNotSet(self._updated_at)
-        return self._updated_at.value
+        pass
 
     @property
     def url(self) -> str:
-        self._completeIfNotSet(self._url)
-        return self._url.value
+        pass
 
     def mark_as_read(self) -> None:
         """
         :calls: `PATCH /notifications/threads/{thread_id} <https://docs.github.com/en/rest/reference/activity#notifications>`_
         """
-        headers, data = self._requester.requestJsonAndCheck(
-            "PATCH",
-            self.url,
-        )
+        pass
 
     def mark_as_done(self) -> None:
         """
         :calls: `DELETE /notifications/threads/{thread_id} <https://docs.github.com/en/rest/reference/activity#notifications>`_
         """
-        headers, data = self._requester.requestJsonAndCheck(
-            "DELETE",
-            self.url,
-        )
+        pass
 
     def get_pull_request(self) -> github.PullRequest.PullRequest:
-        return github.PullRequest.PullRequest(self._requester, url=self.subject.url)
+        pass
 
     def get_issue(self) -> github.Issue.Issue:
-        return github.Issue.Issue(self._requester, url=self.subject.url)
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "id" in attributes:  # pragma no branch
-            self._id = self._makeStringAttribute(attributes["id"])
-        if "last_read_at" in attributes:  # pragma no branch
-            self._last_read_at = self._makeDatetimeAttribute(attributes["last_read_at"])
-        if "reason" in attributes:  # pragma no branch
-            self._reason = self._makeStringAttribute(attributes["reason"])
-        if "repository" in attributes:  # pragma no branch
-            self._repository = self._makeClassAttribute(github.Repository.Repository, attributes["repository"])
-        if "subject" in attributes:  # pragma no branch
-            self._subject = self._makeClassAttribute(
-                github.NotificationSubject.NotificationSubject, attributes["subject"]
-            )
-        if "subscription_url" in attributes:  # pragma no branch
-            self._subscription_url = self._makeStringAttribute(attributes["subscription_url"])
-        if "unread" in attributes:  # pragma no branch
-            self._unread = self._makeBoolAttribute(attributes["unread"])
-        if "updated_at" in attributes:  # pragma no branch
-            self._updated_at = self._makeDatetimeAttribute(attributes["updated_at"])
-        if "url" in attributes:  # pragma no branch
-            self._url = self._makeStringAttribute(attributes["url"])
+        pass

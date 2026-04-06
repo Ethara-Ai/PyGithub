@@ -59,9 +59,7 @@ class Referrer(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._count: Attribute[int] = NotSet
-        self._referrer: Attribute[str] = NotSet
-        self._uniques: Attribute[int] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__(
@@ -74,20 +72,15 @@ class Referrer(NonCompletableGithubObject):
 
     @property
     def count(self) -> int:
-        return self._count.value
+        pass
 
     @property
     def referrer(self) -> str:
-        return self._referrer.value
+        pass
 
     @property
     def uniques(self) -> int:
-        return self._uniques.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "count" in attributes:  # pragma no branch
-            self._count = self._makeIntAttribute(attributes["count"])
-        if "referrer" in attributes:  # pragma no branch
-            self._referrer = self._makeStringAttribute(attributes["referrer"])
-        if "uniques" in attributes:  # pragma no branch
-            self._uniques = self._makeIntAttribute(attributes["uniques"])
+        pass

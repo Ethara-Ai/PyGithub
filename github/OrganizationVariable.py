@@ -50,36 +50,22 @@ class OrganizationVariable(Variable):
     """
 
     def _initAttributes(self) -> None:
-        self._created_at: Attribute[datetime] = NotSet
-        self._name: Attribute[str] = NotSet
-        self._selected_repositories: Attribute[PaginatedList[Repository]] = NotSet
-        self._selected_repositories_url: Attribute[str] = NotSet
-        self._updated_at: Attribute[datetime] = NotSet
-        self._url: Attribute[str] = NotSet
-        self._visibility: Attribute[str] = NotSet
+        pass
 
     @property
     def selected_repositories_url(self) -> str:
-        self._completeIfNotSet(self._selected_repositories_url)
-        return self._selected_repositories_url.value
+        pass
 
     @property
     def visibility(self) -> str:
         """
         :type: string
         """
-        self._completeIfNotSet(self._visibility)
-        return self._visibility.value
+        pass
 
     @property
     def selected_repositories(self) -> PaginatedList[Repository]:
-        return PaginatedList(
-            Repository,
-            self._requester,
-            self._selected_repositories_url.value,
-            None,
-            list_item="repositories",
-        )
+        pass
 
     def edit(
         self,
@@ -93,21 +79,7 @@ class OrganizationVariable(Variable):
         :param visibility: string
         :rtype: bool
         """
-        assert isinstance(value, str), value
-        assert isinstance(visibility, str), visibility
-
-        patch_parameters: dict[str, Any] = {
-            "name": self.name,
-            "value": value,
-            "visibility": visibility,
-        }
-
-        status, _, _ = self._requester.requestJson(
-            "PATCH",
-            f"{self.url}/actions/variables/{self.name}",
-            input=patch_parameters,
-        )
-        return status == 204
+        pass
 
     def add_repo(self, repo: Repository) -> bool:
         """
@@ -115,10 +87,7 @@ class OrganizationVariable(Variable):
         :param repo: github.Repository.Repository
         :rtype: bool
         """
-        if self.visibility != "selected":
-            return False
-        self._requester.requestJsonAndCheck("PUT", f"{self._selected_repositories_url.value}/{repo.id}")
-        return True
+        pass
 
     def remove_repo(self, repo: Repository) -> bool:
         """
@@ -126,25 +95,7 @@ class OrganizationVariable(Variable):
         :param repo: github.Repository.Repository
         :rtype: bool
         """
-        if self.visibility != "selected":
-            return False
-        self._requester.requestJsonAndCheck("DELETE", f"{self._selected_repositories_url.value}/{repo.id}")
-        return True
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "created_at" in attributes:
-            self._created_at = self._makeDatetimeAttribute(attributes["created_at"])
-        if "name" in attributes:
-            self._name = self._makeStringAttribute(attributes["name"])
-        elif "url" in attributes and attributes["url"]:
-            quoted_name = attributes["url"].split("/")[-1]
-            name = urllib.parse.unquote(quoted_name)
-            self._name = self._makeStringAttribute(name)
-        if "selected_repositories_url" in attributes:
-            self._selected_repositories_url = self._makeStringAttribute(attributes["selected_repositories_url"])
-        if "updated_at" in attributes:
-            self._updated_at = self._makeDatetimeAttribute(attributes["updated_at"])
-        if "url" in attributes:
-            self._url = self._makeStringAttribute(attributes["url"])
-        if "visibility" in attributes:
-            self._visibility = self._makeStringAttribute(attributes["visibility"])
+        pass

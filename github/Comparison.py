@@ -67,37 +67,22 @@ class Comparison(CompletableGithubObjectWithPaginatedProperty):
     """
 
     def _initAttributes(self) -> None:
-        super()._initAttributes()
-        self._ahead_by: Attribute[int] = NotSet
-        self._base_commit: Attribute[Commit] = NotSet
-        self._behind_by: Attribute[int] = NotSet
-        self._commits: Attribute[list[Commit]] = NotSet
-        self._diff_url: Attribute[str] = NotSet
-        self._files: Attribute[list[github.File.File]] = NotSet
-        self._html_url: Attribute[str] = NotSet
-        self._merge_base_commit: Attribute[Commit] = NotSet
-        self._patch_url: Attribute[str] = NotSet
-        self._permalink_url: Attribute[str] = NotSet
-        self._status: Attribute[str] = NotSet
-        self._total_commits: Attribute[int] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"url": self._url.value})
 
     @property
     def ahead_by(self) -> int:
-        self._completeIfNotSet(self._ahead_by)
-        return self._ahead_by.value
+        pass
 
     @property
     def base_commit(self) -> Commit:
-        self._completeIfNotSet(self._base_commit)
-        return self._base_commit.value
+        pass
 
     @property
     def behind_by(self) -> int:
-        self._completeIfNotSet(self._behind_by)
-        return self._behind_by.value
+        pass
 
     @property
     def commits(self) -> PaginatedList[Commit]:
@@ -112,59 +97,42 @@ class Comparison(CompletableGithubObjectWithPaginatedProperty):
 
         At most 10000 commits can be retrieved.
         """
-        return PaginatedList(
-            github.Commit.Commit,
-            self._requester,
-            self.url,
-            self._pagination_parameters,
-            list_item="commits",
-            total_count_item="total_commits",
-            firstData=self.raw_data if self.completed else None,
-            firstHeaders=self.raw_headers if self.completed else None,
-        )
+        pass
 
     @property
     def diff_url(self) -> str:
-        self._completeIfNotSet(self._diff_url)
-        return self._diff_url.value
+        pass
 
     @property
     def files(self) -> list[github.File.File]:
         """
         Only the first 300 changed files.
         """
-        self._completeIfNotSet(self._files)
-        return self._files.value
+        pass
 
     @property
     def html_url(self) -> str:
-        self._completeIfNotSet(self._html_url)
-        return self._html_url.value
+        pass
 
     @property
     def merge_base_commit(self) -> Commit:
-        self._completeIfNotSet(self._merge_base_commit)
-        return self._merge_base_commit.value
+        pass
 
     @property
     def patch_url(self) -> str:
-        self._completeIfNotSet(self._patch_url)
-        return self._patch_url.value
+        pass
 
     @property
     def permalink_url(self) -> str:
-        self._completeIfNotSet(self._permalink_url)
-        return self._permalink_url.value
+        pass
 
     @property
     def status(self) -> str:
-        self._completeIfNotSet(self._status)
-        return self._status.value
+        pass
 
     @property
     def total_commits(self) -> int:
-        self._completeIfNotSet(self._total_commits)
-        return self._total_commits.value
+        pass
 
     def get_commits(self, *, comparison_commits_per_page: int | None = None) -> PaginatedList[Commit]:
         """
@@ -178,38 +146,7 @@ class Comparison(CompletableGithubObjectWithPaginatedProperty):
                Iterating over the commits will fetch pages of this size. The default page size is 250, the maximum is 1000.
                At most 10000 commits can be retrieved.
         """
-        return PaginatedList(
-            github.Commit.Commit,
-            self._requester,
-            self.url,
-            self._pagination_parameters_with(page=1, per_page=comparison_commits_per_page),
-            headers=None,
-            list_item="commits",
-        )
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        super()._useAttributes(attributes)
-        if "ahead_by" in attributes:  # pragma no branch
-            self._ahead_by = self._makeIntAttribute(attributes["ahead_by"])
-        if "base_commit" in attributes:  # pragma no branch
-            self._base_commit = self._makeClassAttribute(github.Commit.Commit, attributes["base_commit"])
-        if "behind_by" in attributes:  # pragma no branch
-            self._behind_by = self._makeIntAttribute(attributes["behind_by"])
-        if "commits" in attributes:  # pragma no branch
-            self._commits = self._makeListOfClassesAttribute(github.Commit.Commit, attributes["commits"])
-        if "diff_url" in attributes:  # pragma no branch
-            self._diff_url = self._makeStringAttribute(attributes["diff_url"])
-        if "files" in attributes:  # pragma no branch
-            self._files = self._makeListOfClassesAttribute(github.File.File, attributes["files"])
-        if "html_url" in attributes:  # pragma no branch
-            self._html_url = self._makeStringAttribute(attributes["html_url"])
-        if "merge_base_commit" in attributes:  # pragma no branch
-            self._merge_base_commit = self._makeClassAttribute(github.Commit.Commit, attributes["merge_base_commit"])
-        if "patch_url" in attributes:  # pragma no branch
-            self._patch_url = self._makeStringAttribute(attributes["patch_url"])
-        if "permalink_url" in attributes:  # pragma no branch
-            self._permalink_url = self._makeStringAttribute(attributes["permalink_url"])
-        if "status" in attributes:  # pragma no branch
-            self._status = self._makeStringAttribute(attributes["status"])
-        if "total_commits" in attributes:  # pragma no branch
-            self._total_commits = self._makeIntAttribute(attributes["total_commits"])
+        pass

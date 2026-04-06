@@ -67,77 +67,63 @@ class RepositoryAdvisory(AdvisoryBase):
     """
 
     def _initAttributes(self) -> None:
-        super()._initAttributes()
-        self._author: Attribute[NamedUser] = NotSet
-        self._closed_at: Attribute[datetime] = NotSet
-        self._collaborating_teams: Attribute[list[Team]] = NotSet
-        self._collaborating_users: Attribute[list[NamedUser]] = NotSet
-        self._created_at: Attribute[datetime] = NotSet
-        self._credits: Attribute[list[AdvisoryCredit]] = NotSet
-        self._credits_detailed: Attribute[list[AdvisoryCreditDetailed]] = NotSet
-        self._cwe_ids: Attribute[list[str]] = NotSet
-        self._private_fork: Attribute[Repository] = NotSet
-        self._publisher: Attribute[NamedUser] = NotSet
-        self._state: Attribute[str] = NotSet
-        self._submission: Attribute[dict[str, Any]] = NotSet
-        self._vulnerabilities: Attribute[list[AdvisoryVulnerability]] = NotSet
-        super()._initAttributes()
+        pass
 
     @property
     def author(self) -> NamedUser:
-        return self._author.value
+        pass
 
     @property
     def closed_at(self) -> datetime:
-        return self._closed_at.value
+        pass
 
     @property
     def collaborating_teams(self) -> list[Team]:
-        return self._collaborating_teams.value
+        pass
 
     @property
     def collaborating_users(self) -> list[NamedUser]:
-        return self._collaborating_users.value
+        pass
 
     @property
     def created_at(self) -> datetime:
-        return self._created_at.value
+        pass
 
     @property
     def credits(
         self,
     ) -> list[AdvisoryCredit]:
-        return self._credits.value
+        pass
 
     @property
     def credits_detailed(
         self,
     ) -> list[AdvisoryCreditDetailed]:
-        return self._credits_detailed.value
+        pass
 
     @property
     def cwe_ids(self) -> list[str]:
-        return self._cwe_ids.value
+        pass
 
     @property
     def private_fork(self) -> Repository:
-        return self._private_fork.value
+        pass
 
     @property
     def publisher(self) -> NamedUser:
-        return self._publisher.value
+        pass
 
     @property
     def state(self) -> str:
-        return self._state.value
+        pass
 
     @property
     def submission(self) -> dict[str, Any]:
-        return self._submission.value
+        pass
 
     @property
     def vulnerabilities(self) -> list[AdvisoryVulnerability]:
-        return self._vulnerabilities.value
+        pass
 
     def add_vulnerability(
         self,
@@ -150,40 +136,13 @@ class RepositoryAdvisory(AdvisoryBase):
         """
         :calls: `PATCH /repos/{owner}/{repo}/security-advisories/{ghsa_id} <https://docs.github.com/en/rest/security-advisories/repository-advisories>`\
         """
-        return self.add_vulnerabilities(
-            [
-                {
-                    "package": {
-                        "ecosystem": ecosystem,
-                        "name": package_name,
-                    },
-                    "vulnerable_version_range": vulnerable_version_range,
-                    "patched_versions": patched_versions,
-                    "vulnerable_functions": vulnerable_functions,
-                }
-            ]
-        )
+        pass
 
     def add_vulnerabilities(self, vulnerabilities: Iterable[AdvisoryVulnerabilityInput]) -> None:
         """
         :calls: `PATCH /repos/{owner}/{repo}/security-advisories/{ghsa_id} <https://docs.github.com/en/rest/security-advisories/repository-advisories>`
         """
-        assert isinstance(vulnerabilities, Iterable), vulnerabilities
-        for vulnerability in vulnerabilities:
-            github.AdvisoryVulnerability.AdvisoryVulnerability._validate_vulnerability(vulnerability)
-
-        post_parameters = {
-            "vulnerabilities": [
-                github.AdvisoryVulnerability.AdvisoryVulnerability._to_github_dict(vulnerability)
-                for vulnerability in (self.vulnerabilities + list(vulnerabilities))
-            ]
-        }
-        headers, data = self._requester.requestJsonAndCheck(
-            "PATCH",
-            self.url,
-            input=post_parameters,
-        )
-        self._useAttributes(data)
+        pass
 
     def offer_credit(
         self,
@@ -197,7 +156,7 @@ class RepositoryAdvisory(AdvisoryBase):
         :calls: `PATCH /repos/{owner}/{repo}/security-advisories/{ghsa_id} <https://docs.github.com/en/rest/security-advisories/repository-advisories>`
 
         """
-        self.offer_credits([{"login": login_or_user, "type": credit_type}])
+        pass
 
     def offer_credits(
         self,
@@ -211,53 +170,19 @@ class RepositoryAdvisory(AdvisoryBase):
         :param credited: iterable of dict with keys "login" and "type"
 
         """
-        assert isinstance(credited, Iterable), credited
-        for credit in credited:
-            github.AdvisoryCredit.AdvisoryCredit._validate_credit(credit)
-
-        patch_parameters = {
-            "credits": [
-                github.AdvisoryCredit.AdvisoryCredit._to_github_dict(credit)
-                for credit in (self.credits + list(credited))
-            ]
-        }
-        headers, data = self._requester.requestJsonAndCheck(
-            "PATCH",
-            self.url,
-            input=patch_parameters,
-        )
-        self._useAttributes(data)
+        pass
 
     def revoke_credit(self, login_or_user: str | github.NamedUser.NamedUser) -> None:
         """
         :calls: `PATCH /repos/{owner}/{repo}/security-advisories/{ghsa_id} <https://docs.github.com/en/rest/security-advisories/repository-advisories>`_
         """
-        assert isinstance(login_or_user, (str, github.NamedUser.NamedUser)), login_or_user
-        if isinstance(login_or_user, github.NamedUser.NamedUser):
-            login_or_user = login_or_user.login
-        patch_parameters = {
-            "credits": [
-                dict(login=credit.login, type=credit.type) for credit in self.credits if credit.login != login_or_user
-            ]
-        }
-        headers, data = self._requester.requestJsonAndCheck(
-            "PATCH",
-            self.url,
-            input=patch_parameters,
-        )
-        self._useAttributes(data)
+        pass
 
     def clear_credits(self) -> None:
         """
         :calls: `PATCH /repos/{owner}/{repo}/security-advisories/{ghsa_id} <https://docs.github.com/en/rest/security-advisories/repository-advisories>`_
         """
-        patch_parameters: dict[str, Any] = {"credits": []}
-        headers, data = self._requester.requestJsonAndCheck(
-            "PATCH",
-            self.url,
-            input=patch_parameters,
-        )
-        self._useAttributes(data)
+        pass
 
     def edit(
         self,
@@ -273,55 +198,7 @@ class RepositoryAdvisory(AdvisoryBase):
         """
         :calls: `PATCH /repos/{owner}/{repo}/security-advisories/{ghsa_id} <https://docs.github.com/en/rest/security-advisories/repository-advisories>`_
         """
-        assert summary is NotSet or isinstance(summary, str), summary
-        assert description is NotSet or isinstance(description, str), description
-        assert severity_or_cvss_vector_string is NotSet or isinstance(
-            severity_or_cvss_vector_string, str
-        ), severity_or_cvss_vector_string
-        assert cve_id is NotSet or isinstance(cve_id, str), cve_id
-        assert vulnerabilities is NotSet or isinstance(vulnerabilities, Iterable), vulnerabilities
-        if isinstance(vulnerabilities, Iterable):
-            for vulnerability in vulnerabilities:
-                github.AdvisoryVulnerability.AdvisoryVulnerability._validate_vulnerability(vulnerability)
-        assert cwe_ids is NotSet or (
-            isinstance(cwe_ids, Iterable) and all(isinstance(element, str) for element in cwe_ids)
-        ), cwe_ids
-        if isinstance(credits, Iterable):
-            for credit in credits:
-                github.AdvisoryCredit.AdvisoryCredit._validate_credit(credit)
-        assert state is NotSet or isinstance(state, str), state
-        patch_parameters: dict[str, Any] = {}
-        if summary is not NotSet:
-            patch_parameters["summary"] = summary
-        if description is not NotSet:
-            patch_parameters["description"] = description
-        if isinstance(severity_or_cvss_vector_string, str):
-            if severity_or_cvss_vector_string.startswith("CVSS:"):
-                patch_parameters["cvss_vector_string"] = severity_or_cvss_vector_string
-            else:
-                patch_parameters["severity"] = severity_or_cvss_vector_string
-        if cve_id is not NotSet:
-            patch_parameters["cve_id"] = cve_id
-        if isinstance(vulnerabilities, Iterable):
-            patch_parameters["vulnerabilities"] = [
-                github.AdvisoryVulnerability.AdvisoryVulnerability._to_github_dict(vulnerability)
-                for vulnerability in vulnerabilities
-            ]
-        if isinstance(cwe_ids, Iterable):
-            patch_parameters["cwe_ids"] = list(cwe_ids)
-        if isinstance(credits, Iterable):
-            patch_parameters["credits"] = [
-                github.AdvisoryCredit.AdvisoryCredit._to_github_dict(credit) for credit in credits
-            ]
-        if state is not NotSet:
-            patch_parameters["state"] = state
-        headers, data = self._requester.requestJsonAndCheck(
-            "PATCH",
-            self.url,
-            input=patch_parameters,
-        )
-        self._useAttributes(data)
-        return self
+        pass
 
     def accept_report(self) -> None:
         """
@@ -330,13 +207,7 @@ class RepositoryAdvisory(AdvisoryBase):
         :calls: `PATCH /repos/{owner}/{repo}/security-advisories/{ghsa_id} <https://docs.github.com/en/rest/security-advisories/repository-advisories>`
 
         """
-        patch_parameters = {"state": "draft"}
-        headers, data = self._requester.requestJsonAndCheck(
-            "PATCH",
-            self.url,
-            input=patch_parameters,
-        )
-        self._useAttributes(data)
+        pass
 
     def publish(self) -> None:
         """
@@ -345,13 +216,7 @@ class RepositoryAdvisory(AdvisoryBase):
         :calls: `PATCH /repos/{owner}/{repo}/security-advisories/{ghsa_id} <https://docs.github.com/en/rest/security-advisories/repository-advisories>`
 
         """
-        patch_parameters = {"state": "published"}
-        headers, data = self._requester.requestJsonAndCheck(
-            "PATCH",
-            self.url,
-            input=patch_parameters,
-        )
-        self._useAttributes(data)
+        pass
 
     def request_cve(self) -> None:
         """
@@ -360,10 +225,7 @@ class RepositoryAdvisory(AdvisoryBase):
         :calls: `POST /repos/{owner}/{repo}/security-advisories/{ghsa_id}/cve <https://docs.github.com/en/rest/security-advisories/repository-advisories#request-a-cve-for-a-repository-security-advisory>`_
 
         """
-        self._requester.requestJsonAndCheck(
-            "POST",
-            self.url + "/cve",
-        )
+        pass
 
     def close(self) -> None:
         """
@@ -372,56 +234,7 @@ class RepositoryAdvisory(AdvisoryBase):
         :calls: `PATCH /repos/{owner}/{repo}/security-advisories/{ghsa_id} <https://docs.github.com/en/rest/security-advisories/repository-advisories>`
 
         """
-        patch_parameters = {"state": "closed"}
-        headers, data = self._requester.requestJsonAndCheck(
-            "PATCH",
-            self.url,
-            input=patch_parameters,
-        )
-        self._useAttributes(data)
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "author" in attributes:  # pragma no branch
-            self._author = self._makeClassAttribute(github.NamedUser.NamedUser, attributes["author"])
-        if "closed_at" in attributes:  # pragma no branch
-            assert attributes["closed_at"] is None or isinstance(attributes["closed_at"], str), attributes["closed_at"]
-            self._closed_at = self._makeDatetimeAttribute(attributes["closed_at"])
-        if "collaborating_teams" in attributes:  # pragma no branch
-            self._collaborating_teams = self._makeListOfClassesAttribute(
-                github.Team.Team, attributes["collaborating_teams"]
-            )
-        if "collaborating_users" in attributes:  # pragma no branch
-            self._collaborating_users = self._makeListOfClassesAttribute(
-                github.NamedUser.NamedUser, attributes["collaborating_users"]
-            )
-        if "created_at" in attributes:  # pragma no branch
-            assert attributes["created_at"] is None or isinstance(attributes["created_at"], str), attributes[
-                "created_at"
-            ]
-            self._created_at = self._makeDatetimeAttribute(attributes["created_at"])
-        if "credits" in attributes:  # pragma no branch
-            self._credits = self._makeListOfClassesAttribute(
-                github.AdvisoryCredit.AdvisoryCredit,
-                attributes["credits"],
-            )
-        if "credits_detailed" in attributes:  # pragma no branch
-            self._credits_detailed = self._makeListOfClassesAttribute(
-                github.AdvisoryCreditDetailed.AdvisoryCreditDetailed,
-                attributes["credits_detailed"],
-            )
-        if "cwe_ids" in attributes:  # pragma no branch
-            self._cwe_ids = self._makeListOfStringsAttribute(attributes["cwe_ids"])
-        if "private_fork" in attributes:  # pragma no branch
-            self._private_fork = self._makeClassAttribute(github.Repository.Repository, attributes["private_fork"])
-        if "publisher" in attributes:  # pragma no branch
-            self._publisher = self._makeClassAttribute(github.NamedUser.NamedUser, attributes["publisher"])
-        if "state" in attributes:  # pragma no branch
-            self._state = self._makeStringAttribute(attributes["state"])
-        if "submission" in attributes:  # pragma no branch
-            self._submission = self._makeDictAttribute(attributes["submission"])
-        if "vulnerabilities" in attributes:
-            self._vulnerabilities = self._makeListOfClassesAttribute(
-                github.AdvisoryVulnerability.AdvisoryVulnerability,
-                attributes["vulnerabilities"],
-            )
-        super()._useAttributes(attributes)
+        pass

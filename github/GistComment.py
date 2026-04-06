@@ -64,94 +64,54 @@ class GistComment(CompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._author_association: Attribute[str] = NotSet
-        self._body: Attribute[str] = NotSet
-        self._created_at: Attribute[datetime] = NotSet
-        self._id: Attribute[int] = NotSet
-        self._node_id: Attribute[str] = NotSet
-        self._updated_at: Attribute[datetime] = NotSet
-        self._url: Attribute[str] = NotSet
-        self._user: Attribute[github.NamedUser.NamedUser] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"id": self._id.value, "user": self._user.value})
 
     @property
     def author_association(self) -> str:
-        self._completeIfNotSet(self._author_association)
-        return self._author_association.value
+        pass
 
     @property
     def body(self) -> str:
-        self._completeIfNotSet(self._body)
-        return self._body.value
+        pass
 
     @property
     def created_at(self) -> datetime:
-        self._completeIfNotSet(self._created_at)
-        return self._created_at.value
+        pass
 
     @property
     def id(self) -> int:
-        self._completeIfNotSet(self._id)
-        return self._id.value
+        pass
 
     @property
     def node_id(self) -> str:
-        self._completeIfNotSet(self._node_id)
-        return self._node_id.value
+        pass
 
     @property
     def updated_at(self) -> datetime:
-        self._completeIfNotSet(self._updated_at)
-        return self._updated_at.value
+        pass
 
     @property
     def url(self) -> str:
-        self._completeIfNotSet(self._url)
-        return self._url.value
+        pass
 
     @property
     def user(self) -> github.NamedUser.NamedUser:
-        self._completeIfNotSet(self._user)
-        return self._user.value
+        pass
 
     def delete(self) -> None:
         """
         :calls: `DELETE /gists/{gist_id}/comments/{comment_id} <https://docs.github.com/en/rest/reference/gists#comments>`_
         """
-        headers, data = self._requester.requestJsonAndCheck("DELETE", self.url)
+        pass
 
     def edit(self, body: str) -> None:
         """
         :calls: `PATCH /gists/{gist_id}/comments/{comment_id} <https://docs.github.com/en/rest/reference/gists#comments>`_
         """
-        assert isinstance(body, str), body
-        post_parameters = {
-            "body": body,
-        }
-        headers, data = self._requester.requestJsonAndCheck("PATCH", self.url, input=post_parameters)
-        self._useAttributes(data)
-        self._set_complete()
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "author_association" in attributes:  # pragma no branch
-            self._author_association = self._makeStringAttribute(attributes["author_association"])
-        if "body" in attributes:  # pragma no branch
-            self._body = self._makeStringAttribute(attributes["body"])
-        if "created_at" in attributes:  # pragma no branch
-            self._created_at = self._makeDatetimeAttribute(attributes["created_at"])
-        if "id" in attributes:  # pragma no branch
-            self._id = self._makeIntAttribute(attributes["id"])
-        elif "url" in attributes and attributes["url"]:
-            id = attributes["url"].split("/")[-1]
-            if id.isnumeric():
-                self._id = self._makeIntAttribute(int(id))
-        if "node_id" in attributes:  # pragma no branch
-            self._node_id = self._makeStringAttribute(attributes["node_id"])
-        if "updated_at" in attributes:  # pragma no branch
-            self._updated_at = self._makeDatetimeAttribute(attributes["updated_at"])
-        if "url" in attributes:  # pragma no branch
-            self._url = self._makeStringAttribute(attributes["url"])
-        if "user" in attributes:  # pragma no branch
-            self._user = self._makeClassAttribute(github.NamedUser.NamedUser, attributes["user"])
+        pass

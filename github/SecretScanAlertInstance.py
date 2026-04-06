@@ -45,15 +45,7 @@ class SecretScanAlertInstance(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._blob_sha: Attribute[str] = NotSet
-        self._blob_url: Attribute[str] = NotSet
-        self._commit_sha: Attribute[str] = NotSet
-        self._commit_url: Attribute[str] = NotSet
-        self._end_column: Attribute[int] = NotSet
-        self._end_line: Attribute[int] = NotSet
-        self._path: Attribute[str] = NotSet
-        self._start_column: Attribute[int] = NotSet
-        self._start_line: Attribute[int] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__(
@@ -71,56 +63,39 @@ class SecretScanAlertInstance(NonCompletableGithubObject):
 
     @property
     def blob_sha(self) -> str:
-        return self._blob_sha.value
+        pass
 
     @property
     def blob_url(self) -> str:
-        return self._blob_url.value
+        pass
 
     @property
     def commit_sha(self) -> str:
-        return self._commit_sha.value
+        pass
 
     @property
     def commit_url(self) -> str:
-        return self._commit_url.value
+        pass
 
     @property
     def end_column(self) -> int:
-        return self._end_column.value
+        pass
 
     @property
     def end_line(self) -> int:
-        return self._end_line.value
+        pass
 
     @property
     def path(self) -> str:
-        return self._path.value
+        pass
 
     @property
     def start_column(self) -> int:
-        return self._start_column.value
+        pass
 
     @property
     def start_line(self) -> int:
-        return self._start_line.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "blob_sha" in attributes:
-            self._blob_sha = self._makeStringAttribute(attributes["blob_sha"])
-        if "blob_url" in attributes:
-            self._blob_url = self._makeStringAttribute(attributes["blob_url"])
-        if "commit_sha" in attributes:
-            self._commit_sha = self._makeStringAttribute(attributes["commit_sha"])
-        if "commit_url" in attributes:
-            self._commit_url = self._makeStringAttribute(attributes["commit_url"])
-        if "end_column" in attributes:
-            self._end_column = self._makeIntAttribute(attributes["end_column"])
-        if "end_line" in attributes:
-            self._end_line = self._makeIntAttribute(attributes["end_line"])
-        if "path" in attributes:
-            self._path = self._makeStringAttribute(attributes["path"])
-        if "start_column" in attributes:
-            self._start_column = self._makeIntAttribute(attributes["start_column"])
-        if "start_line" in attributes:
-            self._start_line = self._makeIntAttribute(attributes["start_line"])
+        pass

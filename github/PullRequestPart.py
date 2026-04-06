@@ -67,43 +67,30 @@ class PullRequestPart(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._label: Attribute[str] = NotSet
-        self._ref: Attribute[str] = NotSet
-        self._repo: Attribute[Repository] = NotSet
-        self._sha: Attribute[str] = NotSet
-        self._user: Attribute[NamedUser] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"sha": self._sha.value})
 
     @property
     def label(self) -> str:
-        return self._label.value
+        pass
 
     @property
     def ref(self) -> str:
-        return self._ref.value
+        pass
 
     @property
     def repo(self) -> Repository:
-        return self._repo.value
+        pass
 
     @property
     def sha(self) -> str:
-        return self._sha.value
+        pass
 
     @property
     def user(self) -> NamedUser:
-        return self._user.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "label" in attributes:  # pragma no branch
-            self._label = self._makeStringAttribute(attributes["label"])
-        if "ref" in attributes:  # pragma no branch
-            self._ref = self._makeStringAttribute(attributes["ref"])
-        if "repo" in attributes:  # pragma no branch
-            self._repo = self._makeClassAttribute(github.Repository.Repository, attributes["repo"])
-        if "sha" in attributes:  # pragma no branch
-            self._sha = self._makeStringAttribute(attributes["sha"])
-        if "user" in attributes:  # pragma no branch
-            self._user = self._makeClassAttribute(github.NamedUser.NamedUser, attributes["user"])
+        pass

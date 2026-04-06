@@ -57,40 +57,27 @@ class IssuePullRequest(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._diff_url: Attribute[str] = NotSet
-        self._html_url: Attribute[str] = NotSet
-        self._merged_at: Attribute[datetime] = NotSet
-        self._patch_url: Attribute[str] = NotSet
-        self._url: Attribute[str] = NotSet
+        pass
 
     @property
     def diff_url(self) -> str:
-        return self._diff_url.value
+        pass
 
     @property
     def html_url(self) -> str:
-        return self._html_url.value
+        pass
 
     @property
     def merged_at(self) -> datetime:
-        return self._merged_at.value
+        pass
 
     @property
     def patch_url(self) -> str:
-        return self._patch_url.value
+        pass
 
     @property
     def url(self) -> str:
-        return self._url.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "diff_url" in attributes:  # pragma no branch
-            self._diff_url = self._makeStringAttribute(attributes["diff_url"])
-        if "html_url" in attributes:  # pragma no branch
-            self._html_url = self._makeStringAttribute(attributes["html_url"])
-        if "merged_at" in attributes:  # pragma no branch
-            self._merged_at = self._makeDatetimeAttribute(attributes["merged_at"])
-        if "patch_url" in attributes:  # pragma no branch
-            self._patch_url = self._makeStringAttribute(attributes["patch_url"])
-        if "url" in attributes:  # pragma no branch
-            self._url = self._makeStringAttribute(attributes["url"])
+        pass

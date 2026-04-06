@@ -97,67 +97,52 @@ class Branch(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self.__links: Attribute[dict[str, Any]] = NotSet
-        self._commit: Attribute[Commit] = github.GithubObject.NotSet
-        self._name: Attribute[str] = github.GithubObject.NotSet
-        self._pattern: Attribute[str] = NotSet
-        self._protected: Attribute[bool] = github.GithubObject.NotSet
-        self._protection: Attribute[BranchProtection] = NotSet
-        self._protection_url: Attribute[str] = github.GithubObject.NotSet
-        self._required_approving_review_count: Attribute[int] = NotSet
-        self._url: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"name": self._name.value})
 
     @property
     def _links(self) -> dict[str, Any]:
-        return self.__links.value
+        pass
 
     @property
     def commit(self) -> Commit:
-        return self._commit.value
+        pass
 
     @property
     def name(self) -> str:
-        return self._name.value
+        pass
 
     @property
     def pattern(self) -> str:
-        return self._pattern.value
+        pass
 
     @property
     def protected(self) -> bool:
-        return self._protected.value
+        pass
 
     @property
     def protection(self) -> BranchProtection:
-        if is_undefined(self._protection):
-            return self.get_protection()
-        return self._protection.value
+        pass
 
     @property
     def protection_url(self) -> str:
-        return self._protection_url.value
+        pass
 
     @property
     def required_approving_review_count(self) -> int:
-        return self._required_approving_review_count.value
+        pass
 
     @property
     def url(self) -> str:
-        return self._url.value
+        pass
 
     def get_protection(self) -> BranchProtection:
         """
         :calls: `GET /repos/{owner}/{repo}/branches/{branch}/protection <https://docs.github.com/en/rest/reference/repos#branches>`_
         """
-        headers, data = self._requester.requestJsonAndCheck(
-            "GET",
-            self.protection_url,
-            headers={"Accept": Consts.mediaTypeRequireMultipleApprovingReviews},
-        )
-        return github.BranchProtection.BranchProtection(self._requester, headers, data, completed=True)
+        pass
 
     def edit_protection(
         self,
@@ -193,180 +178,20 @@ class Branch(NonCompletableGithubObject):
         be submitted. Take care to pass both as arguments even if only one is
         changing. Use edit_required_status_checks() to avoid this.
         """
-        assert is_optional(strict, bool), strict
-        assert is_optional_list(contexts, str), contexts
-        assert is_optional(enforce_admins, bool), enforce_admins
-        assert is_optional_list(dismissal_users, str), dismissal_users
-        assert is_optional_list(dismissal_teams, str), dismissal_teams
-        assert is_optional_list(dismissal_apps, str), dismissal_apps
-        assert is_optional(dismiss_stale_reviews, bool), dismiss_stale_reviews
-        assert is_optional(require_code_owner_reviews, bool), require_code_owner_reviews
-        assert is_optional(required_approving_review_count, int), required_approving_review_count
-        assert is_optional(required_linear_history, bool), required_linear_history
-        assert is_optional(allow_force_pushes, bool), allow_force_pushes
-        assert is_optional(required_conversation_resolution, bool), required_conversation_resolution
-        assert is_optional(lock_branch, bool), lock_branch
-        assert is_optional(allow_fork_syncing, bool), allow_fork_syncing
-        assert is_optional_list(users_bypass_pull_request_allowances, str), users_bypass_pull_request_allowances
-        assert is_optional_list(teams_bypass_pull_request_allowances, str), teams_bypass_pull_request_allowances
-        assert is_optional_list(apps_bypass_pull_request_allowances, str), apps_bypass_pull_request_allowances
-        assert is_optional(require_last_push_approval, bool), require_last_push_approval
-        assert is_optional(allow_deletions, bool), allow_deletions
-        assert is_optional_list(checks, (str, tuple)), checks
-        if is_defined(checks):
-            assert all(not isinstance(check, tuple) or list(map(type, check)) == [str, int] for check in checks), checks
-
-        post_parameters: dict[str, Any] = {}
-        if is_defined(strict) or is_defined(contexts) or is_defined(checks):
-            if is_undefined(strict):
-                strict = False
-
-            checks_parameters = []
-            if is_defined(checks):
-                checks_parameters = [
-                    {"context": check[0], "app_id": check[1]} if isinstance(check, tuple) else {"context": check}
-                    for check in checks
-                ]
-            elif is_defined(contexts):
-                checks_parameters = [{"context": context} for context in contexts]
-
-            post_parameters["required_status_checks"] = {
-                "strict": strict,
-                "checks": checks_parameters,
-            }
-        else:
-            post_parameters["required_status_checks"] = None
-
-        if is_defined(enforce_admins):
-            post_parameters["enforce_admins"] = enforce_admins
-        else:
-            post_parameters["enforce_admins"] = None
-
-        if (
-            is_defined(dismissal_users)
-            or is_defined(dismissal_teams)
-            or is_defined(dismissal_apps)
-            or is_defined(dismiss_stale_reviews)
-            or is_defined(require_code_owner_reviews)
-            or is_defined(required_approving_review_count)
-            or is_defined(users_bypass_pull_request_allowances)
-            or is_defined(teams_bypass_pull_request_allowances)
-            or is_defined(apps_bypass_pull_request_allowances)
-            or is_defined(require_last_push_approval)
-        ):
-            post_parameters["required_pull_request_reviews"] = {}
-            if is_defined(dismiss_stale_reviews):
-                post_parameters["required_pull_request_reviews"]["dismiss_stale_reviews"] = dismiss_stale_reviews
-            if is_defined(require_code_owner_reviews):
-                post_parameters["required_pull_request_reviews"][
-                    "require_code_owner_reviews"
-                ] = require_code_owner_reviews
-            if is_defined(required_approving_review_count):
-                post_parameters["required_pull_request_reviews"][
-                    "required_approving_review_count"
-                ] = required_approving_review_count
-            if is_defined(require_last_push_approval):
-                post_parameters["required_pull_request_reviews"][
-                    "require_last_push_approval"
-                ] = require_last_push_approval
-
-            dismissal_restrictions = {}
-            if is_defined(dismissal_users):
-                dismissal_restrictions["users"] = dismissal_users
-            if is_defined(dismissal_teams):
-                dismissal_restrictions["teams"] = dismissal_teams
-            if is_defined(dismissal_apps):
-                dismissal_restrictions["apps"] = dismissal_apps
-
-            if dismissal_restrictions:
-                post_parameters["required_pull_request_reviews"]["dismissal_restrictions"] = dismissal_restrictions
-
-            bypass_pull_request_allowances = {}
-            if is_defined(users_bypass_pull_request_allowances):
-                bypass_pull_request_allowances["users"] = users_bypass_pull_request_allowances
-            if is_defined(teams_bypass_pull_request_allowances):
-                bypass_pull_request_allowances["teams"] = teams_bypass_pull_request_allowances
-            if is_defined(apps_bypass_pull_request_allowances):
-                bypass_pull_request_allowances["apps"] = apps_bypass_pull_request_allowances
-
-            if bypass_pull_request_allowances:
-                post_parameters["required_pull_request_reviews"][
-                    "bypass_pull_request_allowances"
-                ] = bypass_pull_request_allowances
-        else:
-            post_parameters["required_pull_request_reviews"] = None
-        if (
-            is_defined(user_push_restrictions)
-            or is_defined(team_push_restrictions)
-            or is_defined(app_push_restrictions)
-        ):
-            if is_undefined(user_push_restrictions):
-                user_push_restrictions = []
-            if is_undefined(team_push_restrictions):
-                team_push_restrictions = []
-            if is_undefined(app_push_restrictions):
-                app_push_restrictions = []
-            post_parameters["restrictions"] = {
-                "users": user_push_restrictions,
-                "teams": team_push_restrictions,
-                "apps": app_push_restrictions,
-            }
-        else:
-            post_parameters["restrictions"] = None
-        if is_defined(required_linear_history):
-            post_parameters["required_linear_history"] = required_linear_history
-        else:
-            post_parameters["required_linear_history"] = None
-        if is_defined(allow_force_pushes):
-            post_parameters["allow_force_pushes"] = allow_force_pushes
-        else:
-            post_parameters["allow_force_pushes"] = None
-        if is_defined(required_conversation_resolution):
-            post_parameters["required_conversation_resolution"] = required_conversation_resolution
-        else:
-            post_parameters["required_conversation_resolution"] = None
-        if is_defined(lock_branch):
-            post_parameters["lock_branch"] = lock_branch
-        else:
-            post_parameters["lock_branch"] = None
-        if is_defined(allow_fork_syncing):
-            post_parameters["allow_fork_syncing"] = allow_fork_syncing
-        else:
-            post_parameters["allow_fork_syncing"] = None
-        if is_defined(block_creations):
-            post_parameters["block_creations"] = block_creations
-        else:
-            post_parameters["block_creations"] = None
-        if is_defined(allow_deletions):
-            post_parameters["allow_deletions"] = allow_deletions
-        else:
-            post_parameters["allow_deletions"] = None
-
-        headers, data = self._requester.requestJsonAndCheck(
-            "PUT",
-            self.protection_url,
-            headers={"Accept": Consts.mediaTypeRequireMultipleApprovingReviews},
-            input=post_parameters,
-        )
-
-        return github.BranchProtection.BranchProtection(self._requester, headers, data, completed=True)
+        pass
 
     def remove_protection(self) -> None:
         """
         :calls: `DELETE /repos/{owner}/{repo}/branches/{branch}/protection <https://docs.github.com/en/rest/reference/repos#branches>`_
         """
-        headers, data = self._requester.requestJsonAndCheck(
-            "DELETE",
-            self.protection_url,
-        )
+        pass
 
     def get_required_status_checks(self) -> RequiredStatusChecks:
         """
         :calls: `GET /repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks <https://docs.github.com/en/rest/reference/repos#branches>`_
         :rtype: :class:`github.RequiredStatusChecks.RequiredStatusChecks`
         """
-        headers, data = self._requester.requestJsonAndCheck("GET", f"{self.protection_url}/required_status_checks")
-        return github.RequiredStatusChecks.RequiredStatusChecks(self._requester, headers, data, completed=True)
+        pass
 
     def edit_required_status_checks(
         self,
@@ -377,52 +202,19 @@ class Branch(NonCompletableGithubObject):
         """
         :calls: `PATCH /repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks <https://docs.github.com/en/rest/reference/repos#branches>`_
         """
-        assert is_optional(strict, bool), strict
-        assert is_optional_list(contexts, str), contexts
-        assert is_optional_list(checks, (str, tuple)), checks
-        if is_defined(checks):
-            assert all(not isinstance(check, tuple) or list(map(type, check)) == [str, int] for check in checks), checks
-
-        checks_parameters: Opt[list[dict[str, Any]]] = NotSet
-        if is_defined(checks):
-            checks_parameters = [
-                {"context": check[0], "app_id": check[1]} if isinstance(check, tuple) else {"context": check}
-                for check in checks
-            ]
-        elif is_defined(contexts):
-            checks_parameters = [{"context": context} for context in contexts]
-
-        post_parameters: dict[str, Any] = NotSet.remove_unset_items({"strict": strict, "checks": checks_parameters})
-
-        headers, data = self._requester.requestJsonAndCheck(
-            "PATCH",
-            f"{self.protection_url}/required_status_checks",
-            input=post_parameters,
-        )
-
-        return github.RequiredStatusChecks.RequiredStatusChecks(self._requester, headers, data, completed=True)
+        pass
 
     def remove_required_status_checks(self) -> None:
         """
         :calls: `DELETE /repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks <https://docs.github.com/en/rest/reference/repos#branches>`_
         """
-        headers, data = self._requester.requestJsonAndCheck(
-            "DELETE",
-            f"{self.protection_url}/required_status_checks",
-        )
+        pass
 
     def get_required_pull_request_reviews(self) -> RequiredPullRequestReviews:
         """
         :calls: `GET /repos/{owner}/{repo}/branches/{branch}/protection/required_pull_request_reviews <https://docs.github.com/en/rest/reference/repos#branches>`_
         """
-        headers, data = self._requester.requestJsonAndCheck(
-            "GET",
-            f"{self.protection_url}/required_pull_request_reviews",
-            headers={"Accept": Consts.mediaTypeRequireMultipleApprovingReviews},
-        )
-        return github.RequiredPullRequestReviews.RequiredPullRequestReviews(
-            self._requester, headers, data, completed=True
-        )
+        pass
 
     def edit_required_pull_request_reviews(
         self,
@@ -437,232 +229,127 @@ class Branch(NonCompletableGithubObject):
         """
         :calls: `PATCH /repos/{owner}/{repo}/branches/{branch}/protection/required_pull_request_reviews <https://docs.github.com/en/rest/reference/repos#branches>`_
         """
-        assert is_optional_list(dismissal_users, str), dismissal_users
-        assert is_optional_list(dismissal_teams, str), dismissal_teams
-        assert is_optional(dismiss_stale_reviews, bool), dismiss_stale_reviews
-        assert is_optional(require_code_owner_reviews, bool), require_code_owner_reviews
-        assert is_optional(required_approving_review_count, int), required_approving_review_count
-        assert is_optional(require_last_push_approval, bool), require_last_push_approval
-
-        post_parameters: dict[str, Any] = NotSet.remove_unset_items(
-            {
-                "dismiss_stale_reviews": dismiss_stale_reviews,
-                "require_code_owner_reviews": require_code_owner_reviews,
-                "required_approving_review_count": required_approving_review_count,
-                "require_last_push_approval": require_last_push_approval,
-            }
-        )
-
-        dismissal_restrictions: dict[str, Any] = NotSet.remove_unset_items(
-            {"users": dismissal_users, "teams": dismissal_teams, "apps": dismissal_apps}
-        )
-
-        if dismissal_restrictions:
-            post_parameters["dismissal_restrictions"] = dismissal_restrictions
-
-        headers, data = self._requester.requestJsonAndCheck(
-            "PATCH",
-            f"{self.protection_url}/required_pull_request_reviews",
-            headers={"Accept": Consts.mediaTypeRequireMultipleApprovingReviews},
-            input=post_parameters,
-        )
-
-        return github.RequiredPullRequestReviews.RequiredPullRequestReviews(
-            self._requester, headers, data, completed=True
-        )
+        pass
 
     def remove_required_pull_request_reviews(self) -> None:
         """
         :calls: `DELETE /repos/{owner}/{repo}/branches/{branch}/protection/required_pull_request_reviews <https://docs.github.com/en/rest/reference/repos#branches>`_
         """
-        headers, data = self._requester.requestJsonAndCheck(
-            "DELETE",
-            f"{self.protection_url}/required_pull_request_reviews",
-        )
+        pass
 
     def get_admin_enforcement(self) -> bool:
         """
         :calls: `GET /repos/{owner}/{repo}/branches/{branch}/protection/enforce_admins <https://docs.github.com/en/rest/reference/repos#branches>`_
         """
-        headers, data = self._requester.requestJsonAndCheck("GET", f"{self.protection_url}/enforce_admins")
-        return data["enabled"]
+        pass
 
     def set_admin_enforcement(self) -> None:
         """
         :calls: `POST /repos/{owner}/{repo}/branches/{branch}/protection/enforce_admins <https://docs.github.com/en/rest/reference/repos#branches>`_
         """
-        headers, data = self._requester.requestJsonAndCheck("POST", f"{self.protection_url}/enforce_admins")
+        pass
 
     def remove_admin_enforcement(self) -> None:
         """
         :calls: `DELETE /repos/{owner}/{repo}/branches/{branch}/protection/enforce_admins <https://docs.github.com/en/rest/reference/repos#branches>`_
         """
-        headers, data = self._requester.requestJsonAndCheck("DELETE", f"{self.protection_url}/enforce_admins")
+        pass
 
     def get_user_push_restrictions(self) -> PaginatedList[NamedUser]:
         """
         :calls: `GET /repos/{owner}/{repo}/branches/{branch}/protection/restrictions/users <https://docs.github.com/en/rest/reference/repos#branches>`_
         """
-        return github.PaginatedList.PaginatedList(
-            github.NamedUser.NamedUser,
-            self._requester,
-            f"{self.protection_url}/restrictions/users",
-            None,
-        )
+        pass
 
     def get_team_push_restrictions(self) -> PaginatedList[Team]:
         """
         :calls: `GET /repos/{owner}/{repo}/branches/{branch}/protection/restrictions/teams <https://docs.github.com/en/rest/reference/repos#branches>`_
         """
-        return github.PaginatedList.PaginatedList(
-            github.Team.Team,
-            self._requester,
-            f"{self.protection_url}/restrictions/teams",
-            None,
-        )
+        pass
 
     def add_user_push_restrictions(self, *users: str) -> None:
         """
         :calls: `POST /repos/{owner}/{repo}/branches/{branch}/protection/restrictions/users <https://docs.github.com/en/rest/reference/repos#branches>`_
         :users: list of strings (user names)
         """
-        assert all(isinstance(element, str) for element in users), users
-
-        headers, data = self._requester.requestJsonAndCheck(
-            "POST", f"{self.protection_url}/restrictions/users", input=users
-        )
+        pass
 
     def replace_user_push_restrictions(self, *users: str) -> None:
         """
         :calls: `PUT /repos/{owner}/{repo}/branches/{branch}/protection/restrictions/users <https://docs.github.com/en/rest/reference/repos#branches>`_
         :users: list of strings (user names)
         """
-        assert all(isinstance(element, str) for element in users), users
-
-        headers, data = self._requester.requestJsonAndCheck(
-            "PUT", f"{self.protection_url}/restrictions/users", input=users
-        )
+        pass
 
     def remove_user_push_restrictions(self, *users: str) -> None:
         """
         :calls: `DELETE /repos/{owner}/{repo}/branches/{branch}/protection/restrictions/users <https://docs.github.com/en/rest/reference/repos#branches>`_
         :users: list of strings (user names)
         """
-        assert all(isinstance(element, str) for element in users), users
-
-        headers, data = self._requester.requestJsonAndCheck(
-            "DELETE", f"{self.protection_url}/restrictions/users", input=users
-        )
+        pass
 
     def add_team_push_restrictions(self, *teams: str) -> None:
         """
         :calls: `POST /repos/{owner}/{repo}/branches/{branch}/protection/restrictions/teams <https://docs.github.com/en/rest/reference/repos#branches>`_
         :teams: list of strings (team slugs)
         """
-        assert all(isinstance(element, str) for element in teams), teams
-
-        headers, data = self._requester.requestJsonAndCheck(
-            "POST", f"{self.protection_url}/restrictions/teams", input=teams
-        )
+        pass
 
     def replace_team_push_restrictions(self, *teams: str) -> None:
         """
         :calls: `PUT /repos/{owner}/{repo}/branches/{branch}/protection/restrictions/teams <https://docs.github.com/en/rest/reference/repos#branches>`_
         :teams: list of strings (team slugs)
         """
-        assert all(isinstance(element, str) for element in teams), teams
-
-        headers, data = self._requester.requestJsonAndCheck(
-            "PUT", f"{self.protection_url}/restrictions/teams", input=teams
-        )
+        pass
 
     def remove_team_push_restrictions(self, *teams: str) -> None:
         """
         :calls: `DELETE /repos/{owner}/{repo}/branches/{branch}/protection/restrictions/teams <https://docs.github.com/en/rest/reference/repos#branches>`_
         :teams: list of strings (team slugs)
         """
-        assert all(isinstance(element, str) for element in teams), teams
-
-        headers, data = self._requester.requestJsonAndCheck(
-            "DELETE", f"{self.protection_url}/restrictions/teams", input=teams
-        )
+        pass
 
     def remove_push_restrictions(self) -> None:
         """
         :calls: `DELETE /repos/{owner}/{repo}/branches/{branch}/protection/restrictions <https://docs.github.com/en/rest/reference/repos#branches>`_
         """
-        headers, data = self._requester.requestJsonAndCheck("DELETE", f"{self.protection_url}/restrictions")
+        pass
 
     def get_required_signatures(self) -> bool:
         """
         :calls: `GET /repos/{owner}/{repo}/branches/{branch}/protection/required_signatures <https://docs.github.com/en/rest/reference/repos#branches>`_
         """
-        headers, data = self._requester.requestJsonAndCheck(
-            "GET",
-            f"{self.protection_url}/required_signatures",
-            headers={"Accept": Consts.signaturesProtectedBranchesPreview},
-        )
-        return data["enabled"]
+        pass
 
     def add_required_signatures(self) -> None:
         """
         :calls: `POST /repos/{owner}/{repo}/branches/{branch}/protection/required_signatures <https://docs.github.com/en/rest/reference/repos#branches>`_
         """
-        headers, data = self._requester.requestJsonAndCheck(
-            "POST",
-            f"{self.protection_url}/required_signatures",
-            headers={"Accept": Consts.signaturesProtectedBranchesPreview},
-        )
+        pass
 
     def remove_required_signatures(self) -> None:
         """
         :calls: `DELETE /repos/{owner}/{repo}/branches/{branch}/protection/required_signatures <https://docs.github.com/en/rest/reference/repos#branches>`_
         """
-        headers, data = self._requester.requestJsonAndCheck(
-            "DELETE",
-            f"{self.protection_url}/required_signatures",
-            headers={"Accept": Consts.signaturesProtectedBranchesPreview},
-        )
+        pass
 
     def get_allow_deletions(self) -> bool:
         """
         :calls: `GET /repos/{owner}/{repo}/branches/{branch}/protection/allow_deletions <https://docs.github.com/en/rest/reference/repos#branches>`_
         """
-        headers, data = self._requester.requestJsonAndCheck("GET", f"{self.protection_url}/allow_deletions")
-        return data["enabled"]
+        pass
 
     def set_allow_deletions(self) -> None:
         """
         :calls: `POST /repos/{owner}/{repo}/branches/{branch}/protection/allow_deletions <https://docs.github.com/en/rest/reference/repos#branches>`_
         """
-        headers, data = self._requester.requestJsonAndCheck("POST", f"{self.protection_url}/allow_deletions")
+        pass
 
     def remove_allow_deletions(self) -> None:
         """
         :calls: `DELETE /repos/{owner}/{repo}/branches/{branch}/protection/allow_deletions <https://docs.github.com/en/rest/reference/repos#branches>`_
         """
-        headers, data = self._requester.requestJsonAndCheck("DELETE", f"{self.protection_url}/allow_deletions")
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "_links" in attributes:  # pragma no branch
-            self.__links = self._makeDictAttribute(attributes["_links"])
-        if "commit" in attributes:  # pragma no branch
-            self._commit = self._makeClassAttribute(github.Commit.Commit, attributes["commit"])
-        if "name" in attributes:  # pragma no branch
-            self._name = self._makeStringAttribute(attributes["name"])
-        if "pattern" in attributes:  # pragma no branch
-            self._pattern = self._makeStringAttribute(attributes["pattern"])
-        if "protected" in attributes:  # pragma no branch
-            self._protected = self._makeBoolAttribute(attributes["protected"])
-        if "protection" in attributes:  # pragma no branch
-            self._protection = self._makeClassAttribute(
-                github.BranchProtection.BranchProtection, attributes["protection"]
-            )
-        if "protection_url" in attributes:  # pragma no branch
-            self._protection_url = self._makeStringAttribute(attributes["protection_url"])
-        if "required_approving_review_count" in attributes:  # pragma no branch
-            self._required_approving_review_count = self._makeIntAttribute(
-                attributes["required_approving_review_count"]
-            )
-        if "url" in attributes:
-            self._url = self._makeStringAttribute(attributes["url"])
+        pass

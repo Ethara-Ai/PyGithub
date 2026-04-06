@@ -68,100 +68,72 @@ class GitReleaseAsset(CompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._browser_download_url: Attribute[str] = NotSet
-        self._content_type: Attribute[str] = NotSet
-        self._created_at: Attribute[datetime] = NotSet
-        self._digest: Attribute[str | None] = NotSet
-        self._download_count: Attribute[int] = NotSet
-        self._id: Attribute[int] = NotSet
-        self._label: Attribute[str] = NotSet
-        self._name: Attribute[str] = NotSet
-        self._node_id: Attribute[str] = NotSet
-        self._size: Attribute[int] = NotSet
-        self._state: Attribute[str] = NotSet
-        self._updated_at: Attribute[datetime] = NotSet
-        self._uploader: Attribute[github.NamedUser.NamedUser] = NotSet
-        self._url: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"url": self.url})
 
     @property
     def browser_download_url(self) -> str:
-        self._completeIfNotSet(self._browser_download_url)
-        return self._browser_download_url.value
+        pass
 
     @property
     def content_type(self) -> str:
-        self._completeIfNotSet(self._content_type)
-        return self._content_type.value
+        pass
 
     @property
     def created_at(self) -> datetime:
-        self._completeIfNotSet(self._created_at)
-        return self._created_at.value
+        pass
 
     @property
     def digest(self) -> str | None:
-        self._completeIfNotSet(self._digest)
-        return self._digest.value
+        pass
 
     @property
     def download_count(self) -> int:
-        self._completeIfNotSet(self._download_count)
-        return self._download_count.value
+        pass
 
     @property
     def id(self) -> int:
-        self._completeIfNotSet(self._id)
-        return self._id.value
+        pass
 
     @property
     def label(self) -> str:
-        self._completeIfNotSet(self._label)
-        return self._label.value
+        pass
 
     @property
     def name(self) -> str:
-        self._completeIfNotSet(self._name)
-        return self._name.value
+        pass
 
     @property
     def node_id(self) -> str:
-        self._completeIfNotSet(self._node_id)
-        return self._node_id.value
+        pass
 
     @property
     def size(self) -> int:
-        self._completeIfNotSet(self._size)
-        return self._size.value
+        pass
 
     @property
     def state(self) -> str:
-        self._completeIfNotSet(self._state)
-        return self._state.value
+        pass
 
     @property
     def updated_at(self) -> datetime:
-        self._completeIfNotSet(self._updated_at)
-        return self._updated_at.value
+        pass
 
     @property
     def uploader(self) -> github.NamedUser.NamedUser:
-        self._completeIfNotSet(self._uploader)
-        return self._uploader.value
+        pass
 
     @property
     def url(self) -> str:
-        self._completeIfNotSet(self._url)
-        return self._url.value
+        pass
 
     def delete_asset(self) -> bool:
         """
         Delete asset from the release.
         """
-        headers, data = self._requester.requestJsonAndCheck("DELETE", self.url)
-        return True
+        pass
 
     def download_asset(
         self, path: None | str = None, chunk_size: int | None = 1
@@ -169,51 +141,13 @@ class GitReleaseAsset(CompletableGithubObject):
         """
         Download asset to the path or return an iterator for the stream.
         """
-        if path is None:
-            return self._requester.getStream(self.url, chunk_size=chunk_size)
-        self._requester.getFile(self.url, path=path, chunk_size=chunk_size)
-        return None
+        pass
 
     def update_asset(self, name: str, label: str = "") -> GitReleaseAsset:
         """
         Update asset metadata.
         """
-        assert isinstance(name, str), name
-        assert isinstance(label, str), label
-        post_parameters = {"name": name, "label": label}
-        headers, data = self._requester.requestJsonAndCheck("PATCH", self.url, input=post_parameters)
-        return GitReleaseAsset(self._requester, headers, data, completed=True)
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "browser_download_url" in attributes:  # pragma no branch
-            self._browser_download_url = self._makeStringAttribute(attributes["browser_download_url"])
-        if "content_type" in attributes:  # pragma no branch
-            self._content_type = self._makeStringAttribute(attributes["content_type"])
-        if "created_at" in attributes:  # pragma no branch
-            self._created_at = self._makeDatetimeAttribute(attributes["created_at"])
-        if "digest" in attributes:  # pragma no branch
-            self._digest = self._makeStringAttribute(attributes["digest"])
-        if "download_count" in attributes:  # pragma no branch
-            self._download_count = self._makeIntAttribute(attributes["download_count"])
-        if "id" in attributes:  # pragma no branch
-            self._id = self._makeIntAttribute(attributes["id"])
-        elif "url" in attributes and attributes["url"]:
-            id = attributes["url"].split("/")[-1]
-            if id.isnumeric():
-                self._id = self._makeIntAttribute(int(id))
-        if "label" in attributes:  # pragma no branch
-            self._label = self._makeStringAttribute(attributes["label"])
-        if "name" in attributes:  # pragma no branch
-            self._name = self._makeStringAttribute(attributes["name"])
-        if "node_id" in attributes:  # pragma no branch
-            self._node_id = self._makeStringAttribute(attributes["node_id"])
-        if "size" in attributes:  # pragma no branch
-            self._size = self._makeIntAttribute(attributes["size"])
-        if "state" in attributes:  # pragma no branch
-            self._state = self._makeStringAttribute(attributes["state"])
-        if "updated_at" in attributes:  # pragma no branch
-            self._updated_at = self._makeDatetimeAttribute(attributes["updated_at"])
-        if "uploader" in attributes:  # pragma no branch
-            self._uploader = self._makeClassAttribute(github.NamedUser.NamedUser, attributes["uploader"])
-        if "url" in attributes:  # pragma no branch
-            self._url = self._makeStringAttribute(attributes["url"])
+        pass

@@ -66,13 +66,4 @@ class InputGitTreeElement:
 
     @property
     def _identity(self) -> dict[str, Any]:
-        identity: dict[str, Any] = {
-            "path": self.__path,
-            "mode": self.__mode,
-            "type": self.__type,
-        }
-        if is_defined(self.__sha):
-            identity["sha"] = self.__sha
-        if is_defined(self.__content):
-            identity["content"] = self.__content
-        return identity
+        pass

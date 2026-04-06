@@ -63,9 +63,7 @@ class Stargazer(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._starred_at: Attribute[datetime] = NotSet
-        self._url: Attribute[str] = NotSet
-        self._user: Attribute[NamedUser] = NotSet
+        pass
 
     def __repr__(self) -> str:
         # this is not a type error, just we didn't type `NamedUser` yet.
@@ -74,14 +72,11 @@ class Stargazer(NonCompletableGithubObject):
 
     @property
     def starred_at(self) -> datetime:
-        return self._starred_at.value
+        pass
 
     @property
     def user(self) -> NamedUser:
-        return self._user.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "starred_at" in attributes:
-            self._starred_at = self._makeDatetimeAttribute(attributes["starred_at"])
-        if "user" in attributes:
-            self._user = self._makeClassAttribute(github.NamedUser.NamedUser, attributes["user"])
+        pass

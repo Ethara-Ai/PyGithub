@@ -44,26 +44,19 @@ class SubIssueSummary(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._completed: Attribute[int] = NotSet
-        self._percent_completed: Attribute[int] = NotSet
-        self._total: Attribute[int] = NotSet
+        pass
 
     @property
     def completed(self) -> int:
-        return self._completed.value
+        pass
 
     @property
     def percent_completed(self) -> int:
-        return self._percent_completed.value
+        pass
 
     @property
     def total(self) -> int:
-        return self._total.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "completed" in attributes:  # pragma no branch
-            self._completed = self._makeIntAttribute(attributes["completed"])
-        if "percent_completed" in attributes:  # pragma no branch
-            self._percent_completed = self._makeIntAttribute(attributes["percent_completed"])
-        if "total" in attributes:  # pragma no branch
-            self._total = self._makeIntAttribute(attributes["total"])
+        pass

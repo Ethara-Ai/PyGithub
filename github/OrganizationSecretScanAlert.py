@@ -47,14 +47,11 @@ class OrganizationSecretScanAlert(SecretScanAlert):
     """
 
     def _initAttributes(self) -> None:
-        super()._initAttributes()
-        self._repository: Attribute[Repository] = NotSet
+        pass
 
     @property
     def repository(self) -> Repository:
-        return self._repository.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        super()._useAttributes(attributes)
-        if "repository" in attributes:
-            self._repository = self._makeClassAttribute(Repository, attributes["repository"])
+        pass

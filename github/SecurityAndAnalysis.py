@@ -59,21 +59,7 @@ class SecurityAndAnalysis(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._advanced_security: Attribute[github.SecurityAndAnalysisFeature.SecurityAndAnalysisFeature] = NotSet
-        self._dependabot_security_updates: Attribute[
-            github.SecurityAndAnalysisFeature.SecurityAndAnalysisFeature
-        ] = NotSet
-        self._secret_scanning: Attribute[github.SecurityAndAnalysisFeature.SecurityAndAnalysisFeature] = NotSet
-        self._secret_scanning_ai_detection: Attribute[str] = NotSet
-        self._secret_scanning_non_provider_patterns: Attribute[
-            github.SecurityAndAnalysisFeature.SecurityAndAnalysisFeature
-        ] = NotSet
-        self._secret_scanning_push_protection: Attribute[
-            github.SecurityAndAnalysisFeature.SecurityAndAnalysisFeature
-        ] = NotSet
-        self._secret_scanning_validity_checks: Attribute[
-            github.SecurityAndAnalysisFeature.SecurityAndAnalysisFeature
-        ] = NotSet
+        pass
 
     def __repr__(self) -> str:
         repr_attributes = {
@@ -89,54 +75,31 @@ class SecurityAndAnalysis(NonCompletableGithubObject):
 
     @property
     def advanced_security(self) -> github.SecurityAndAnalysisFeature.SecurityAndAnalysisFeature:
-        return self._advanced_security.value
+        pass
 
     @property
     def dependabot_security_updates(self) -> github.SecurityAndAnalysisFeature.SecurityAndAnalysisFeature:
-        return self._dependabot_security_updates.value
+        pass
 
     @property
     def secret_scanning(self) -> github.SecurityAndAnalysisFeature.SecurityAndAnalysisFeature:
-        return self._secret_scanning.value
+        pass
 
     @property
     def secret_scanning_ai_detection(self) -> str:
-        return self._secret_scanning_ai_detection.value
+        pass
 
     @property
     def secret_scanning_non_provider_patterns(self) -> github.SecurityAndAnalysisFeature.SecurityAndAnalysisFeature:
-        return self._secret_scanning_non_provider_patterns.value
+        pass
 
     @property
     def secret_scanning_push_protection(self) -> github.SecurityAndAnalysisFeature.SecurityAndAnalysisFeature:
-        return self._secret_scanning_push_protection.value
+        pass
 
     @property
     def secret_scanning_validity_checks(self) -> github.SecurityAndAnalysisFeature.SecurityAndAnalysisFeature:
-        return self._secret_scanning_validity_checks.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "advanced_security" in attributes:  # pragma no branch
-            self._advanced_security = self._makeClassAttribute(
-                github.SecurityAndAnalysisFeature.SecurityAndAnalysisFeature, attributes["advanced_security"]
-            )
-        if "dependabot_security_updates" in attributes:  # pragma no branch
-            self._dependabot_security_updates = self._makeClassAttribute(
-                github.SecurityAndAnalysisFeature.SecurityAndAnalysisFeature, attributes["dependabot_security_updates"]
-            )
-        if "secret_scanning" in attributes:  # pragma no branch
-            self._secret_scanning = self._makeClassAttribute(
-                github.SecurityAndAnalysisFeature.SecurityAndAnalysisFeature, attributes["secret_scanning"]
-            )
-        if "secret_scanning_ai_detection" in attributes:  # pragma no branch
-            self._secret_scanning_ai_detection = self._makeStringAttribute(attributes["secret_scanning_ai_detection"])
-        if "secret_scanning_non_provider_patterns" in attributes:  # pragma no branch
-            self._secret_scanning_non_provider_patterns = self._makeClassAttribute(
-                github.SecurityAndAnalysisFeature.SecurityAndAnalysisFeature,
-                attributes["secret_scanning_non_provider_patterns"],
-            )
-        if "secret_scanning_push_protection" in attributes:  # pragma no branch
-            self._secret_scanning_push_protection = self._makeClassAttribute(
-                github.SecurityAndAnalysisFeature.SecurityAndAnalysisFeature,
-                attributes["secret_scanning_push_protection"],
-            )
+        pass

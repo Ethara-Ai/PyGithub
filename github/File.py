@@ -57,44 +57,34 @@ class File(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._additions: Attribute[int] = NotSet
-        self._blob_url: Attribute[str] = NotSet
-        self._changes: Attribute[int] = NotSet
-        self._contents_url: Attribute[str] = NotSet
-        self._deletions: Attribute[int] = NotSet
-        self._filename: Attribute[str] = NotSet
-        self._patch: Attribute[str] = NotSet
-        self._previous_filename: Attribute[str] = NotSet
-        self._raw_url: Attribute[str] = NotSet
-        self._sha: Attribute[str] = NotSet
-        self._status: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"sha": self._sha.value, "filename": self._filename.value})
 
     @property
     def additions(self) -> int:
-        return self._additions.value
+        pass
 
     @property
     def blob_url(self) -> str:
-        return self._blob_url.value
+        pass
 
     @property
     def changes(self) -> int:
-        return self._changes.value
+        pass
 
     @property
     def contents_url(self) -> str:
-        return self._contents_url.value
+        pass
 
     @property
     def deletions(self) -> int:
-        return self._deletions.value
+        pass
 
     @property
     def filename(self) -> str:
-        return self._filename.value
+        pass
 
     @property
     def patch(self) -> str:
@@ -102,40 +92,19 @@ class File(NonCompletableGithubObject):
 
     @property
     def previous_filename(self) -> str:
-        return self._previous_filename.value
+        pass
 
     @property
     def raw_url(self) -> str:
-        return self._raw_url.value
+        pass
 
     @property
     def sha(self) -> str:
-        return self._sha.value
+        pass
 
     @property
     def status(self) -> str:
-        return self._status.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "additions" in attributes:  # pragma no branch
-            self._additions = self._makeIntAttribute(attributes["additions"])
-        if "blob_url" in attributes:  # pragma no branch
-            self._blob_url = self._makeStringAttribute(attributes["blob_url"])
-        if "changes" in attributes:  # pragma no branch
-            self._changes = self._makeIntAttribute(attributes["changes"])
-        if "contents_url" in attributes:  # pragma no branch
-            self._contents_url = self._makeStringAttribute(attributes["contents_url"])
-        if "deletions" in attributes:  # pragma no branch
-            self._deletions = self._makeIntAttribute(attributes["deletions"])
-        if "filename" in attributes:  # pragma no branch
-            self._filename = self._makeStringAttribute(attributes["filename"])
-        if "patch" in attributes:  # pragma no branch
-            self._patch = self._makeStringAttribute(attributes["patch"])
-        if "previous_filename" in attributes:  # pragma no branch
-            self._previous_filename = self._makeStringAttribute(attributes["previous_filename"])
-        if "raw_url" in attributes:  # pragma no branch
-            self._raw_url = self._makeStringAttribute(attributes["raw_url"])
-        if "sha" in attributes:  # pragma no branch
-            self._sha = self._makeStringAttribute(attributes["sha"])
-        if "status" in attributes:  # pragma no branch
-            self._status = self._makeStringAttribute(attributes["status"])
+        pass

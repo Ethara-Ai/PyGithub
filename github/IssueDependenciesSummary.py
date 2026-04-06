@@ -44,33 +44,23 @@ class IssueDependenciesSummary(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._blocked_by: Attribute[int] = NotSet
-        self._blocking: Attribute[int] = NotSet
-        self._total_blocked_by: Attribute[int] = NotSet
-        self._total_blocking: Attribute[int] = NotSet
+        pass
 
     @property
     def blocked_by(self) -> int:
-        return self._blocked_by.value
+        pass
 
     @property
     def blocking(self) -> int:
-        return self._blocking.value
+        pass
 
     @property
     def total_blocked_by(self) -> int:
-        return self._total_blocked_by.value
+        pass
 
     @property
     def total_blocking(self) -> int:
-        return self._total_blocking.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "blocked_by" in attributes:  # pragma no branch
-            self._blocked_by = self._makeIntAttribute(attributes["blocked_by"])
-        if "blocking" in attributes:  # pragma no branch
-            self._blocking = self._makeIntAttribute(attributes["blocking"])
-        if "total_blocked_by" in attributes:  # pragma no branch
-            self._total_blocked_by = self._makeIntAttribute(attributes["total_blocked_by"])
-        if "total_blocking" in attributes:  # pragma no branch
-            self._total_blocking = self._makeIntAttribute(attributes["total_blocking"])
+        pass

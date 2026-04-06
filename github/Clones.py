@@ -63,9 +63,7 @@ class Clones(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._clones: Attribute[list[Traffic]] = NotSet
-        self._count: Attribute[int] = NotSet
-        self._uniques: Attribute[int] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__(
@@ -77,20 +75,15 @@ class Clones(NonCompletableGithubObject):
 
     @property
     def clones(self) -> list[Traffic]:
-        return self._clones.value
+        pass
 
     @property
     def count(self) -> int:
-        return self._count.value
+        pass
 
     @property
     def uniques(self) -> int:
-        return self._uniques.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "clones" in attributes:  # pragma no branch
-            self._clones = self._makeListOfClassesAttribute(github.Traffic.Traffic, attributes["clones"])
-        if "count" in attributes:  # pragma no branch
-            self._count = self._makeIntAttribute(attributes["count"])
-        if "uniques" in attributes:  # pragma no branch
-            self._uniques = self._makeIntAttribute(attributes["uniques"])
+        pass

@@ -60,9 +60,7 @@ class Traffic(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._count: Attribute[int] = NotSet
-        self._timestamp: Attribute[datetime] = NotSet
-        self._uniques: Attribute[int] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__(
@@ -75,20 +73,15 @@ class Traffic(NonCompletableGithubObject):
 
     @property
     def count(self) -> int:
-        return self._count.value
+        pass
 
     @property
     def timestamp(self) -> datetime:
-        return self._timestamp.value
+        pass
 
     @property
     def uniques(self) -> int:
-        return self._uniques.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "count" in attributes:  # pragma no branch
-            self._count = self._makeIntAttribute(attributes["count"])
-        if "timestamp" in attributes:  # pragma no branch
-            self._timestamp = self._makeDatetimeAttribute(attributes["timestamp"])
-        if "uniques" in attributes:  # pragma no branch
-            self._uniques = self._makeIntAttribute(attributes["uniques"])
+        pass

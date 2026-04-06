@@ -102,86 +102,66 @@ class Installation(NonCompletableGithubObject):
             self._requester = self._requester.withAuth(auth)
 
     def _initAttributes(self) -> None:
-        self._access_tokens_url: Attribute[str] = NotSet
-        self._account: Attribute[NamedUser | Organization] = NotSet
-        self._app_id: Attribute[int] = NotSet
-        self._app_slug: Attribute[str] = NotSet
-        self._client_id: Attribute[str] = NotSet
-        self._contact_email: Attribute[str] = NotSet
-        self._created_at: Attribute[datetime] = NotSet
-        self._events: Attribute[list[str]] = NotSet
-        self._has_multiple_single_files: Attribute[bool] = NotSet
-        self._html_url: Attribute[str] = NotSet
-        self._id: Attribute[int] = NotSet
-        self._permissions: Attribute[dict[str, Any]] = NotSet
-        self._repositories_url: Attribute[str] = NotSet
-        self._repository_selection: Attribute[str] = NotSet
-        self._single_file_name: Attribute[str] = NotSet
-        self._single_file_paths: Attribute[list[str]] = NotSet
-        self._suspended_at: Attribute[datetime] = NotSet
-        self._suspended_by: Attribute[NamedUser] = NotSet
-        self._target_id: Attribute[int] = NotSet
-        self._target_type: Attribute[str] = NotSet
-        self._updated_at: Attribute[datetime] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"id": self._id.value})
 
     @property
     def access_tokens_url(self) -> str:
-        return self._access_tokens_url.value
+        pass
 
     @property
     def account(self) -> NamedUser | Organization:
-        return self._account.value
+        pass
 
     @property
     def app_id(self) -> int:
-        return self._app_id.value
+        pass
 
     @property
     def app_slug(self) -> str:
-        return self._app_slug.value
+        pass
 
     @property
     def client_id(self) -> str:
-        return self._client_id.value
+        pass
 
     @property
     def contact_email(self) -> str:
-        return self._contact_email.value
+        pass
 
     @property
     def created_at(self) -> datetime:
-        return self._created_at.value
+        pass
 
     @property
     def events(self) -> list[str]:
-        return self._events.value
+        pass
 
     @property
     def has_multiple_single_files(self) -> bool:
-        return self._has_multiple_single_files.value
+        pass
 
     @property
     def html_url(self) -> str:
-        return self._html_url.value
+        pass
 
     @property
     def id(self) -> int:
-        return self._id.value
+        pass
 
     @property
     def permissions(self) -> dict[str, Any]:
-        return self._permissions.value
+        pass
 
     @property
     def repositories_url(self) -> str:
-        return self._repositories_url.value
+        pass
 
     @property
     def repository_selection(self) -> str:
-        return self._repository_selection.value
+        pass
 
     @property
     def requester(self) -> Requester:
@@ -191,101 +171,44 @@ class Installation(NonCompletableGithubObject):
         For example, to make requests to API endpoints not yet supported by PyGitHub.
 
         """
-        return self._requester
+        pass
 
     @property
     def single_file_name(self) -> str:
-        return self._single_file_name.value
+        pass
 
     @property
     def single_file_paths(self) -> list[str]:
-        return self._single_file_paths.value
+        pass
 
     @property
     def suspended_at(self) -> datetime:
-        return self._suspended_at.value
+        pass
 
     @property
     def suspended_by(self) -> NamedUser:
-        return self._suspended_by.value
+        pass
 
     @property
     def target_id(self) -> int:
-        return self._target_id.value
+        pass
 
     @property
     def target_type(self) -> str:
-        return self._target_type.value
+        pass
 
     @property
     def updated_at(self) -> datetime:
-        return self._updated_at.value
+        pass
 
     def get_github_for_installation(self) -> Github:
-        return github.Github(**self._requester.kwargs)
+        pass
 
     def get_repos(self) -> PaginatedList[github.Repository.Repository]:
         """
         :calls: `GET /installation/repositories <https://docs.github.com/en/rest/reference/integrations/installations#list-repositories>`_
         """
-        url_parameters: dict[str, Any] = {}
-
-        return PaginatedList(
-            contentClass=github.Repository.Repository,
-            requester=self._requester,
-            firstUrl="/installation/repositories",
-            firstParams=url_parameters,
-            headers=INTEGRATION_PREVIEW_HEADERS,
-            list_item="repositories",
-        )
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "access_tokens_url" in attributes:  # pragma no branch
-            self._access_tokens_url = self._makeStringAttribute(attributes["access_tokens_url"])
-        if "account" in attributes:  # pragma no branch
-            self._account = self._makeUnionClassAttributeFromTypeKeyAndValueKey(
-                "target_type",
-                "account",
-                None,
-                attributes,
-                (github.NamedUser.NamedUser, "User"),
-                (github.Organization.Organization, "Organization"),
-            )
-        if "app_id" in attributes:  # pragma no branch
-            self._app_id = self._makeIntAttribute(attributes["app_id"])
-        if "app_slug" in attributes:  # pragma no branch
-            self._app_slug = self._makeStringAttribute(attributes["app_slug"])
-        if "client_id" in attributes:  # pragma no branch
-            self._client_id = self._makeStringAttribute(attributes["client_id"])
-        if "contact_email" in attributes:  # pragma no branch
-            self._contact_email = self._makeStringAttribute(attributes["contact_email"])
-        if "created_at" in attributes:  # pragma no branch
-            self._created_at = self._makeDatetimeAttribute(attributes["created_at"])
-        if "events" in attributes:  # pragma no branch
-            self._events = self._makeListOfStringsAttribute(attributes["events"])
-        if "has_multiple_single_files" in attributes:  # pragma no branch
-            self._has_multiple_single_files = self._makeBoolAttribute(attributes["has_multiple_single_files"])
-        if "html_url" in attributes:  # pragma no branch
-            self._html_url = self._makeStringAttribute(attributes["html_url"])
-        if "id" in attributes:  # pragma no branch
-            self._id = self._makeIntAttribute(attributes["id"])
-        if "permissions" in attributes:  # pragma no branch
-            self._permissions = self._makeDictAttribute(attributes["permissions"])
-        if "repositories_url" in attributes:  # pragma no branch
-            self._repositories_url = self._makeStringAttribute(attributes["repositories_url"])
-        if "repository_selection" in attributes:  # pragma no branch
-            self._repository_selection = self._makeStringAttribute(attributes["repository_selection"])
-        if "single_file_name" in attributes:  # pragma no branch
-            self._single_file_name = self._makeStringAttribute(attributes["single_file_name"])
-        if "single_file_paths" in attributes:  # pragma no branch
-            self._single_file_paths = self._makeListOfStringsAttribute(attributes["single_file_paths"])
-        if "suspended_at" in attributes:  # pragma no branch
-            self._suspended_at = self._makeDatetimeAttribute(attributes["suspended_at"])
-        if "suspended_by" in attributes:  # pragma no branch
-            self._suspended_by = self._makeClassAttribute(github.NamedUser.NamedUser, attributes["suspended_by"])
-        if "target_id" in attributes:  # pragma no branch
-            self._target_id = self._makeIntAttribute(attributes["target_id"])
-        if "target_type" in attributes:  # pragma no branch
-            self._target_type = self._makeStringAttribute(attributes["target_type"])
-        if "updated_at" in attributes:  # pragma no branch
-            self._updated_at = self._makeDatetimeAttribute(attributes["updated_at"])
+        pass

@@ -45,10 +45,7 @@ class DependabotAlertDependency(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._manifest_path: Attribute[str] = NotSet
-        self._package: Attribute[AdvisoryVulnerabilityPackage] = NotSet
-        self._relationship: Attribute[str] = NotSet
-        self._scope: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__(
@@ -60,29 +57,19 @@ class DependabotAlertDependency(NonCompletableGithubObject):
 
     @property
     def manifest_path(self) -> str:
-        return self._manifest_path.value
+        pass
 
     @property
     def package(self) -> AdvisoryVulnerabilityPackage:
-        return self._package.value
+        pass
 
     @property
     def relationship(self) -> str:
-        return self._relationship.value
+        pass
 
     @property
     def scope(self) -> str:
-        return self._scope.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "manifest_path" in attributes:
-            self._manifest_path = self._makeStringAttribute(attributes["manifest_path"])
-        if "package" in attributes:
-            self._package = self._makeClassAttribute(
-                AdvisoryVulnerabilityPackage,
-                attributes["package"],
-            )
-        if "relationship" in attributes:  # pragma no branch
-            self._relationship = self._makeStringAttribute(attributes["relationship"])
-        if "scope" in attributes:
-            self._scope = self._makeStringAttribute(attributes["scope"])
+        pass

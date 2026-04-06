@@ -78,202 +78,106 @@ class Migration(CompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._archive_url: Attribute[str] = NotSet
-        self._created_at: Attribute[datetime] = NotSet
-        self._exclude: Attribute[list[str]] = NotSet
-        self._exclude_attachments: Attribute[bool] = NotSet
-        self._exclude_git_data: Attribute[bool] = NotSet
-        self._exclude_metadata: Attribute[bool] = NotSet
-        self._exclude_owner_projects: Attribute[bool] = NotSet
-        self._exclude_releases: Attribute[bool] = NotSet
-        self._guid: Attribute[str] = NotSet
-        self._id: Attribute[int] = NotSet
-        self._lock_repositories: Attribute[bool] = NotSet
-        self._node_id: Attribute[str] = NotSet
-        self._org_metadata_only: Attribute[bool] = NotSet
-        self._owner: Attribute[NamedUser | Organization] = NotSet
-        self._repositories: Attribute[list[Repository]] = NotSet
-        self._state: Attribute[str] = NotSet
-        self._updated_at: Attribute[datetime] = NotSet
-        self._url: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"state": self._state.value, "url": self._url.value})
 
     @property
     def archive_url(self) -> str:
-        self._completeIfNotSet(self._archive_url)
-        return self._archive_url.value
+        pass
 
     @property
     def created_at(self) -> datetime:
-        self._completeIfNotSet(self._created_at)
-        return self._created_at.value
+        pass
 
     @property
     def exclude(self) -> list[str]:
-        self._completeIfNotSet(self._exclude)
-        return self._exclude.value
+        pass
 
     @property
     def exclude_attachments(self) -> bool:
-        self._completeIfNotSet(self._exclude_attachments)
-        return self._exclude_attachments.value
+        pass
 
     @property
     def exclude_git_data(self) -> bool:
-        self._completeIfNotSet(self._exclude_git_data)
-        return self._exclude_git_data.value
+        pass
 
     @property
     def exclude_metadata(self) -> bool:
-        self._completeIfNotSet(self._exclude_metadata)
-        return self._exclude_metadata.value
+        pass
 
     @property
     def exclude_owner_projects(self) -> bool:
-        self._completeIfNotSet(self._exclude_owner_projects)
-        return self._exclude_owner_projects.value
+        pass
 
     @property
     def exclude_releases(self) -> bool:
-        self._completeIfNotSet(self._exclude_releases)
-        return self._exclude_releases.value
+        pass
 
     @property
     def guid(self) -> str:
-        self._completeIfNotSet(self._guid)
-        return self._guid.value
+        pass
 
     @property
     def id(self) -> int:
-        return self._id.value
+        pass
 
     @property
     def lock_repositories(self) -> bool:
-        self._completeIfNotSet(self._repositories)
-        return self._lock_repositories.value
+        pass
 
     @property
     def node_id(self) -> str:
-        self._completeIfNotSet(self._node_id)
-        return self._node_id.value
+        pass
 
     @property
     def org_metadata_only(self) -> bool:
-        self._completeIfNotSet(self._org_metadata_only)
-        return self._org_metadata_only.value
+        pass
 
     @property
     def owner(self) -> NamedUser | Organization:
-        self._completeIfNotSet(self._owner)
-        return self._owner.value
+        pass
 
     @property
     def repositories(self) -> list[github.Repository.Repository]:
-        self._completeIfNotSet(self._repositories)
-        return self._repositories.value
+        pass
 
     @property
     def state(self) -> str:
-        self._completeIfNotSet(self._guid)
-        return self._state.value
+        pass
 
     @property
     def updated_at(self) -> datetime:
-        self._completeIfNotSet(self._updated_at)
-        return self._updated_at.value
+        pass
 
     @property
     def url(self) -> str:
-        self._completeIfNotSet(self._url)
-        return self._url.value
+        pass
 
     def get_status(self) -> str:
         """
         :calls: `GET /user/migrations/{migration_id} <https://docs.github.com/en/rest/reference/migrations>`_
         """
-        headers, data = self._requester.requestJsonAndCheck(
-            "GET", self.url, headers={"Accept": Consts.mediaTypeMigrationPreview}
-        )
-        self._useAttributes(data)
-        return self.state
+        pass
 
     def get_archive_url(self) -> str:
         """
         :calls: `GET /user/migrations/{migration_id}/archive <https://docs.github.com/en/rest/reference/migrations>`_
         """
-        headers, data = self._requester.requestJsonAndCheck(
-            "GET",
-            f"{self.url}/archive",
-            headers={"Accept": Consts.mediaTypeMigrationPreview},
-        )
-        return data["data"]
+        pass
 
     def delete(self) -> None:
         """
         :calls: `DELETE /user/migrations/{migration_id}/archive <https://docs.github.com/en/rest/reference/migrations>`_
         """
-        headers, data = self._requester.requestJsonAndCheck(
-            "DELETE",
-            f"{self.url}/archive",
-            headers={"Accept": Consts.mediaTypeMigrationPreview},
-        )
+        pass
 
     def unlock_repo(self, repo_name: str) -> None:
         """
         :calls: `DELETE /user/migrations/{migration_id}/repos/{repo_name}/lock <https://docs.github.com/en/rest/reference/migrations>`_
         """
-        assert isinstance(repo_name, str), repo_name
-        repo_name = urllib.parse.quote(repo_name)
-        headers, data = self._requester.requestJsonAndCheck(
-            "DELETE",
-            f"{self.url}/repos/{repo_name}/lock",
-            headers={"Accept": Consts.mediaTypeMigrationPreview},
-        )
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "archive_url" in attributes:  # pragma no branch
-            self._archive_url = self._makeStringAttribute(attributes["archive_url"])
-        if "created_at" in attributes:
-            self._created_at = self._makeDatetimeAttribute(attributes["created_at"])
-        if "exclude" in attributes:  # pragma no branch
-            self._exclude = self._makeListOfStringsAttribute(attributes["exclude"])
-        if "exclude_attachments" in attributes:
-            self._exclude_attachments = self._makeBoolAttribute(attributes["exclude_attachments"])
-        if "exclude_git_data" in attributes:  # pragma no branch
-            self._exclude_git_data = self._makeBoolAttribute(attributes["exclude_git_data"])
-        if "exclude_metadata" in attributes:  # pragma no branch
-            self._exclude_metadata = self._makeBoolAttribute(attributes["exclude_metadata"])
-        if "exclude_owner_projects" in attributes:  # pragma no branch
-            self._exclude_owner_projects = self._makeBoolAttribute(attributes["exclude_owner_projects"])
-        if "exclude_releases" in attributes:  # pragma no branch
-            self._exclude_releases = self._makeBoolAttribute(attributes["exclude_releases"])
-        if "guid" in attributes:
-            self._guid = self._makeStringAttribute(attributes["guid"])
-        if "id" in attributes:
-            self._id = self._makeIntAttribute(attributes["id"])
-        if "lock_repositories" in attributes:
-            self._lock_repositories = self._makeBoolAttribute(attributes["lock_repositories"])
-        if "node_id" in attributes:  # pragma no branch
-            self._node_id = self._makeStringAttribute(attributes["node_id"])
-        if "org_metadata_only" in attributes:  # pragma no branch
-            self._org_metadata_only = self._makeBoolAttribute(attributes["org_metadata_only"])
-        if "owner" in attributes:
-            self._owner = self._makeUnionClassAttributeFromTypeKey(
-                "type",
-                "User",
-                attributes["owner"],
-                (github.NamedUser.NamedUser, "User"),
-                (github.Organization.Organization, "Organization"),
-            )
-        if "repositories" in attributes:
-            self._repositories = self._makeListOfClassesAttribute(
-                github.Repository.Repository, attributes["repositories"]
-            )
-        if "state" in attributes:
-            self._state = self._makeStringAttribute(attributes["state"])
-        if "updated_at" in attributes:
-            self._updated_at = self._makeDatetimeAttribute(attributes["updated_at"])
-        if "url" in attributes:
-            self._url = self._makeStringAttribute(attributes["url"])
+        pass

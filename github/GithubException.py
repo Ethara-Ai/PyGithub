@@ -69,28 +69,28 @@ class GithubException(Exception):
 
     @property
     def message(self) -> str | None:
-        return self.__message
+        pass
 
     @property
     def status(self) -> int:
         """
         The status returned by the Github API.
         """
-        return self.__status
+        pass
 
     @property
     def data(self) -> Any:
         """
         The (decoded) data returned by the Github API.
         """
-        return self.__data
+        pass
 
     @property
     def headers(self) -> dict[str, str] | None:
         """
         The headers returned by the Github API.
         """
-        return self.__headers
+        pass
 
     def __repr__(self) -> str:
         return f"{self.__class__.__name__}({self.__str__()})"
@@ -158,7 +158,7 @@ class BadAttributeException(Exception):
         """
         The value returned by Github.
         """
-        return self.__actualValue
+        pass
 
     @property
     def expected_type(
@@ -172,14 +172,14 @@ class BadAttributeException(Exception):
         """
         The type PyGithub expected.
         """
-        return self.__expectedType
+        pass
 
     @property
     def transformation_exception(self) -> Exception | None:
         """
         The exception raised when PyGithub tried to parse the value.
         """
-        return self.__transformationException
+        pass
 
 
 class TwoFactorException(GithubException):

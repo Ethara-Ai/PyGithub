@@ -55,29 +55,22 @@ class GitObject(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._sha: Attribute[str] = NotSet
-        self._type: Attribute[str] = NotSet
-        self._url: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"sha": self._sha.value})
 
     @property
     def sha(self) -> str:
-        return self._sha.value
+        pass
 
     @property
     def type(self) -> str:
-        return self._type.value
+        pass
 
     @property
     def url(self) -> str:
-        return self._url.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "sha" in attributes:  # pragma no branch
-            self._sha = self._makeStringAttribute(attributes["sha"])
-        if "type" in attributes:  # pragma no branch
-            self._type = self._makeStringAttribute(attributes["type"])
-        if "url" in attributes:  # pragma no branch
-            self._url = self._makeStringAttribute(attributes["url"])
+        pass

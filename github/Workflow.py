@@ -73,75 +73,54 @@ class Workflow(CompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._badge_url: Attribute[str] = NotSet
-        self._created_at: Attribute[datetime] = NotSet
-        self._deleted_at: Attribute[datetime] = NotSet
-        self._html_url: Attribute[str] = NotSet
-        self._id: Attribute[int] = NotSet
-        self._name: Attribute[str] = NotSet
-        self._node_id: Attribute[str] = NotSet
-        self._path: Attribute[str] = NotSet
-        self._state: Attribute[str] = NotSet
-        self._updated_at: Attribute[datetime] = NotSet
-        self._url: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"name": self._name.value, "url": self._url.value})
 
     @property
     def badge_url(self) -> str:
-        self._completeIfNotSet(self._badge_url)
-        return self._badge_url.value
+        pass
 
     @property
     def created_at(self) -> datetime:
-        self._completeIfNotSet(self._created_at)
-        return self._created_at.value
+        pass
 
     @property
     def deleted_at(self) -> datetime:
-        self._completeIfNotSet(self._deleted_at)
-        return self._deleted_at.value
+        pass
 
     @property
     def html_url(self) -> str:
-        self._completeIfNotSet(self._html_url)
-        return self._html_url.value
+        pass
 
     @property
     def id(self) -> int:
-        self._completeIfNotSet(self._id)
-        return self._id.value
+        pass
 
     @property
     def name(self) -> str:
-        self._completeIfNotSet(self._name)
-        return self._name.value
+        pass
 
     @property
     def node_id(self) -> str:
-        self._completeIfNotSet(self._node_id)
-        return self._node_id.value
+        pass
 
     @property
     def path(self) -> str:
-        self._completeIfNotSet(self._path)
-        return self._path.value
+        pass
 
     @property
     def state(self) -> str:
-        self._completeIfNotSet(self._state)
-        return self._state.value
+        pass
 
     @property
     def updated_at(self) -> datetime:
-        self._completeIfNotSet(self._updated_at)
-        return self._updated_at.value
+        pass
 
     @property
     def url(self) -> str:
-        self._completeIfNotSet(self._url)
-        return self._url.value
+        pass
 
     # v3: default throw to True
     def create_dispatch(
@@ -154,30 +133,7 @@ class Workflow(CompletableGithubObject):
         :calls: `POST /repos/{owner}/{repo}/actions/workflows/{workflow_id}/dispatches <https://docs.github.com/en/rest/reference/actions#create-a-workflow-dispatch-event>`_
         Note: raises or return False without details on error, depending on the ``throw`` parameter.
         """
-        assert (
-            isinstance(ref, github.Branch.Branch)
-            or isinstance(ref, github.Tag.Tag)
-            or isinstance(ref, github.Commit.Commit)
-            or isinstance(ref, str)
-        ), ref
-        assert inputs is NotSet or isinstance(inputs, dict), inputs
-        if isinstance(ref, github.Branch.Branch):
-            ref = ref.name
-        elif isinstance(ref, github.Commit.Commit):
-            ref = ref.sha
-        elif isinstance(ref, github.Tag.Tag):
-            ref = ref.name
-        if inputs is NotSet:
-            inputs = {}
-        url = f"{self.url}/dispatches"
-        input = {"ref": ref, "inputs": inputs}
-
-        if throw:
-            self._requester.requestJsonAndCheck("POST", url, input=input)
-            return True
-        else:
-            status, _, _ = self._requester.requestJson("POST", url, input=input)
-            return status == 204
+        pass
 
     def get_runs(
         self,
@@ -193,81 +149,21 @@ class Workflow(CompletableGithubObject):
         """
         :calls: `GET /repos/{owner}/{repo}/actions/workflows/{workflow_id}/runs <https://docs.github.com/en/rest/actions/workflow-runs?apiVersion=2022-11-28#list-workflow-runs-for-a-workflow>`_
         """
-        assert actor is NotSet or isinstance(actor, github.NamedUser.NamedUser) or isinstance(actor, str), actor
-        assert branch is NotSet or isinstance(branch, github.Branch.Branch) or isinstance(branch, str), branch
-        assert event is NotSet or isinstance(event, str), event
-        assert status is NotSet or isinstance(status, str), status
-        assert created is NotSet or isinstance(created, str), created
-        assert exclude_pull_requests is NotSet or isinstance(exclude_pull_requests, bool), exclude_pull_requests
-        assert check_suite_id is NotSet or isinstance(check_suite_id, int), check_suite_id
-        assert head_sha is NotSet or isinstance(head_sha, str), head_sha
-        url_parameters: dict[str, Any] = dict()
-        if actor is not NotSet:
-            url_parameters["actor"] = actor._identity if isinstance(actor, github.NamedUser.NamedUser) else actor
-        if branch is not NotSet:
-            url_parameters["branch"] = branch.name if isinstance(branch, github.Branch.Branch) else branch
-        if event is not NotSet:
-            url_parameters["event"] = event
-        if status is not NotSet:
-            url_parameters["status"] = status
-        if created is not NotSet:
-            url_parameters["created"] = created
-        if exclude_pull_requests is not NotSet:
-            url_parameters["exclude_pull_requests"] = exclude_pull_requests
-        if check_suite_id is not NotSet:
-            url_parameters["check_suite_id"] = check_suite_id
-        if head_sha is not NotSet:
-            url_parameters["head_sha"] = head_sha
-
-        return PaginatedList(
-            github.WorkflowRun.WorkflowRun,
-            self._requester,
-            f"{self.url}/runs",
-            url_parameters,
-            headers=None,
-            list_item="workflow_runs",
-        )
+        pass
 
     def disable(self) -> bool:
         """
         :calls: `PUT /repos/{owner}/{repo}/actions/workflows/{workflow_id}/disable <https://docs.github.com/en/rest/actions/workflows?apiVersion=2022-11-28#disable-a-workflow>`_
         :rtype: bool
         """
-        status, _, _ = self._requester.requestJson("PUT", f"{self.url}/disable")
-        return status == 204
+        pass
 
     def enable(self) -> bool:
         """
         :calls: `PUT /repos/{owner}/{repo}/actions/workflows/{workflow_id}/enable <https://docs.github.com/en/rest/actions/workflows?apiVersion=2022-11-28#enable-a-workflow>`_
         :rtype: bool
         """
-        status, _, _ = self._requester.requestJson("PUT", f"{self.url}/enable")
-        return status == 204
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "badge_url" in attributes:  # pragma no branch
-            self._badge_url = self._makeStringAttribute(attributes["badge_url"])
-        if "created_at" in attributes:  # pragma no branch
-            self._created_at = self._makeDatetimeAttribute(attributes["created_at"])
-        if "deleted_at" in attributes:  # pragma no branch
-            self._deleted_at = self._makeDatetimeAttribute(attributes["deleted_at"])
-        if "html_url" in attributes:  # pragma no branch
-            self._html_url = self._makeStringAttribute(attributes["html_url"])
-        if "id" in attributes:  # pragma no branch
-            self._id = self._makeIntAttribute(attributes["id"])
-        elif "url" in attributes and attributes["url"]:
-            id = attributes["url"].split("/")[-1]
-            if id.isnumeric():
-                self._id = self._makeIntAttribute(int(id))
-        if "name" in attributes:  # pragma no branch
-            self._name = self._makeStringAttribute(attributes["name"])
-        if "node_id" in attributes:  # pragma no branch
-            self._node_id = self._makeStringAttribute(attributes["node_id"])
-        if "path" in attributes:  # pragma no branch
-            self._path = self._makeStringAttribute(attributes["path"])
-        if "state" in attributes:  # pragma no branch
-            self._state = self._makeStringAttribute(attributes["state"])
-        if "updated_at" in attributes:  # pragma no branch
-            self._updated_at = self._makeDatetimeAttribute(attributes["updated_at"])
-        if "url" in attributes:  # pragma no branch
-            self._url = self._makeStringAttribute(attributes["url"])
+        pass

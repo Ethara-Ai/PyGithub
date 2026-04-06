@@ -65,73 +65,46 @@ class InstallationAuthorization(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._expires_at: Attribute[datetime] = NotSet
-        self._has_multiple_single_files: Attribute[bool] = NotSet
-        self._on_behalf_of: Attribute[NamedUser] = NotSet
-        self._permissions: Attribute[dict] = NotSet
-        self._repositories: Attribute[list[Repository]] = NotSet
-        self._repository_selection: Attribute[str] = NotSet
-        self._single_file: Attribute[str] = NotSet
-        self._single_file_paths: Attribute[list[str]] = NotSet
-        self._token: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"expires_at": self._expires_at.value})
 
     @property
     def expires_at(self) -> datetime:
-        return self._expires_at.value
+        pass
 
     @property
     def has_multiple_single_files(self) -> bool:
-        return self._has_multiple_single_files.value
+        pass
 
     @property
     def on_behalf_of(self) -> NamedUser:
-        return self._on_behalf_of.value
+        pass
 
     @property
     def permissions(self) -> dict:
-        return self._permissions.value
+        pass
 
     @property
     def repositories(self) -> list[Repository]:
-        return self._repositories.value
+        pass
 
     @property
     def repository_selection(self) -> str:
-        return self._repository_selection.value
+        pass
 
     @property
     def single_file(self) -> str:
-        return self._single_file.value
+        pass
 
     @property
     def single_file_paths(self) -> list[str]:
-        return self._single_file_paths.value
+        pass
 
     @property
     def token(self) -> str:
-        return self._token.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "expires_at" in attributes:  # pragma no branch
-            self._expires_at = self._makeDatetimeAttribute(attributes["expires_at"])
-        if "has_multiple_single_files" in attributes:  # pragma no branch
-            self._has_multiple_single_files = self._makeBoolAttribute(attributes["has_multiple_single_files"])
-        if "on_behalf_of" in attributes:  # pragma no branch
-            self._on_behalf_of = self._makeClassAttribute(github.NamedUser.NamedUser, attributes["on_behalf_of"])
-        if "permissions" in attributes:  # pragma no branch
-            self._permissions = self._makeDictAttribute(attributes["permissions"])
-        if "repositories" in attributes:  # pragma no branch
-            self._repositories = self._makeListOfClassesAttribute(
-                github.Repository.Repository, attributes["repositories"]
-            )
-        if "repository_selection" in attributes:  # pragma no branch
-            self._repository_selection = self._makeStringAttribute(attributes["repository_selection"])
-        if "single_file" in attributes:  # pragma no branch
-            self._single_file = self._makeStringAttribute(attributes["single_file"])
-        if "single_file_paths" in attributes:  # pragma no branch
-            self._single_file_paths = self._makeListOfStringsAttribute(attributes["single_file_paths"])
-        if "token" in attributes:  # pragma no branch
-            self._token = self._makeStringAttribute(attributes["token"])
+        pass

@@ -58,125 +58,70 @@ class DependabotAlert(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._auto_dismissed_at: Attribute[datetime] = NotSet
-        self._created_at: Attribute[datetime] = NotSet
-        self._dependency: Attribute[DependabotAlertDependency] = NotSet
-        self._dismissed_at: Attribute[datetime | None] = NotSet
-        self._dismissed_by: Attribute[NamedUser | Organization | None] = NotSet
-        self._dismissed_comment: Attribute[str | None] = NotSet
-        self._dismissed_reason: Attribute[str | None] = NotSet
-        self._fixed_at: Attribute[str] = NotSet
-        self._html_url: Attribute[str] = NotSet
-        self._number: Attribute[int] = NotSet
-        self._security_advisory: Attribute[DependabotAlertAdvisory] = NotSet
-        self._security_vulnerability: Attribute[DependabotAlertVulnerability] = NotSet
-        self._state: Attribute[str] = NotSet
-        self._updated_at: Attribute[datetime] = NotSet
-        self._url: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"number": self.number, "ghsa_id": self.security_advisory.ghsa_id})
 
     @property
     def auto_dismissed_at(self) -> datetime:
-        return self._auto_dismissed_at.value
+        pass
 
     @property
     def created_at(self) -> datetime:
-        return self._created_at.value
+        pass
 
     @property
     def dependency(self) -> DependabotAlertDependency:
-        return self._dependency.value
+        pass
 
     @property
     def dismissed_at(self) -> datetime | None:
-        return self._dismissed_at.value
+        pass
 
     @property
     def dismissed_by(self) -> NamedUser | Organization | None:
-        return self._dismissed_by.value
+        pass
 
     @property
     def dismissed_comment(self) -> str | None:
-        return self._dismissed_comment.value
+        pass
 
     @property
     def dismissed_reason(self) -> str | None:
-        return self._dismissed_reason.value
+        pass
 
     @property
     def fixed_at(self) -> str | None:
-        return self._fixed_at.value
+        pass
 
     @property
     def html_url(self) -> str:
-        return self._html_url.value
+        pass
 
     @property
     def number(self) -> int:
-        return self._number.value
+        pass
 
     @property
     def security_advisory(self) -> DependabotAlertAdvisory:
-        return self._security_advisory.value
+        pass
 
     @property
     def security_vulnerability(self) -> DependabotAlertVulnerability:
-        return self._security_vulnerability.value
+        pass
 
     @property
     def state(self) -> str:
-        return self._state.value
+        pass
 
     @property
     def updated_at(self) -> datetime:
-        return self._updated_at.value
+        pass
 
     @property
     def url(self) -> str:
-        return self._url.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "auto_dismissed_at" in attributes:  # pragma no branch
-            self._auto_dismissed_at = self._makeDatetimeAttribute(attributes["auto_dismissed_at"])
-        if "created_at" in attributes:
-            self._created_at = self._makeDatetimeAttribute(attributes["created_at"])
-        if "dependency" in attributes:
-            self._dependency = self._makeClassAttribute(
-                github.DependabotAlertDependency.DependabotAlertDependency, attributes["dependency"]
-            )
-        if "dismissed_at" in attributes:
-            self._dismissed_at = self._makeDatetimeAttribute(attributes["dismissed_at"])
-        if "dismissed_by" in attributes:
-            self._dismissed_by = self._makeUnionClassAttributeFromTypeKey(
-                "type",
-                "User",
-                attributes["dismissed_by"],
-                (github.NamedUser.NamedUser, "User"),
-                (github.Organization.Organization, "Organization"),
-            )  # type: ignore
-        if "dismissed_comment" in attributes:
-            self._dismissed_comment = self._makeStringAttribute(attributes["dismissed_comment"])
-        if "dismissed_reason" in attributes:
-            self._dismissed_reason = self._makeStringAttribute(attributes["dismissed_reason"])
-        if "fixed_at" in attributes:
-            self._fixed_at = self._makeStringAttribute(attributes["fixed_at"])
-        if "html_url" in attributes:
-            self._html_url = self._makeStringAttribute(attributes["html_url"])
-        if "number" in attributes:
-            self._number = self._makeIntAttribute(attributes["number"])
-        if "security_advisory" in attributes:
-            self._security_advisory = self._makeClassAttribute(
-                github.DependabotAlertAdvisory.DependabotAlertAdvisory, attributes["security_advisory"]
-            )
-        if "security_vulnerability" in attributes:
-            self._security_vulnerability = self._makeClassAttribute(
-                github.DependabotAlertVulnerability.DependabotAlertVulnerability, attributes["security_vulnerability"]
-            )
-        if "state" in attributes:
-            self._state = self._makeStringAttribute(attributes["state"])
-        if "updated_at" in attributes:
-            self._updated_at = self._makeDatetimeAttribute(attributes["updated_at"])
-        if "url" in attributes:
-            self._url = self._makeStringAttribute(attributes["url"])
+        pass

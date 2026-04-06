@@ -54,29 +54,22 @@ class HookResponse(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._code: Attribute[int] = NotSet
-        self._message: Attribute[str] = NotSet
-        self._status: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"status": self._status.value})
 
     @property
     def code(self) -> int:
-        return self._code.value
+        pass
 
     @property
     def message(self) -> str:
-        return self._message.value
+        pass
 
     @property
     def status(self) -> str:
-        return self._status.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "code" in attributes:  # pragma no branch
-            self._code = self._makeIntAttribute(attributes["code"])
-        if "message" in attributes:  # pragma no branch
-            self._message = self._makeStringAttribute(attributes["message"])
-        if "status" in attributes:  # pragma no branch
-            self._status = self._makeStringAttribute(attributes["status"])
+        pass

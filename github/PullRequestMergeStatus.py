@@ -60,29 +60,22 @@ class PullRequestMergeStatus(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._merged: Attribute[bool] = NotSet
-        self._message: Attribute[str] = NotSet
-        self._sha: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"sha": self._sha.value, "merged": self._merged.value})
 
     @property
     def merged(self) -> bool:
-        return self._merged.value
+        pass
 
     @property
     def message(self) -> str:
-        return self._message.value
+        pass
 
     @property
     def sha(self) -> str:
-        return self._sha.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "merged" in attributes:  # pragma no branch
-            self._merged = self._makeBoolAttribute(attributes["merged"])
-        if "message" in attributes:  # pragma no branch
-            self._message = self._makeStringAttribute(attributes["message"])
-        if "sha" in attributes:  # pragma no branch
-            self._sha = self._makeStringAttribute(attributes["sha"])
+        pass

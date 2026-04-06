@@ -52,26 +52,19 @@ class CommitStats(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._additions: Attribute[int] = NotSet
-        self._deletions: Attribute[int] = NotSet
-        self._total: Attribute[int] = NotSet
+        pass
 
     @property
     def additions(self) -> int:
-        return self._additions.value
+        pass
 
     @property
     def deletions(self) -> int:
-        return self._deletions.value
+        pass
 
     @property
     def total(self) -> int:
-        return self._total.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "additions" in attributes:  # pragma no branch
-            self._additions = self._makeIntAttribute(attributes["additions"])
-        if "deletions" in attributes:  # pragma no branch
-            self._deletions = self._makeIntAttribute(attributes["deletions"])
-        if "total" in attributes:  # pragma no branch
-            self._total = self._makeIntAttribute(attributes["total"])
+        pass

@@ -83,271 +83,152 @@ class Gist(CompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._comments: Attribute[int] = NotSet
-        self._comments_enabled: Attribute[bool] = NotSet
-        self._comments_url: Attribute[str] = NotSet
-        self._commits_url: Attribute[str] = NotSet
-        self._created_at: Attribute[datetime] = NotSet
-        self._description: Attribute[str] = NotSet
-        self._files: Attribute[dict[str, github.GistFile.GistFile]] = NotSet
-        self._fork_of: Attribute[Gist] = NotSet
-        self._forks: Attribute[list[Gist]] = NotSet
-        self._forks_url: Attribute[str] = NotSet
-        self._git_pull_url: Attribute[str] = NotSet
-        self._git_push_url: Attribute[str] = NotSet
-        self._history: Attribute[list[GistHistoryState]] = NotSet
-        self._html_url: Attribute[str] = NotSet
-        self._id: Attribute[str] = NotSet
-        self._node_id: Attribute[str] = NotSet
-        self._owner: Attribute[github.NamedUser.NamedUser] = NotSet
-        self._public: Attribute[bool] = NotSet
-        self._truncated: Attribute[bool] = NotSet
-        self._updated_at: Attribute[datetime] = NotSet
-        self._url: Attribute[str] = NotSet
-        self._user: Attribute[github.NamedUser.NamedUser] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"id": self._id.value})
 
     @property
     def comments(self) -> int:
-        self._completeIfNotSet(self._comments)
-        return self._comments.value
+        pass
 
     @property
     def comments_enabled(self) -> bool:
-        self._completeIfNotSet(self._comments_enabled)
-        return self._comments_enabled.value
+        pass
 
     @property
     def comments_url(self) -> str:
-        self._completeIfNotSet(self._comments_url)
-        return self._comments_url.value
+        pass
 
     @property
     def commits_url(self) -> str:
-        self._completeIfNotSet(self._commits_url)
-        return self._commits_url.value
+        pass
 
     @property
     def created_at(self) -> datetime:
-        self._completeIfNotSet(self._created_at)
-        return self._created_at.value
+        pass
 
     @property
     def description(self) -> str:
-        self._completeIfNotSet(self._description)
-        return self._description.value
+        pass
 
     @property
     def files(self) -> dict[str, github.GistFile.GistFile]:
-        self._completeIfNeeded()
-        return self._files.value
+        pass
 
     @property
     def fork_of(self) -> github.Gist.Gist:
-        self._completeIfNotSet(self._fork_of)
-        return self._fork_of.value
+        pass
 
     @property
     def forks(self) -> list[Gist]:
-        self._completeIfNotSet(self._forks)
-        return self._forks.value
+        pass
 
     @property
     def forks_url(self) -> str:
-        self._completeIfNotSet(self._forks_url)
-        return self._forks_url.value
+        pass
 
     @property
     def git_pull_url(self) -> str:
-        self._completeIfNotSet(self._git_pull_url)
-        return self._git_pull_url.value
+        pass
 
     @property
     def git_push_url(self) -> str:
-        self._completeIfNotSet(self._git_push_url)
-        return self._git_push_url.value
+        pass
 
     @property
     def history(self) -> list[GistHistoryState]:
-        self._completeIfNotSet(self._history)
-        return self._history.value
+        pass
 
     @property
     def html_url(self) -> str:
-        self._completeIfNotSet(self._html_url)
-        return self._html_url.value
+        pass
 
     @property
     def id(self) -> str:
-        self._completeIfNotSet(self._id)
-        return self._id.value
+        pass
 
     @property
     def node_id(self) -> str:
-        self._completeIfNotSet(self._node_id)
-        return self._node_id.value
+        pass
 
     @property
     def owner(self) -> github.NamedUser.NamedUser:
-        self._completeIfNotSet(self._owner)
-        return self._owner.value
+        pass
 
     @property
     def public(self) -> bool:
-        self._completeIfNotSet(self._public)
-        return self._public.value
+        pass
 
     @property
     def truncated(self) -> bool:
-        self._completeIfNotSet(self._truncated)
-        return self._truncated.value
+        pass
 
     @property
     def updated_at(self) -> datetime:
-        self._completeIfNotSet(self._updated_at)
-        return self._updated_at.value
+        pass
 
     @property
     def url(self) -> str:
-        self._completeIfNotSet(self._url)
-        return self._url.value
+        pass
 
     @property
     def user(self) -> github.NamedUser.NamedUser:
-        self._completeIfNotSet(self._user)
-        return self._user.value
+        pass
 
     def create_comment(self, body: str) -> GistComment:
         """
         :calls: `POST /gists/{gist_id}/comments <https://docs.github.com/en/rest/reference/gists#comments>`_
         """
-        assert isinstance(body, str), body
-        post_parameters = {
-            "body": body,
-        }
-        headers, data = self._requester.requestJsonAndCheck("POST", f"{self.url}/comments", input=post_parameters)
-        return github.GistComment.GistComment(self._requester, headers, data, completed=True)
+        pass
 
     def create_fork(self) -> Gist:
         """
         :calls: `POST /gists/{gist_id}/forks <https://docs.github.com/en/rest/reference/gists>`_
         """
-        headers, data = self._requester.requestJsonAndCheck("POST", f"{self.url}/forks")
-        return Gist(self._requester, headers, data, completed=True)
+        pass
 
     def delete(self) -> None:
         """
         :calls: `DELETE /gists/{gist_id} <https://docs.github.com/en/rest/reference/gists>`_
         """
-        headers, data = self._requester.requestJsonAndCheck("DELETE", self.url)
+        pass
 
     def edit(self, description: Opt[str] = NotSet, files: Opt[dict[str, InputFileContent | None]] = NotSet) -> None:
         """
         :calls: `PATCH /gists/{gist_id} <https://docs.github.com/en/rest/reference/gists>`_
         """
-        assert is_optional(description, str), description
-        # limitation of `TypeGuard`
-        assert isinstance(files, _NotSetType) or all(
-            element is None or isinstance(element, github.InputFileContent) for element in files.values()
-        ), files
-        post_parameters: dict[str, Any] = {}
-        if is_defined(description):
-            post_parameters["description"] = description
-        if is_defined(files):
-            post_parameters["files"] = {key: None if value is None else value._identity for key, value in files.items()}
-        headers, data = self._requester.requestJsonAndCheck("PATCH", self.url, input=post_parameters)
-
-        self._useAttributes(data)
-        self._set_complete()
+        pass
 
     def get_comment(self, id: int) -> GistComment:
         """
         :calls: `GET /gists/{gist_id}/comments/{comment_id} <https://docs.github.com/en/rest/reference/gists#comments>`_
         """
-        assert isinstance(id, int), id
-        url = f"{self.url}/comments/{id}"
-        return github.GistComment.GistComment(self._requester, url=url)
+        pass
 
     def get_comments(self) -> PaginatedList[GistComment]:
         """
         :calls: `GET /gists/{gist_id}/comments <https://docs.github.com/en/rest/reference/gists#comments>`_
         """
-        return PaginatedList(
-            github.GistComment.GistComment,
-            self._requester,
-            f"{self.url}/comments",
-            None,
-        )
+        pass
 
     def is_starred(self) -> bool:
         """
         :calls: `GET /gists/{gist_id}/star <https://docs.github.com/en/rest/reference/gists>`_
         """
-        status, headers, data = self._requester.requestJson("GET", f"{self.url}/star")
-        return status == 204
+        pass
 
     def reset_starred(self) -> None:
         """
         :calls: `DELETE /gists/{gist_id}/star <https://docs.github.com/en/rest/reference/gists>`_
         """
-        headers, data = self._requester.requestJsonAndCheck("DELETE", f"{self.url}/star")
+        pass
 
     def set_starred(self) -> None:
         """
         :calls: `PUT /gists/{gist_id}/star <https://docs.github.com/en/rest/reference/gists>`_
         """
-        headers, data = self._requester.requestJsonAndCheck("PUT", f"{self.url}/star")
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "comments" in attributes:  # pragma no branch
-            self._comments = self._makeIntAttribute(attributes["comments"])
-        if "comments_enabled" in attributes:  # pragma no branch
-            self._comments_enabled = self._makeBoolAttribute(attributes["comments_enabled"])
-        if "comments_url" in attributes:  # pragma no branch
-            self._comments_url = self._makeStringAttribute(attributes["comments_url"])
-        if "commits_url" in attributes:  # pragma no branch
-            self._commits_url = self._makeStringAttribute(attributes["commits_url"])
-        if "created_at" in attributes:  # pragma no branch
-            self._created_at = self._makeDatetimeAttribute(attributes["created_at"])
-        if "description" in attributes:  # pragma no branch
-            self._description = self._makeStringAttribute(attributes["description"])
-        if "files" in attributes:  # pragma no branch
-            self._files = self._makeDictOfStringsToClassesAttribute(github.GistFile.GistFile, attributes["files"])
-        if "fork_of" in attributes:  # pragma no branch
-            self._fork_of = self._makeClassAttribute(Gist, attributes["fork_of"])
-        if "forks" in attributes:  # pragma no branch
-            self._forks = self._makeListOfClassesAttribute(Gist, attributes["forks"])
-        if "forks_url" in attributes:  # pragma no branch
-            self._forks_url = self._makeStringAttribute(attributes["forks_url"])
-        if "git_pull_url" in attributes:  # pragma no branch
-            self._git_pull_url = self._makeStringAttribute(attributes["git_pull_url"])
-        if "git_push_url" in attributes:  # pragma no branch
-            self._git_push_url = self._makeStringAttribute(attributes["git_push_url"])
-        if "history" in attributes:  # pragma no branch
-            self._history = self._makeListOfClassesAttribute(
-                github.GistHistoryState.GistHistoryState, attributes["history"]
-            )
-        if "html_url" in attributes:  # pragma no branch
-            self._html_url = self._makeStringAttribute(attributes["html_url"])
-        if "id" in attributes:  # pragma no branch
-            self._id = self._makeStringAttribute(attributes["id"])
-        elif "url" in attributes and attributes["url"]:
-            quoted_id = attributes["url"].split("/")[-1]
-            id = urllib.parse.unquote(quoted_id)
-            self._id = self._makeStringAttribute(id)
-        if "node_id" in attributes:  # pragma no branch
-            self._node_id = self._makeStringAttribute(attributes["node_id"])
-        if "owner" in attributes:  # pragma no branch
-            self._owner = self._makeClassAttribute(github.NamedUser.NamedUser, attributes["owner"])
-        if "public" in attributes:  # pragma no branch
-            self._public = self._makeBoolAttribute(attributes["public"])
-        if "truncated" in attributes:  # pragma no branch
-            self._truncated = self._makeBoolAttribute(attributes["truncated"])
-        if "updated_at" in attributes:  # pragma no branch
-            self._updated_at = self._makeDatetimeAttribute(attributes["updated_at"])
-        if "url" in attributes:  # pragma no branch
-            self._url = self._makeStringAttribute(attributes["url"])
-        if "user" in attributes:  # pragma no branch
-            self._user = self._makeClassAttribute(github.NamedUser.NamedUser, attributes["user"])
+        pass

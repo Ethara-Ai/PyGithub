@@ -61,11 +61,7 @@ class Secret(CompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._created_at: Attribute[datetime] = NotSet
-        self._name: Attribute[str] = NotSet
-        self._secrets_url: Attribute[str] = NotSet
-        self._updated_at: Attribute[datetime] = NotSet
-        self._url: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"name": self.name})
@@ -75,41 +71,35 @@ class Secret(CompletableGithubObject):
         """
         :type: datetime.datetime
         """
-        self._completeIfNotSet(self._created_at)
-        return self._created_at.value
+        pass
 
     @property
     def name(self) -> str:
         """
         :type: string
         """
-        self._completeIfNotSet(self._name)
-        return self._name.value
+        pass
 
     @property
     def secrets_url(self) -> str:
         """
         :type: string
         """
-        return self._secrets_url.value
+        pass
 
     @property
     def updated_at(self) -> datetime:
         """
         :type: datetime.datetime
         """
-        self._completeIfNotSet(self._updated_at)
-        return self._updated_at.value
+        pass
 
     @property
     def url(self) -> str:
         """
         :type: string
         """
-        # Construct url from secrets_url and name, if self._url. is not set
-        if self._url is NotSet:
-            self._url = self._makeStringAttribute(self.secrets_url + "/" + self.name)
-        return self._url.value
+        pass
 
     def delete(self) -> None:
         """
@@ -119,20 +109,7 @@ class Secret(CompletableGithubObject):
         :calls: `DELETE /orgs/{org}/actions/secrets/{secret_name} <https://docs.github.com/rest/actions/secrets#delete-an-organization-secret>`_
         :calls: `DELETE /orgs/{org}/dependabot/secrets/{secret_name} <https://docs.github.com/rest/dependabot/secrets#get-an-organization-secret>`_
         """
-        self._requester.requestJsonAndCheck("DELETE", self.url)
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "created_at" in attributes:
-            self._created_at = self._makeDatetimeAttribute(attributes["created_at"])
-        if "name" in attributes:
-            self._name = self._makeStringAttribute(attributes["name"])
-        elif "url" in attributes and attributes["url"]:
-            quoted_name = attributes["url"].split("/")[-1]
-            name = urllib.parse.unquote(quoted_name)
-            self._name = self._makeStringAttribute(name)
-        if "secrets_url" in attributes:
-            self._secrets_url = self._makeStringAttribute(attributes["secrets_url"])
-        if "updated_at" in attributes:
-            self._updated_at = self._makeDatetimeAttribute(attributes["updated_at"])
-        if "url" in attributes:
-            self._url = self._makeStringAttribute(attributes["url"])
+        pass

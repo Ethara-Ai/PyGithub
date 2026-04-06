@@ -70,95 +70,54 @@ class Label(CompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._color: Attribute[str] = NotSet
-        self._default: Attribute[bool] = NotSet
-        self._description: Attribute[str] = NotSet
-        self._id: Attribute[int] = NotSet
-        self._name: Attribute[str] = NotSet
-        self._node_id: Attribute[str] = NotSet
-        self._url: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"name": self._name.value})
 
     @property
     def _identity(self) -> str:
-        return urllib.parse.quote(self.name)
+        pass
 
     @property
     def color(self) -> str:
-        self._completeIfNotSet(self._color)
-        return self._color.value
+        pass
 
     @property
     def default(self) -> bool:
-        self._completeIfNotSet(self._default)
-        return self._default.value
+        pass
 
     @property
     def description(self) -> str:
-        self._completeIfNotSet(self._description)
-        return self._description.value
+        pass
 
     @property
     def id(self) -> int:
-        self._completeIfNotSet(self._id)
-        return self._id.value
+        pass
 
     @property
     def name(self) -> str:
-        self._completeIfNotSet(self._name)
-        return self._name.value
+        pass
 
     @property
     def node_id(self) -> str:
-        self._completeIfNotSet(self._node_id)
-        return self._node_id.value
+        pass
 
     @property
     def url(self) -> str:
-        self._completeIfNotSet(self._url)
-        return self._url.value
+        pass
 
     def delete(self) -> None:
         """
         :calls: `DELETE /repos/{owner}/{repo}/labels/{name} <https://docs.github.com/en/rest/reference/issues#labels>`_
         """
-        headers, data = self._requester.requestJsonAndCheck("DELETE", self.url)
+        pass
 
     def edit(self, name: str, color: str, description: Opt[str] = NotSet) -> None:
         """
         :calls: `PATCH /repos/{owner}/{repo}/labels/{name} <https://docs.github.com/en/rest/reference/issues#labels>`_
         """
-        assert isinstance(name, str), name
-        assert isinstance(color, str), color
-        assert is_optional(description, str), description
-        post_parameters = NotSet.remove_unset_items({"new_name": name, "color": color, "description": description})
-        headers, data = self._requester.requestJsonAndCheck(
-            "PATCH",
-            self.url,
-            input=post_parameters,
-            headers={"Accept": Consts.mediaTypeLabelDescriptionSearchPreview},
-        )
-        self._useAttributes(data)
-        self._set_complete()
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "color" in attributes:  # pragma no branch
-            self._color = self._makeStringAttribute(attributes["color"])
-        if "default" in attributes:  # pragma no branch
-            self._default = self._makeBoolAttribute(attributes["default"])
-        if "description" in attributes:  # pragma no branch
-            self._description = self._makeStringAttribute(attributes["description"])
-        if "id" in attributes:  # pragma no branch
-            self._id = self._makeIntAttribute(attributes["id"])
-        if "name" in attributes:  # pragma no branch
-            self._name = self._makeStringAttribute(attributes["name"])
-        elif "url" in attributes and attributes["url"]:
-            quoted_name = attributes["url"].split("/")[-1]
-            name = urllib.parse.unquote(quoted_name)
-            self._name = self._makeStringAttribute(name)
-        if "node_id" in attributes:  # pragma no branch
-            self._node_id = self._makeStringAttribute(attributes["node_id"])
-        if "url" in attributes:  # pragma no branch
-            self._url = self._makeStringAttribute(attributes["url"])
+        pass

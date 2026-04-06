@@ -65,71 +65,39 @@ class TeamDiscussion(DiscussionBase):
     """
 
     def _initAttributes(self) -> None:
-        super()._initAttributes()
-        self._body_version: Attribute[str] = NotSet
-        self._comments_count: Attribute[int] = NotSet
-        self._comments_url: Attribute[str] = NotSet
-        self._html_url: Attribute[str] = NotSet
-        self._node_id: Attribute[str] = NotSet
-        self._pinned: Attribute[bool] = NotSet
-        self._private: Attribute[bool] = NotSet
-        self._team_url: Attribute[str] = NotSet
+        pass
 
     @property
     def body_version(self) -> str:
-        self._completeIfNotSet(self._body_version)
-        return self._body_version.value
+        pass
 
     @property
     def comments_count(self) -> int:
-        self._completeIfNotSet(self._comments_count)
-        return self._comments_count.value
+        pass
 
     @property
     def comments_url(self) -> str:
-        self._completeIfNotSet(self._comments_url)
-        return self._comments_url.value
+        pass
 
     @property
     def html_url(self) -> str:
-        self._completeIfNotSet(self._html_url)
-        return self._html_url.value
+        pass
 
     @property
     def node_id(self) -> str:
-        self._completeIfNotSet(self._node_id)
-        return self._node_id.value
+        pass
 
     @property
     def pinned(self) -> bool:
-        self._completeIfNotSet(self._pinned)
-        return self._pinned.value
+        pass
 
     @property
     def private(self) -> bool:
-        self._completeIfNotSet(self._private)
-        return self._private.value
+        pass
 
     @property
     def team_url(self) -> str:
-        self._completeIfNotSet(self._team_url)
-        return self._team_url.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        super()._useAttributes(attributes)
-        if "body_version" in attributes:  # pragma no branch
-            self._body_version = self._makeStringAttribute(attributes["body_version"])
-        if "comments_count" in attributes:  # pragma no branch
-            self._comments_count = self._makeIntAttribute(attributes["comments_count"])
-        if "comments_url" in attributes:  # pragma no branch
-            self._comments_url = self._makeStringAttribute(attributes["comments_url"])
-        if "html_url" in attributes:  # pragma no branch
-            self._html_url = self._makeStringAttribute(attributes["html_url"])
-        if "node_id" in attributes:  # pragma no branch
-            self._node_id = self._makeStringAttribute(attributes["node_id"])
-        if "pinned" in attributes:  # pragma no branch
-            self._pinned = self._makeBoolAttribute(attributes["pinned"])
-        if "private" in attributes:  # pragma no branch
-            self._private = self._makeBoolAttribute(attributes["private"])
-        if "team_url" in attributes:  # pragma no branch
-            self._team_url = self._makeStringAttribute(attributes["team_url"])
+        pass

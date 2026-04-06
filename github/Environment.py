@@ -76,112 +76,73 @@ class Environment(CompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._created_at: Attribute[datetime] = NotSet
-        self._deployment_branch_policy: Attribute[EnvironmentDeploymentBranchPolicy] = NotSet
-        self._environments_url: Attribute[str] = NotSet
-        self._html_url: Attribute[str] = NotSet
-        self._id: Attribute[int] = NotSet
-        self._name: Attribute[str] = NotSet
-        self._node_id: Attribute[str] = NotSet
-        self._protection_rules: Attribute[list[EnvironmentProtectionRule]] = NotSet
-        self._updated_at: Attribute[datetime] = NotSet
-        self._url: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"name": self._name.value})
 
     @property
     def created_at(self) -> datetime:
-        self._completeIfNotSet(self._created_at)
-        return self._created_at.value
+        pass
 
     @property
     def deployment_branch_policy(
         self,
     ) -> EnvironmentDeploymentBranchPolicy:
-        self._completeIfNotSet(self._deployment_branch_policy)
-        return self._deployment_branch_policy.value
+        pass
 
     @property
     def environments_url(self) -> str:
         """
         :type: string
         """
-        return self._environments_url.value
+        pass
 
     @property
     def html_url(self) -> str:
-        self._completeIfNotSet(self._html_url)
-        return self._html_url.value
+        pass
 
     @property
     def id(self) -> int:
-        self._completeIfNotSet(self._id)
-        return self._id.value
+        pass
 
     @property
     def name(self) -> str:
-        self._completeIfNotSet(self._name)
-        return self._name.value
+        pass
 
     @property
     def node_id(self) -> str:
-        self._completeIfNotSet(self._node_id)
-        return self._node_id.value
+        pass
 
     @property
     def protection_rules(
         self,
     ) -> list[EnvironmentProtectionRule]:
-        self._completeIfNotSet(self._protection_rules)
-        return self._protection_rules.value
+        pass
 
     @property
     def updated_at(self) -> datetime:
-        self._completeIfNotSet(self._updated_at)
-        return self._updated_at.value
+        pass
 
     @property
     def url(self) -> str:
         """
         :type: string
         """
-        # Construct url from environments_url and name, if self._url. is not set
-        if self._url is NotSet:
-            self._url = self._makeStringAttribute(self.environments_url + "/" + self.name)
-        return self._url.value
+        pass
 
     def get_public_key(self) -> PublicKey:
         """
         :calls: `GET /repos/{owner}/{repo}/environments/{environment_name}/secrets/public-key <https://docs.github.com/en/rest/reference#get-a-repository-public-key>`_
         :rtype: :class:`PublicKey`
         """
-        # https://stackoverflow.com/a/76474814
-        # https://docs.github.com/en/rest/secrets?apiVersion=2022-11-28#get-an-environment-public-key
-        headers, data = self._requester.requestJsonAndCheck("GET", f"{self.url}/secrets/public-key")
-        return github.PublicKey.PublicKey(self._requester, headers, data, completed=True)
+        pass
 
     def create_secret(self, secret_name: str, unencrypted_value: str) -> Secret:
         """
         :calls: `PUT /repos/{owner}/{repo}/environments/{environment_name}/secrets/{secret_name} <https://docs.github.com/en/rest/secrets#get-a-repository-secret>`_
         """
-        assert isinstance(secret_name, str), secret_name
-        assert isinstance(unencrypted_value, str), unencrypted_value
-        public_key = self.get_public_key()
-        payload = public_key.encrypt(unencrypted_value)
-        put_parameters = {
-            "key_id": public_key.key_id,
-            "encrypted_value": payload,
-        }
-        quoted_secret_name = urllib.parse.quote(secret_name, safe="")
-        url = f"{self.url}/secrets/{quoted_secret_name}"
-        self._requester.requestJsonAndCheck("PUT", url, input=put_parameters)
-        return github.Secret.Secret(
-            self._requester,
-            url=url,
-            attributes={"name": secret_name},
-            completed=False,
-        )
+        pass
 
     def get_secrets(self) -> PaginatedList[Secret]:
         """
@@ -190,59 +151,25 @@ class Environment(CompletableGithubObject):
         :calls: `GET /repos/{owner}/{repo}/environments/{environment_name}/secrets </repos/{owner}/{repo}/environments/{environment_name}/secrets>`_
 
         """
-        return PaginatedList(
-            github.Secret.Secret,
-            self._requester,
-            f"{self.url}/secrets",
-            None,
-            attributesTransformer=PaginatedList.override_attributes({"secrets_url": f"{self.url}/secrets"}),
-            list_item="secrets",
-        )
+        pass
 
     def get_secret(self, secret_name: str) -> Secret:
         """
         :calls: `GET /repos/{owner}/{repo}/environments/{environment_name}/secrets/{secret_name} <https://docs.github.com/en/rest/secrets#get-an-organization-secret>`_
         """
-        assert isinstance(secret_name, str), secret_name
-        secret_name = urllib.parse.quote(secret_name, safe="")
-        return github.Secret.Secret(self._requester, url=f"{self.url}/secrets/{secret_name}")
+        pass
 
     def create_variable(self, variable_name: str, value: str) -> Variable:
         """
         :calls: `POST /repos/{owner}/{repo}/environments/{environment_name}/variables/{name} <https://docs.github.com/en/rest/variables#create-a-repository-variable>`_
         """
-        assert isinstance(variable_name, str), variable_name
-        assert isinstance(value, str), value
-        post_parameters = {
-            "name": variable_name,
-            "value": value,
-        }
-        self._requester.requestJsonAndCheck("POST", f"{self.url}/variables", input=post_parameters)
-
-        quoted_variable_name = urllib.parse.quote(variable_name, safe="")
-        url = f"{self.url}/variables/{quoted_variable_name}"
-        return github.Variable.Variable(
-            self._requester,
-            url=url,
-            attributes={
-                "name": variable_name,
-                "value": value,
-            },
-            completed=False,
-        )
+        pass
 
     def get_variables(self) -> PaginatedList[Variable]:
         """
         Gets all repository variables :rtype: :class:`PaginatedList` of :class:`Variable`
         """
-        return PaginatedList(
-            github.Variable.Variable,
-            self._requester,
-            f"{self.url}/variables",
-            None,
-            attributesTransformer=PaginatedList.override_attributes({"variables_url": f"{self.url}/variables"}),
-            list_item="variables",
-        )
+        pass
 
     def get_variable(self, variable_name: str) -> Variable:
         """
@@ -250,10 +177,7 @@ class Environment(CompletableGithubObject):
         :param variable_name: string
         :rtype: Variable
         """
-        assert isinstance(variable_name, str), variable_name
-        variable_name = urllib.parse.quote(variable_name, safe="")
-        url = f"{self.url}/variables/{variable_name}"
-        return github.Variable.Variable(self._requester, url=url)
+        pass
 
     def delete_secret(self, secret_name: str) -> bool:
         """
@@ -261,9 +185,7 @@ class Environment(CompletableGithubObject):
         :param secret_name: string
         :rtype: bool
         """
-        assert isinstance(secret_name, str), secret_name
-        status, headers, data = self._requester.requestJson("DELETE", f"{self.url}/secrets/{secret_name}")
-        return status == 204
+        pass
 
     def delete_variable(self, variable_name: str) -> bool:
         """
@@ -271,38 +193,7 @@ class Environment(CompletableGithubObject):
         :param variable_name: string
         :rtype: bool
         """
-        assert isinstance(variable_name, str), variable_name
-        status, headers, data = self._requester.requestJson("DELETE", f"{self.url}/variables/{variable_name}")
-        return status == 204
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "created_at" in attributes:  # pragma no branch
-            self._created_at = self._makeDatetimeAttribute(attributes["created_at"])
-        if "deployment_branch_policy" in attributes:  # pragma no branch
-            self._deployment_branch_policy = self._makeClassAttribute(
-                github.EnvironmentDeploymentBranchPolicy.EnvironmentDeploymentBranchPolicy,
-                attributes["deployment_branch_policy"],
-            )
-        if "environments_url" in attributes:
-            self._environments_url = self._makeStringAttribute(attributes["environments_url"])
-        if "html_url" in attributes:  # pragma no branch
-            self._html_url = self._makeStringAttribute(attributes["html_url"])
-        if "id" in attributes:  # pragma no branch
-            self._id = self._makeIntAttribute(attributes["id"])
-        if "name" in attributes:  # pragma no branch
-            self._name = self._makeStringAttribute(attributes["name"])
-        elif "url" in attributes and attributes["url"]:
-            quoted_name = attributes["url"].split("/")[-1]
-            name = urllib.parse.unquote(quoted_name)
-            self._name = self._makeStringAttribute(name)
-        if "node_id" in attributes:  # pragma no branch
-            self._node_id = self._makeStringAttribute(attributes["node_id"])
-        if "protection_rules" in attributes:  # pragma no branch
-            self._protection_rules = self._makeListOfClassesAttribute(
-                github.EnvironmentProtectionRule.EnvironmentProtectionRule,
-                attributes["protection_rules"],
-            )
-        if "updated_at" in attributes:  # pragma no branch
-            self._updated_at = self._makeDatetimeAttribute(attributes["updated_at"])
-        if "url" in attributes:  # pragma no branch
-            self._url = self._makeStringAttribute(attributes["url"])
+        pass

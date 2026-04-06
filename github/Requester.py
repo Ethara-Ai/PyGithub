@@ -132,16 +132,16 @@ class RequestsResponse:
         self.response = r
 
     def getheaders(self) -> ItemsView[str, str]:
-        return self.headers.items()
+        pass
 
     def read(self) -> str:
-        return self.response.text
+        pass
 
     def iter_content(self, chunk_size: int | None = 1) -> Iterator:
-        return self.response.iter_content(chunk_size=chunk_size)
+        pass
 
     def raise_for_status(self) -> None:
-        self.response.raise_for_status()
+        pass
 
 
 class HTTPSRequestsConnectionClass:
@@ -194,27 +194,13 @@ class HTTPSRequestsConnectionClass:
         headers: dict[str, str],
         stream: bool = False,
     ) -> None:
-        self.verb = verb
-        self.url = url
-        self.input = input
-        self.headers = headers
-        self.stream = stream
+        pass
 
     def getresponse(self) -> RequestsResponse:
-        verb = getattr(self.session, self.verb.lower())
-        url = f"{self.protocol}://{self.host}:{self.port}{self.url}"
-        r = verb(
-            url,
-            headers=self.headers,
-            data=self.input,
-            timeout=self.timeout,
-            verify=self.verify,
-            allow_redirects=False,
-        )
-        return RequestsResponse(r)
+        pass
 
     def close(self) -> None:
-        self.session.close()
+        pass
 
 
 class HTTPRequestsConnectionClass:
@@ -258,27 +244,13 @@ class HTTPRequestsConnectionClass:
         self.session.mount("http://", self.adapter)
 
     def request(self, verb: str, url: str, input: None, headers: dict[str, str], stream: bool = False) -> None:
-        self.verb = verb
-        self.url = url
-        self.input = input
-        self.headers = headers
-        self.stream = stream
+        pass
 
     def getresponse(self) -> RequestsResponse:
-        verb = getattr(self.session, self.verb.lower())
-        url = f"{self.protocol}://{self.host}:{self.port}{self.url}"
-        r = verb(
-            url,
-            headers=self.headers,
-            data=self.input,
-            timeout=self.timeout,
-            verify=self.verify,
-            allow_redirects=False,
-        )
-        return RequestsResponse(r)
+        pass
 
     def close(self) -> None:
-        self.session.close()
+        pass
 
 
 class Requester:
@@ -294,7 +266,7 @@ class Requester:
 
     @staticmethod
     def noopAuth(request: requests.models.PreparedRequest) -> requests.models.PreparedRequest:
-        return request
+        pass
 
     @classmethod
     def injectConnectionClasses(
@@ -302,33 +274,29 @@ class Requester:
         httpConnectionClass: type[HTTPRequestsConnectionClass],
         httpsConnectionClass: type[HTTPSRequestsConnectionClass],
     ) -> None:
-        cls.__persist = False
-        cls.__httpConnectionClass = httpConnectionClass
-        cls.__httpsConnectionClass = httpsConnectionClass
+        pass
 
     @classmethod
     def resetConnectionClasses(cls) -> None:
-        cls.__persist = True
-        cls.__httpConnectionClass = HTTPRequestsConnectionClass
-        cls.__httpsConnectionClass = HTTPSRequestsConnectionClass
+        pass
 
     @classmethod
     def injectLogger(cls, logger: logging.Logger) -> None:
-        cls.__logger = logger
+        pass
 
     @classmethod
     def resetLogger(cls) -> None:
-        cls.__logger = None
+        pass
 
     #############################################################
     # For Debug
     @classmethod
     def setDebugFlag(cls, flag: bool) -> None:
-        cls.DEBUG_FLAG = flag
+        pass
 
     @classmethod
     def setOnCheckMe(cls, onCheckMe: Callable) -> None:
-        cls.ON_CHECK_ME = onCheckMe
+        pass
 
     DEBUG_FLAG = False
 
@@ -345,38 +313,19 @@ class Requester:
         The structure of a frame: [requestHeader, statusCode, responseHeader, raw_data]
         Some of them may be None
         """
-        if self.DEBUG_FLAG:  # pragma no branch (Flag always set in tests)
-            new_frame = [requestHeader, None, None, None]
-            if self._frameCount < self.DEBUG_FRAME_BUFFER_SIZE - 1:  # pragma no branch (Should be covered)
-                self._frameBuffer.append(new_frame)
-            else:
-                self._frameBuffer[0] = new_frame  # pragma no cover (Should be covered)
-
-            self._frameCount = len(self._frameBuffer) - 1
+        pass
 
     def DEBUG_ON_RESPONSE(self, statusCode: int, responseHeader: dict[str, str | int], data: str) -> None:
         """
         Update current frame with response Current frame index will be attached to responseHeader.
         """
-        if self.DEBUG_FLAG:  # pragma no branch (Flag always set in tests)
-            self._frameBuffer[self._frameCount][1:4] = [
-                statusCode,
-                responseHeader,
-                data,
-            ]
-            responseHeader[self.DEBUG_HEADER_KEY] = self._frameCount
+        pass
 
     def check_me(self, obj: GithubObject) -> None:
-        if self.DEBUG_FLAG and self.ON_CHECK_ME is not None:  # pragma no branch (Flag always set in tests)
-            frame = None
-            if self.DEBUG_HEADER_KEY in obj._headers:
-                frame_index = obj._headers[self.DEBUG_HEADER_KEY]
-                frame = self._frameBuffer[frame_index]  # type: ignore
-            self.ON_CHECK_ME(obj, frame)
+        pass
 
     def _initializeDebugFeature(self) -> None:
-        self._frameCount = 0
-        self._frameBuffer = []
+        pass
 
     #############################################################
 
@@ -474,53 +423,28 @@ class Requester:
     @staticmethod
     # replace with str.removesuffix once support for Python 3.8 is dropped
     def remove_suffix(string: str, suffix: str) -> str:
-        if string.endswith(suffix):
-            return string[: -len(suffix)]
-        return string
+        pass
 
     @staticmethod
     def get_graphql_prefix(path: str | None) -> str:
-        if path is None or path in ["", "/"]:
-            path = ""
-        if path.endswith(("/v3", "/v3/")):
-            path = Requester.remove_suffix(path, "/")
-            path = Requester.remove_suffix(path, "/v3")
-        return path + "/graphql"
+        pass
 
     @staticmethod
     def get_parameters_of_url(url: str) -> dict[str, list]:
-        query = urllib.parse.urlparse(url)[4]
-        return urllib.parse.parse_qs(query)
+        pass
 
     @staticmethod
     def add_parameters_to_url(
         url: str,
         parameters: dict[str, Any],
     ) -> str:
-        scheme, netloc, url, params, query, fragment = urllib.parse.urlparse(url)
-        url_params = urllib.parse.parse_qs(query)
-        # union parameters in url with given parameters, the latter has precedence
-        url_params.update(**{k: v if isinstance(v, list) else [v] for k, v in parameters.items()})
-        parameter_list = [(key, value) for key, values in url_params.items() for value in values]
-        # remove query from url
-        url = urllib.parse.urlunparse((scheme, netloc, url, params, "", fragment))
-
-        if len(parameter_list) == 0:
-            return url
-        else:
-            # we need deterministic URLs for stable test assertions
-            return f"{url}?{urllib.parse.urlencode(sorted(parameter_list))}"
+        pass
 
     def close(self) -> None:
         """
         Close the connection to the server.
         """
-        with self.__connection_lock:
-            if self.__connection is not None:
-                self.__connection.close()
-                self.__connection = None
-        while self.__custom_connections:
-            self.__custom_connections.popleft().close()
+        pass
 
     @property
     def kwargs(self) -> dict[str, Any]:
@@ -528,45 +452,31 @@ class Requester:
         Returns arguments required to recreate this Requester with Requester.__init__, as well as with
         MainClass.__init__ and GithubIntegration.__init__.
         """
-        return dict(
-            auth=self.__auth,
-            base_url=self.__base_url,
-            timeout=self.__timeout,
-            user_agent=self.__userAgent,
-            per_page=self.per_page,
-            verify=self.__verify,
-            retry=self.__retry,
-            pool_size=self.__pool_size,
-            seconds_between_requests=self.__seconds_between_requests,
-            seconds_between_writes=self.__seconds_between_writes,
-            lazy=self.__lazy,
-        )
+        pass
 
     @property
     def base_url(self) -> str:
-        return self.__base_url
+        pass
 
     @property
     def graphql_url(self) -> str:
-        return self.__graphql_url
+        pass
 
     @property
     def scheme(self) -> str:
-        return self.__scheme
+        pass
 
     @property
     def hostname(self) -> str:
-        return self.__hostname
+        pass
 
     @property
     def hostname_and_port(self) -> str:
-        if self.__port is None:
-            return self.hostname
-        return f"{self.hostname}:{self.__port}"
+        pass
 
     @property
     def auth(self) -> Auth | None:
-        return self.__auth
+        pass
 
     def withAuth(self, auth: Auth | None) -> Requester:
         """
@@ -576,17 +486,15 @@ class Requester:
         :return: new Requester instance
 
         """
-        kwargs = self.kwargs
-        kwargs.update(auth=auth)
-        return Requester(**kwargs)
+        pass
 
     @property
     def is_lazy(self) -> bool:
-        return self.__lazy
+        pass
 
     @property
     def is_not_lazy(self) -> bool:
-        return not self.__lazy
+        pass
 
     def withLazy(self, lazy: Opt[bool]) -> Requester:
         """
@@ -597,12 +505,7 @@ class Requester:
         :return: new Requester instance if is_defined(lazy) and lazy != self.is_lazy, this instance otherwise
 
         """
-        if is_undefined(lazy) or self.is_lazy == lazy:
-            return self
-
-        kwargs = self.kwargs
-        kwargs.update(lazy=lazy)
-        return Requester(**kwargs)
+        pass
 
     def requestJsonAndCheck(
         self,
@@ -622,21 +525,7 @@ class Requester:
         :raises: :class:`GithubException` for error status codes
 
         """
-        return self.__postProcess(
-            verb,
-            url,
-            *self.__check(
-                *self.requestJson(
-                    verb,
-                    url,
-                    parameters,
-                    headers,
-                    input,
-                    self.__customConnection(url),
-                    follow_302_redirect=follow_302_redirect,
-                )
-            ),
-        )
+        pass
 
     def requestMultipartAndCheck(
         self,
@@ -655,11 +544,7 @@ class Requester:
         :raises: :class:`GithubException` for error status codes
 
         """
-        return self.__postProcess(
-            verb,
-            url,
-            *self.__check(*self.requestMultipart(verb, url, parameters, headers, input, self.__customConnection(url))),
-        )
+        pass
 
     def requestBlobAndCheck(
         self,
@@ -679,26 +564,16 @@ class Requester:
         :raises: :class:`GithubException` for error status codes
 
         """
-        return self.__postProcess(
-            verb,
-            url,
-            *self.__check(*self.requestBlob(verb, url, parameters, headers, input, self.__customConnection(url))),
-        )
+        pass
 
     @classmethod
     def paths_of_dict(cls, d: dict) -> dict:
-        return {key: cls.paths_of_dict(val) if isinstance(val, dict) else None for key, val in d.items()}
+        pass
 
     def data_as_class(
         self, headers: dict[str, Any], data: dict[str, Any], data_path: list[str], klass: type[T_gh]
     ) -> T_gh:
-        for item in data_path:
-            if item not in data:
-                raise RuntimeError(f"GraphQL path {data_path} not found in data: {self.paths_of_dict(data)}")
-            data = data[item]
-        if klass.is_rest():
-            data = as_rest_api_attributes(data)
-        return klass(self, headers, data)
+        pass
 
     def graphql_query(self, query: str, variables: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
         """
@@ -710,16 +585,7 @@ class Requester:
         :raises: :class:`GithubException` for error status codes
 
         """
-        input_ = {"query": query, "variables": variables}
-
-        response_headers, data = self.requestJsonAndCheck("POST", self.graphql_url, input=input_)
-        if "errors" in data:
-            if len(data["errors"]) == 1:
-                error = data["errors"][0]
-                if error.get("type") == "NOT_FOUND":
-                    raise github.UnknownObjectException(404, data, response_headers, error.get("message"))
-            raise self.createException(400, response_headers, data)
-        return response_headers, data
+        pass
 
     def graphql_query_class(
         self, query: str, variables: dict[str, Any], data_path: list[str], klass: type[T_gh]
@@ -736,8 +602,7 @@ class Requester:
         :raises: :class:`GithubException` for error status codes
 
         """
-        headers, data = self.graphql_query(query, variables)
-        return self.data_as_class(headers, data, ["data"] + data_path, klass)
+        pass
 
     def graphql_node(self, node_id: str, output_schema: str, node_type: str) -> tuple[dict[str, Any], dict[str, Any]]:
         """
@@ -761,30 +626,7 @@ class Requester:
         :raises: :class:`GithubException` for error status codes
 
         """
-        if not output_schema.startswith("\n"):
-            output_schema = f" {output_schema} "
-        query = (
-            """
-            query Q($id: ID!) {
-              node(id: $id) {
-                __typename
-                ... on """
-            + f"{node_type} {{{output_schema}}}"
-            + """
-              }
-            }
-            """
-        )
-
-        headers, data = self.graphql_query(query, {"id": node_id})
-        actual_node_type = data.get("data", {}).get("node", {}).get("__typename", node_type)
-        if actual_node_type != node_type:
-            raise github.GithubException(
-                400,
-                data,
-                message=f"Retrieved {node_type} object is of different type: {actual_node_type}",
-            )
-        return headers, data
+        pass
 
     def graphql_node_class(
         self, node_id: str, output_schema: str, klass: type[T_gh], node_type: str | None = None
@@ -803,11 +645,7 @@ class Requester:
         :raises: :class:`GithubException` for error status codes
 
         """
-        if node_type is None:
-            node_type = klass.__name__
-
-        headers, data = self.graphql_node(node_id, output_schema, node_type)
-        return self.data_as_class(headers, data, ["data", "node"], klass)
+        pass
 
     def graphql_named_mutation(
         self, mutation_name: str, mutation_input: dict[str, Any], output_schema: str
@@ -832,10 +670,7 @@ class Requester:
         :raises: :class:`GithubException` for error status codes
 
         """
-        mutation_input_name = mutation_name[:1].upper() + mutation_name[1:] + "Input!"
-        query = f"mutation Mutation($input: {mutation_input_name}) {{ {mutation_name}(input: $input) {{ {output_schema} }} }}"
-        headers, data = self.graphql_query(query, {"input": mutation_input})
-        return headers, data.get("data", {}).get(mutation_name, {})
+        pass
 
     def graphql_named_mutation_class(
         self, mutation_name: str, mutation_input: dict[str, Any], output_schema: str, item: str, klass: type[T_gh]
@@ -853,8 +688,7 @@ class Requester:
         :raises: :class:`GithubException` for error status codes
 
         """
-        headers, data = self.graphql_named_mutation(mutation_name, mutation_input, output_schema)
-        return self.data_as_class(headers, data, [item], klass)
+        pass
 
     def __check(
         self,
@@ -862,76 +696,22 @@ class Requester:
         responseHeaders: dict[str, Any],
         output: str,
     ) -> tuple[dict[str, Any], Any]:
-        data = self.__structuredFromJson(output)
-        if status >= 400:
-            raise self.createException(status, responseHeaders, data)
-        return responseHeaders, data
+        pass
 
     def __postProcess(
         self, verb: str, url: str, responseHeaders: dict[str, Any], data: Any
     ) -> tuple[dict[str, Any], Any]:
-        if verb == "GET" and isinstance(data, dict) and "url" not in data:
-            if "_links" in data and "self" in data["_links"] and data["_links"]["self"]:
-                self_link = data["_links"]["self"]
-                if isinstance(self_link, str):
-                    data["url"] = self_link
-                elif isinstance(self_link, dict):
-                    href = self_link.get("href")
-                    if href:
-                        data["url"] = href
-            else:
-                data["url"] = url
-        return responseHeaders, data
+        pass
 
     @classmethod
     def __hostnameHasDomain(cls, hostname: str, domain_or_domains: str | list[str]) -> bool:
-        if isinstance(domain_or_domains, str):
-            if hostname == domain_or_domains:
-                return True
-            domain_suffix = f".{domain_or_domains}"
-            return hostname.endswith(domain_suffix)
-        return any(cls.__hostnameHasDomain(hostname, d) for d in domain_or_domains)
+        pass
 
     def __assertUrlAllowed(self, url: str) -> None:
-        o = urllib.parse.urlparse(url)
-        assert o.hostname is not None
-        if o.hostname == self.__hostname:
-            prefixes = [self.__prefix, self.__graphql_prefix, "/api/", "/login/oauth"]
-            assert o.path.startswith(tuple(prefixes)), o.path
-            assert o.port == self.__port, o.port
-        else:
-            assert self.__hostnameHasDomain(o.hostname, self.__domains), o.hostname
+        pass
 
     def __customConnection(self, url: str) -> HTTPRequestsConnectionClass | HTTPSRequestsConnectionClass | None:
-        cnx: HTTPRequestsConnectionClass | HTTPSRequestsConnectionClass | None = None
-        if not url.startswith("/"):
-            # check URL is allowed
-            self.__assertUrlAllowed(url)
-
-            # only return connection if url deviates from base_url
-            o = urllib.parse.urlparse(url)
-            if (
-                o.hostname != self.__hostname
-                or (o.port and o.port != self.__port)
-                or (o.scheme != self.__scheme and not (o.scheme == "https" and self.__scheme == "http"))
-            ):  # issue80
-                if o.scheme == "http":
-                    cnx = self.__httpConnectionClass(
-                        o.hostname,  # type: ignore
-                        o.port,
-                        retry=self.__retry,
-                        pool_size=self.__pool_size,
-                    )
-                    self.__custom_connections.append(cnx)
-                elif o.scheme == "https":
-                    cnx = self.__httpsConnectionClass(
-                        o.hostname,  # type: ignore
-                        o.port,
-                        retry=self.__retry,
-                        pool_size=self.__pool_size,
-                    )
-                    self.__custom_connections.append(cnx)
-        return cnx
+        pass
 
     @classmethod
     def createException(
@@ -940,65 +720,22 @@ class Requester:
         headers: dict[str, Any],
         output: dict[str, Any],
     ) -> GithubException.GithubException:
-        message = output.get("message") if output else None
-        lc_message = message.lower() if message else ""
-
-        msg = None
-        exc = GithubException.GithubException
-        if status == 401 and lc_message == "bad credentials":
-            exc = GithubException.BadCredentialsException
-        elif status == 401 and Consts.headerOTP in headers and re.match(r".*required.*", headers[Consts.headerOTP]):
-            exc = GithubException.TwoFactorException
-        elif status == 403 and lc_message.startswith("missing or invalid user agent string"):
-            exc = GithubException.BadUserAgentException
-        elif status == 403 and cls.isRateLimitError(lc_message):
-            exc = GithubException.RateLimitExceededException
-        elif status == 404 and ("not found" in lc_message or "no object found" in lc_message):
-            exc = GithubException.UnknownObjectException
-            if lc_message != "not found":
-                msg = message
-        else:
-            # for general GithubException, provide the actual message
-            msg = message
-
-        return exc(status, output, headers, msg)
+        pass
 
     @classmethod
     def isRateLimitError(cls, message: str) -> bool:
-        return cls.isPrimaryRateLimitError(message) or cls.isSecondaryRateLimitError(message)
+        pass
 
     @classmethod
     def isPrimaryRateLimitError(cls, message: str) -> bool:
-        if not message:
-            return False
-
-        message = message.lower()
-        return message.startswith("api rate limit exceeded")
+        pass
 
     @classmethod
     def isSecondaryRateLimitError(cls, message: str) -> bool:
-        if not message:
-            return False
-
-        message = message.lower()
-        return (
-            message.startswith("you have exceeded a secondary rate limit")
-            or message.endswith("please retry your request again later.")
-            or message.endswith("please wait a few minutes before you try again.")
-        )
+        pass
 
     def __structuredFromJson(self, data: str) -> Any:
-        if len(data) == 0:
-            return None
-        else:
-            if isinstance(data, bytes):
-                data = data.decode("utf-8")
-            try:
-                return json.loads(data)
-            except ValueError:
-                if data.startswith("{") or data.startswith("["):
-                    raise
-                return {"data": data}
+        pass
 
     def getFile(
         self,
@@ -1012,11 +749,7 @@ class Requester:
         """
         GET a file from the server and save it to the given path, which includes the filename.
         """
-        _, _, stream_chunk_iterator = self.getStream(url, parameters, headers, cnx, chunk_size=chunk_size)
-        with open(path, "wb") as f:
-            for chunk in stream_chunk_iterator:
-                if chunk:
-                    f.write(chunk)
+        pass
 
     def getStream(
         self,
@@ -1032,22 +765,7 @@ class Requester:
         :returns:``(status, headers, stream_chunk_iterator)``
 
         """
-        if headers is None:
-            headers = {}
-        headers["Accept"] = "application/octet-stream"
-
-        def encode(_: Any) -> tuple[str, str]:
-            return "", ""
-
-        status, responseHeaders, output = self.__requestEncode(
-            cnx, "GET", url, parameters, headers, None, encode, stream=True, follow_302_redirect=True
-        )
-        if isinstance(output, RequestsResponse) or (
-            hasattr(output, "iter_content") and hasattr(output, "raise_for_status")
-        ):
-            output.raise_for_status()
-            return status, responseHeaders, output.iter_content(chunk_size=chunk_size)
-        raise TypeError(f"Expected a RequestsResponse object: {type(output)}")
+        pass
 
     def requestJson(
         self,
@@ -1066,16 +784,7 @@ class Requester:
         :returns:``(status, headers, body)``
 
         """
-
-        def encode(input: Any) -> tuple[str, str]:
-            return "application/json", json.dumps(input)
-
-        status, responseHeaders, output = self.__requestEncode(
-            cnx, verb, url, parameters, headers, input, encode, follow_302_redirect=follow_302_redirect
-        )
-        if isinstance(output, str):
-            return status, responseHeaders, output
-        raise ValueError("requestJson() Expected a str, should never happen")
+        pass
 
     def requestMultipart(
         self,
@@ -1093,24 +802,7 @@ class Requester:
         :returns:``(status, headers, body)``
 
         """
-
-        def encode(input: dict[str, Any]) -> tuple[str, str]:
-            boundary = "----------------------------3c3ba8b523b2"
-            eol = "\r\n"
-
-            encoded_input = ""
-            for name, value in input.items():
-                encoded_input += f"--{boundary}{eol}"
-                encoded_input += f'Content-Disposition: form-data; name="{name}"{eol}'
-                encoded_input += eol
-                encoded_input += value + eol
-            encoded_input += f"--{boundary}--{eol}"
-            return f"multipart/form-data; boundary={boundary}", encoded_input
-
-        status, responseHeaders, output = self.__requestEncode(cnx, verb, url, parameters, headers, input, encode)
-        if isinstance(output, str):
-            return status, responseHeaders, output
-        raise ValueError("requestMultipart() Expected a str, should never happen")
+        pass
 
     def requestBlob(
         self,
@@ -1128,25 +820,7 @@ class Requester:
         :returns:``(status, headers, body)``
 
         """
-        if headers is None:
-            headers = {}
-
-        def encode(local_path: str) -> tuple[str, Any]:
-            if "Content-Type" in headers:  # type: ignore
-                mime_type = headers["Content-Type"]  # type: ignore
-            else:
-                guessed_type = mimetypes.guess_type(local_path)
-                mime_type = guessed_type[0] if guessed_type[0] is not None else Consts.defaultMediaType
-            f = open(local_path, "rb")
-            return mime_type, f
-
-        if input:
-            headers["Content-Length"] = str(os.path.getsize(input))
-
-        status, responseHeaders, output = self.__requestEncode(cnx, verb, url, parameters, headers, input, encode)
-        if isinstance(output, str):
-            return status, responseHeaders, output
-        raise ValueError("requestBlob() Expected a str, should never happen")
+        pass
 
     def requestMemoryBlobAndCheck(
         self,
@@ -1165,18 +839,7 @@ class Requester:
         :raises: :class:`GithubException` for error status codes
 
         """
-
-        # The expected signature of encode means that the argument is ignored.
-        def encode(_: Any) -> tuple[str, Any]:
-            return headers["Content-Type"], file_like
-
-        if not cnx:
-            cnx = self.__customConnection(url)
-
-        status, responseHeaders, output = self.__requestEncode(cnx, verb, url, parameters, headers, file_like, encode)
-        if isinstance(output, str):
-            return self.__postProcess(verb, url, *self.__check(status, responseHeaders, output))
-        raise ValueError("requestMemoryBlobAndCheck() Expected a str, should never happen")
+        pass
 
     def __requestEncode(
         self,
@@ -1190,45 +853,7 @@ class Requester:
         stream: bool = False,
         follow_302_redirect: bool = False,
     ) -> tuple[int, dict[str, Any], str | object]:
-        assert verb in ["HEAD", "GET", "POST", "PATCH", "PUT", "DELETE"]
-        if parameters is None:
-            parameters = {}
-        if requestHeaders is None:
-            requestHeaders = {}
-
-        if self.__auth is not None:
-            self.__auth.authentication(requestHeaders)
-        requestHeaders["User-Agent"] = self.__userAgent
-
-        url = self.__makeAbsoluteUrl(url)
-        url = Requester.add_parameters_to_url(url, parameters)
-
-        encoded_input = None
-        if input is not None:
-            requestHeaders["Content-Type"], encoded_input = encode(input)
-
-        self.NEW_DEBUG_FRAME(requestHeaders)
-
-        status, responseHeaders, output = self.__requestRaw(
-            cnx, verb, url, requestHeaders, encoded_input, stream=stream, follow_302_redirect=follow_302_redirect
-        )
-
-        if Consts.headerRateRemaining in responseHeaders and Consts.headerRateLimit in responseHeaders:
-            self.rate_limiting = (
-                # ints expected but sometimes floats returned: https://github.com/PyGithub/PyGithub/pull/2697
-                int(float(responseHeaders[Consts.headerRateRemaining])),
-                int(float(responseHeaders[Consts.headerRateLimit])),
-            )
-        if Consts.headerRateReset in responseHeaders:
-            # ints expected but sometimes floats returned: https://github.com/PyGithub/PyGithub/pull/2697
-            self.rate_limiting_resettime = int(float(responseHeaders[Consts.headerRateReset]))
-
-        if Consts.headerOAuthScopes in responseHeaders:
-            self.oauth_scopes = responseHeaders[Consts.headerOAuthScopes].split(", ")
-
-        self.DEBUG_ON_RESPONSE(status, responseHeaders, output if isinstance(output, str) else "stream")
-
-        return status, responseHeaders, output
+        pass
 
     def __requestRaw(
         self,
@@ -1240,141 +865,31 @@ class Requester:
         stream: bool = False,
         follow_302_redirect: bool = False,
     ) -> tuple[int, dict[str, Any], str | object]:
-        self.__deferRequest(verb)
-
-        try:
-            original_cnx = cnx
-            if cnx is None:
-                cnx = self.__createConnection()
-            cnx.request(verb, url, input, requestHeaders, stream)
-            response = cnx.getresponse()
-            output = response if stream else response.read()
-            status = response.status
-            responseHeaders = {k.lower(): v for k, v in response.getheaders()}
-
-            if input:
-                if isinstance(input, IOBase):
-                    input.close()
-
-            self.__log(verb, url, requestHeaders, input, status, responseHeaders, output)
-
-            if status == 202 and (
-                verb == "GET" or verb == "HEAD"
-            ):  # only for requests that are considered 'safe' in RFC 2616
-                time.sleep(Consts.PROCESSING_202_WAIT_TIME)
-                return self.__requestRaw(original_cnx, verb, url, requestHeaders, input, stream=stream)
-
-            if status == 301 and "location" in responseHeaders:
-                location = responseHeaders["location"]
-                o = urllib.parse.urlparse(location)
-                if o.scheme != self.__scheme:
-                    raise RuntimeError(
-                        f"Github server redirected from {self.__scheme} protocol to {o.scheme}, "
-                        f"please correct your Github server URL via base_url: Github(base_url=...)"
-                    )
-                if o.hostname != self.__hostname:
-                    raise RuntimeError(
-                        f"Github server redirected from host {self.__hostname} to {o.hostname}, "
-                        f"please correct your Github server URL via base_url: Github(base_url=...)"
-                    )
-                if o.path == url:
-                    port = ":" + str(self.__port) if self.__port is not None else ""
-                    requested_location = f"{self.__scheme}://{self.__hostname}{port}{url}"
-                    raise RuntimeError(
-                        f"Requested {requested_location} but server redirected to {location}, "
-                        f"you may need to correct your Github server URL "
-                        f"via base_url: Github(base_url=...)"
-                    )
-                if self._logger.isEnabledFor(logging.INFO):
-                    self._logger.info(f"Following Github server redirection from {url} to {o.path}")
-                return self.__requestRaw(original_cnx, verb, o.path, requestHeaders, input, stream=stream)
-            if status == 302 and follow_302_redirect and "location" in responseHeaders:
-                location = responseHeaders["location"]
-                o = urllib.parse.urlparse(location)
-                cnx = self.__customConnection(location)
-                path = self.__makeAbsoluteUrl(location)
-                if self._logger.isEnabledFor(logging.DEBUG):
-                    self._logger.debug(f"Following Github server redirection (302) from {url} to {o.path}")
-                # remove auth to not leak authentication to redirection location
-                if o.hostname != self.__hostname:
-                    requestHeaders = {k: v for k, v in requestHeaders.items() if k != "Authorization"}
-                return self.__requestRaw(
-                    cnx, verb, path, requestHeaders, input, stream=stream, follow_302_redirect=True
-                )
-            return status, responseHeaders, output
-        finally:
-            # we record the time of this request after it finished
-            # to defer next request starting from this request's end, not start
-            self.__recordRequestTime(verb)
+        pass
 
     def __deferRequest(self, verb: str) -> None:
         # Ensures at least self.__seconds_between_requests seconds have passed since any last request
         # and self.__seconds_between_writes seconds have passed since last write request (if verb refers to a write).
         # Uses self.__last_requests.
-        requests = self.__last_requests.values()
-        writes = [l for v, l in self.__last_requests.items() if v != "GET"]
-
-        last_request = max(requests) if requests else 0
-        last_write = max(writes) if writes else 0
-
-        next_request = (last_request + self.__seconds_between_requests) if self.__seconds_between_requests else 0
-        next_write = (last_write + self.__seconds_between_writes) if self.__seconds_between_writes else 0
-
-        next = next_request if verb == "GET" else max(next_request, next_write)
-        defer = max(next - datetime.now(timezone.utc).timestamp(), 0)
-        if defer > 0:
-            if self.__logger is None:
-                self.__logger = logging.getLogger(__name__)
-            self.__logger.debug(f"sleeping {defer}s before next GitHub request")
-            time.sleep(defer)
+        pass
 
     def __recordRequestTime(self, verb: str) -> None:
         # Updates self.__last_requests with current timestamp for given verb
-        self.__last_requests[verb] = datetime.now(timezone.utc).timestamp()
+        pass
 
     def __makeAbsoluteUrl(self, url: str) -> str:
         # URLs generated locally will be relative to __base_url
         # URLs returned from the server will start with __base_url
-        if url.startswith("/"):
-            url = f"{self.__prefix}{url}"
-        else:
-            o = urllib.parse.urlparse(url)
-            url = o.path
-            if o.query != "":
-                url += f"?{o.query}"
-        return url
+        pass
 
     def __createConnection(
         self, hostname: str | None = None
     ) -> HTTPRequestsConnectionClass | HTTPSRequestsConnectionClass:
-        if hostname is None:
-            hostname = self.__hostname
-
-        if self.__persist and self.__connection is not None and hostname == self.__connection.host:
-            return self.__connection
-
-        with self.__connection_lock:
-            if self.__persist and self.__connection is not None and hostname == self.__connection.host:
-                return self.__connection
-            if self.__connection is not None:
-                self.__connection.close()
-                self.__connection = None
-            self.__connection = self.__connectionClass(
-                hostname,
-                self.__port,
-                retry=self.__retry,
-                pool_size=self.__pool_size,
-                timeout=self.__timeout,
-                verify=self.__verify,
-            )
-
-        return self.__connection
+        pass
 
     @property
     def _logger(self) -> logging.Logger:
-        if self.__logger is None:
-            self.__logger = logging.getLogger(__name__)
-        return self.__logger
+        pass
 
     def __log(
         self,
@@ -1386,22 +901,7 @@ class Requester:
         responseHeaders: dict[str, Any],
         output: str | object | None,
     ) -> None:
-        if self._logger.isEnabledFor(logging.DEBUG):
-            headersForRequest = requestHeaders.copy()
-            if self.__auth:
-                self.__auth.mask_authentication(headersForRequest)
-            self._logger.debug(
-                "%s %s://%s%s %s %s ==> %i %s %s",
-                verb,
-                self.__scheme,
-                self.__hostname,
-                url,
-                headersForRequest,
-                input,
-                status,
-                responseHeaders,
-                output if isinstance(output, str) else "stream",
-            )
+        pass
 
 
 class WithRequester(Generic[T]):
@@ -1416,9 +916,7 @@ class WithRequester(Generic[T]):
 
     @property
     def requester(self) -> Requester:
-        return self.__requester
+        pass
 
     def withRequester(self, requester: Requester) -> WithRequester[T]:
-        assert isinstance(requester, Requester), requester
-        self.__requester = requester
-        return self
+        pass

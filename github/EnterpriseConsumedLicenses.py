@@ -61,26 +61,22 @@ class EnterpriseConsumedLicenses(CompletableGithubObjectWithPaginatedProperty):
     """
 
     def _initAttributes(self) -> None:
-        super()._initAttributes()
-        self._enterprise: Attribute[str] = NotSet
-        self._total_seats_consumed: Attribute[int] = NotSet
-        self._total_seats_purchased: Attribute[int] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"enterprise": self._enterprise.value})
 
     @property
     def enterprise(self) -> str:
-        self._completeIfNotSet(self._enterprise)
-        return self._enterprise.value
+        pass
 
     @property
     def total_seats_consumed(self) -> int:
-        return self._total_seats_consumed.value
+        pass
 
     @property
     def total_seats_purchased(self) -> int:
-        return self._total_seats_purchased.value
+        pass
 
     @property
     def users(self) -> PaginatedList[NamedEnterpriseUser]:
@@ -93,16 +89,7 @@ class EnterpriseConsumedLicenses(CompletableGithubObjectWithPaginatedProperty):
 
         If no ``per_page`` is given, the default page size is 30. The maximum is 100.
         """
-        return PaginatedList(
-            NamedEnterpriseUser,
-            self._requester,
-            self.url,
-            self._pagination_parameters,
-            headers=None,
-            list_item="users",
-            firstData=self.raw_data,
-            firstHeaders=self.raw_headers,
-        )
+        pass
 
     def get_users(self, licence_users_per_page: int | None = None) -> PaginatedList[NamedEnterpriseUser]:
         """
@@ -115,20 +102,7 @@ class EnterpriseConsumedLicenses(CompletableGithubObjectWithPaginatedProperty):
         :param licence_users_per_page: int Number of users retrieved per page.
                Iterating over the users will fetch pages of this size. The default page size is 30, the maximum is 100.
         """
-        return PaginatedList(
-            NamedEnterpriseUser,
-            self._requester,
-            self.url,
-            self._pagination_parameters_with(page=1, per_page=licence_users_per_page),
-            headers=None,
-            list_item="users",
-        )
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        super()._useAttributes(attributes)
-        if "enterprise" in attributes:  # pragma no branch
-            self._enterprise = self._makeStringAttribute(attributes["enterprise"])
-        if "total_seats_consumed" in attributes:  # pragma no branch
-            self._total_seats_consumed = self._makeIntAttribute(attributes["total_seats_consumed"])
-        if "total_seats_purchased" in attributes:  # pragma no branch
-            self._total_seats_purchased = self._makeIntAttribute(attributes["total_seats_purchased"])
+        pass

@@ -291,11 +291,7 @@ githubObjectClasses: dict[str, str] = {}
 
 def collect_classes(types: set[str]) -> Iterable[tuple[str, str]]:
     def get_base_classes(class_definition: str) -> Iterable[str]:
-        if "(" in class_definition and ")" in class_definition:
-            for base in class_definition[class_definition.index("(") + 1 : class_definition.index(")")].split(","):
-                yield base.strip()
-        else:
-            return []
+        pass
 
     for filename in sorted(glob.glob("../github/*.py")):
         module = f"github.{filename[10:-3]}"

@@ -63,40 +63,27 @@ class GitCommitVerification(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._payload: Attribute[str] = NotSet
-        self._reason: Attribute[str] = NotSet
-        self._signature: Attribute[str] = NotSet
-        self._verified: Attribute[bool] = NotSet
-        self._verified_at: Attribute[datetime] = NotSet
+        pass
 
     @property
     def payload(self) -> str:
-        return self._payload.value
+        pass
 
     @property
     def reason(self) -> str:
-        return self._reason.value
+        pass
 
     @property
     def signature(self) -> str:
-        return self._signature.value
+        pass
 
     @property
     def verified(self) -> bool:
-        return self._verified.value
+        pass
 
     @property
     def verified_at(self) -> datetime:
-        return self._verified_at.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "payload" in attributes:  # pragma no branch
-            self._payload = self._makeStringAttribute(attributes["payload"])
-        if "reason" in attributes:  # pragma no branch
-            self._reason = self._makeStringAttribute(attributes["reason"])
-        if "signature" in attributes:  # pragma no branch
-            self._signature = self._makeStringAttribute(attributes["signature"])
-        if "verified" in attributes:  # pragma no branch
-            self._verified = self._makeBoolAttribute(attributes["verified"])
-        if "verified_at" in attributes:  # pragma no branch
-            self._verified_at = self._makeDatetimeAttribute(attributes["verified_at"])
+        pass

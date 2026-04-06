@@ -69,7 +69,7 @@ class CustomProperty:
         self.values_editable_by = values_editable_by
 
     def to_dict(self) -> dict[str, Any]:
-        return NotSet.remove_unset_items(self.__dict__)
+        pass
 
 
 class OrganizationCustomProperty(NonCompletableGithubObject):
@@ -86,71 +86,46 @@ class OrganizationCustomProperty(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._allowed_values: Attribute[list[str]] = NotSet
-        self._default_value: Attribute[str | list[str]] = NotSet
-        self._description: Attribute[str] = NotSet
-        self._property_name: Attribute[str] = NotSet
-        self._required: Attribute[bool] = NotSet
-        self._source_type: Attribute[str] = NotSet
-        self._url: Attribute[str] = NotSet
-        self._value_type: Attribute[str] = NotSet
-        self._values_editable_by: Attribute[str] = NotSet
+        pass
 
     @property
     def allowed_values(self) -> Opt[list[str] | None]:
-        return self._allowed_values.value
+        pass
 
     @property
     def default_value(self) -> Opt[str | list[str] | None]:
-        return self._default_value.value
+        pass
 
     @property
     def description(self) -> Opt[str | None]:
-        return self._description.value
+        pass
 
     @property
     def property_name(self) -> str:
-        return self._property_name.value
+        pass
 
     @property
     def required(self) -> Opt[bool | None]:
-        return self._required.value
+        pass
 
     @property
     def source_type(self) -> str:
-        return self._source_type.value
+        pass
 
     @property
     def url(self) -> str:
-        return self._url.value
+        pass
 
     @property
     def value_type(self) -> str:
-        return self._value_type.value
+        pass
 
     @property
     def values_editable_by(self) -> Opt[str | None]:
-        return self._values_editable_by.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "allowed_values" in attributes:
-            self._allowed_values = self._makeListOfStringsAttribute(attributes["allowed_values"])
-        if "default_value" in attributes:
-            self._default_value = self._makeStringAttribute(attributes["default_value"])
-        if "description" in attributes:
-            self._description = self._makeStringAttribute(attributes["description"])
-        if "property_name" in attributes:  # pragma no branch
-            self._property_name = self._makeStringAttribute(attributes["property_name"])
-        if "required" in attributes:
-            self._required = self._makeBoolAttribute(attributes["required"])
-        if "source_type" in attributes:  # pragma no branch
-            self._source_type = self._makeStringAttribute(attributes["source_type"])
-        if "url" in attributes:  # pragma no branch
-            self._url = self._makeStringAttribute(attributes["url"])
-        if "value_type" in attributes:  # pragma no branch
-            self._value_type = self._makeStringAttribute(attributes["value_type"])
-        if "values_editable_by" in attributes:
-            self._values_editable_by = self._makeStringAttribute(attributes["values_editable_by"])
+        pass
 
 
 class RepositoryCustomPropertyValues(NonCompletableGithubObject):
@@ -167,34 +142,23 @@ class RepositoryCustomPropertyValues(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._properties: Attribute[dict[str, str]] = NotSet
-        self._repository_full_name: Attribute[str] = NotSet
-        self._repository_id: Attribute[int] = NotSet
-        self._repository_name: Attribute[str] = NotSet
+        pass
 
     @property
     def properties(self) -> dict[str, str]:
-        return self._properties.value
+        pass
 
     @property
     def repository_full_name(self) -> str:
-        return self._repository_full_name.value
+        pass
 
     @property
     def repository_id(self) -> int:
-        return self._repository_id.value
+        pass
 
     @property
     def repository_name(self) -> str:
-        return self._repository_name.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "properties" in attributes:  # pragma no branch
-            properties = {p["property_name"]: p["value"] for p in attributes["properties"]}
-            self._properties = self._makeDictAttribute(properties)
-        if "repository_full_name" in attributes:  # pragma no branch
-            self._repository_full_name = self._makeStringAttribute(attributes["repository_full_name"])
-        if "repository_id" in attributes:  # pragma no branch
-            self._repository_id = self._makeIntAttribute(attributes["repository_id"])
-        if "repository_name" in attributes:  # pragma no branch
-            self._repository_name = self._makeStringAttribute(attributes["repository_name"])
+        pass

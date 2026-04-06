@@ -70,101 +70,50 @@ class Invitation(CompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._created_at: Attribute[datetime] = NotSet
-        self._expired: Attribute[bool] = NotSet
-        self._html_url: Attribute[str] = NotSet
-        self._id: Attribute[int] = NotSet
-        self._invitee: Attribute[NamedUser | Organization] = NotSet
-        self._inviter: Attribute[NamedUser | Organization] = NotSet
-        self._node_id: Attribute[str] = NotSet
-        self._permissions: Attribute[str] = NotSet
-        self._repository: Attribute[Repository] = NotSet
-        self._url: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"id": self._id.value})
 
     @property
     def created_at(self) -> datetime:
-        self._completeIfNotSet(self._created_at)
-        return self._created_at.value
+        pass
 
     @property
     def expired(self) -> bool:
-        self._completeIfNotSet(self._expired)
-        return self._expired.value
+        pass
 
     @property
     def html_url(self) -> str:
-        self._completeIfNotSet(self._html_url)
-        return self._html_url.value
+        pass
 
     @property
     def id(self) -> int:
-        self._completeIfNotSet(self._id)
-        return self._id.value
+        pass
 
     @property
     def invitee(self) -> NamedUser | Organization:
-        self._completeIfNotSet(self._invitee)
-        return self._invitee.value
+        pass
 
     @property
     def inviter(self) -> NamedUser | Organization:
-        self._completeIfNotSet(self._inviter)
-        return self._inviter.value
+        pass
 
     @property
     def node_id(self) -> str:
-        self._completeIfNotSet(self._node_id)
-        return self._node_id.value
+        pass
 
     @property
     def permissions(self) -> str:
-        self._completeIfNotSet(self._permissions)
-        return self._permissions.value
+        pass
 
     @property
     def repository(self) -> Repository:
-        self._completeIfNotSet(self._repository)
-        return self._repository.value
+        pass
 
     @property
     def url(self) -> str:
-        self._completeIfNotSet(self._url)
-        return self._url.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "created_at" in attributes:  # pragma no branch
-            self._created_at = self._makeDatetimeAttribute(attributes["created_at"])
-        if "expired" in attributes:  # pragma no branch
-            self._expired = self._makeBoolAttribute(attributes["expired"])
-        if "html_url" in attributes:  # pragma no branch
-            self._html_url = self._makeStringAttribute(attributes["html_url"])
-        if "id" in attributes:  # pragma no branch
-            self._id = self._makeIntAttribute(attributes["id"])
-        if "invitee" in attributes:  # pragma no branch
-            self._invitee = self._makeUnionClassAttributeFromTypeKey(
-                "type",
-                "User",
-                attributes["invitee"],
-                (github.NamedUser.NamedUser, "User"),
-                (github.Organization.Organization, "Organization"),
-            )
-        if "inviter" in attributes:  # pragma no branch
-            self._inviter = self._makeUnionClassAttributeFromTypeKey(
-                "type",
-                "User",
-                attributes["inviter"],
-                (github.NamedUser.NamedUser, "User"),
-                (github.Organization.Organization, "Organization"),
-            )
-        if "node_id" in attributes:  # pragma no branch
-            self._node_id = self._makeStringAttribute(attributes["node_id"])
-
-        if "permissions" in attributes:  # pragma no branch
-            self._permissions = self._makeStringAttribute(attributes["permissions"])
-        if "repository" in attributes:  # pragma no branch
-            self._repository = self._makeClassAttribute(github.Repository.Repository, attributes["repository"])
-        if "url" in attributes:  # pragma no branch
-            self._url = self._makeStringAttribute(attributes["url"])
+        pass

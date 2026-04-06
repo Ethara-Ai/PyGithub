@@ -58,23 +58,19 @@ class StatsCodeFrequency(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._additions: Attribute[int] = NotSet
-        self._deletions: Attribute[int] = NotSet
-        self._week: Attribute[datetime] = NotSet
+        pass
 
     @property
     def additions(self) -> int:
-        return self._additions.value
+        pass
 
     @property
     def deletions(self) -> int:
-        return self._deletions.value
+        pass
 
     @property
     def week(self) -> datetime:
-        return self._week.value
+        pass
 
     def _useAttributes(self, attributes: tuple[int, int, int]) -> None:
-        self._week = self._makeTimestampAttribute(attributes[0])
-        self._additions = self._makeIntAttribute(attributes[1])
-        self._deletions = self._makeIntAttribute(attributes[2])
+        pass

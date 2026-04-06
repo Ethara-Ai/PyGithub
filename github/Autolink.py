@@ -61,43 +61,30 @@ class Autolink(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._id: Attribute[int] = NotSet
-        self._is_alphanumeric: Attribute[bool] = NotSet
-        self._key_prefix: Attribute[str] = NotSet
-        self._updated_at: Attribute[datetime] = NotSet
-        self._url_template: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"id": self._id.value})
 
     @property
     def id(self) -> int:
-        return self._id.value
+        pass
 
     @property
     def is_alphanumeric(self) -> bool:
-        return self._is_alphanumeric.value
+        pass
 
     @property
     def key_prefix(self) -> str:
-        return self._key_prefix.value
+        pass
 
     @property
     def updated_at(self) -> datetime:
-        return self._updated_at.value
+        pass
 
     @property
     def url_template(self) -> str:
-        return self._url_template.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "id" in attributes:  # pragma no branch
-            self._id = self._makeIntAttribute(attributes["id"])
-        if "is_alphanumeric" in attributes:  # pragma no branch
-            self._is_alphanumeric = self._makeBoolAttribute(attributes["is_alphanumeric"])
-        if "key_prefix" in attributes:  # pragma no branch
-            self._key_prefix = self._makeStringAttribute(attributes["key_prefix"])
-        if "updated_at" in attributes:  # pragma no branch
-            self._updated_at = self._makeDatetimeAttribute(attributes["updated_at"])
-        if "url_template" in attributes:  # pragma no branch
-            self._url_template = self._makeStringAttribute(attributes["url_template"])
+        pass

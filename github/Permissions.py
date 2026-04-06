@@ -62,11 +62,7 @@ class Permissions(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._admin: Attribute[bool] = NotSet
-        self._maintain: Attribute[bool] = NotSet
-        self._pull: Attribute[bool] = NotSet
-        self._push: Attribute[bool] = NotSet
-        self._triage: Attribute[bool] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__(
@@ -81,32 +77,23 @@ class Permissions(NonCompletableGithubObject):
 
     @property
     def admin(self) -> bool:
-        return self._admin.value
+        pass
 
     @property
     def maintain(self) -> bool:
-        return self._maintain.value
+        pass
 
     @property
     def pull(self) -> bool:
-        return self._pull.value
+        pass
 
     @property
     def push(self) -> bool:
-        return self._push.value
+        pass
 
     @property
     def triage(self) -> bool:
-        return self._triage.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "admin" in attributes:  # pragma no branch
-            self._admin = self._makeBoolAttribute(attributes["admin"])
-        if "maintain" in attributes:  # pragma no branch
-            self._maintain = self._makeBoolAttribute(attributes["maintain"])
-        if "pull" in attributes:  # pragma no branch
-            self._pull = self._makeBoolAttribute(attributes["pull"])
-        if "push" in attributes:  # pragma no branch
-            self._push = self._makeBoolAttribute(attributes["push"])
-        if "triage" in attributes:  # pragma no branch
-            self._triage = self._makeBoolAttribute(attributes["triage"])
+        pass

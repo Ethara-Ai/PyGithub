@@ -62,57 +62,38 @@ class CommitCombinedStatus(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._commit_url: Attribute[str] = NotSet
-        self._repository: Attribute[github.Repository.Repository] = NotSet
-        self._sha: Attribute[str] = NotSet
-        self._state: Attribute[str] = NotSet
-        self._statuses: Attribute[list[github.CommitStatus.CommitStatus]] = NotSet
-        self._total_count: Attribute[int] = NotSet
-        self._url: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"sha": self._sha.value, "state": self._state.value})
 
     @property
     def commit_url(self) -> str:
-        return self._commit_url.value
+        pass
 
     @property
     def repository(self) -> github.Repository.Repository:
-        return self._repository.value
+        pass
 
     @property
     def sha(self) -> str:
-        return self._sha.value
+        pass
 
     @property
     def state(self) -> str:
-        return self._state.value
+        pass
 
     @property
     def statuses(self) -> list[github.CommitStatus.CommitStatus]:
-        return self._statuses.value
+        pass
 
     @property
     def total_count(self) -> int:
-        return self._total_count.value
+        pass
 
     @property
     def url(self) -> str:
-        return self._url.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "commit_url" in attributes:  # pragma no branch
-            self._commit_url = self._makeStringAttribute(attributes["commit_url"])
-        if "repository" in attributes:  # pragma no branch
-            self._repository = self._makeClassAttribute(github.Repository.Repository, attributes["repository"])
-        if "sha" in attributes:  # pragma no branch
-            self._sha = self._makeStringAttribute(attributes["sha"])
-        if "state" in attributes:  # pragma no branch
-            self._state = self._makeStringAttribute(attributes["state"])
-        if "statuses" in attributes:  # pragma no branch
-            self._statuses = self._makeListOfClassesAttribute(github.CommitStatus.CommitStatus, attributes["statuses"])
-        if "total_count" in attributes:  # pragma no branch
-            self._total_count = self._makeIntAttribute(attributes["total_count"])
-        if "url" in attributes:  # pragma no branch
-            self._url = self._makeStringAttribute(attributes["url"])
+        pass

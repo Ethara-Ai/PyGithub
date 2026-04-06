@@ -51,29 +51,22 @@ class RateLimitOverview(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._rate: Attribute[Rate] = NotSet
-        self._resources: Attribute[RateLimit] = NotSet
-        self._url: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"rate": self._rate.value})
 
     @property
     def rate(self) -> Rate:
-        return self._rate.value
+        pass
 
     @property
     def resources(self) -> RateLimit:
-        return self._resources.value
+        pass
 
     @property
     def url(self) -> str:
-        return self._url.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "rate" in attributes:  # pragma no branch
-            self._rate = self._makeClassAttribute(github.Rate.Rate, attributes["rate"])
-        if "resources" in attributes:  # pragma no branch
-            self._resources = self._makeClassAttribute(github.RateLimit.RateLimit, attributes["resources"])
-        if "url" in attributes:  # pragma no branch
-            self._url = self._makeStringAttribute(attributes["url"])
+        pass

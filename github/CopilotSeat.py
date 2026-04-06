@@ -49,78 +49,50 @@ class CopilotSeat(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._assignee: Attribute[github.NamedUser.NamedUser] | _NotSetType = NotSet
-        self._assigning_team: Attribute[github.Team.Team] | _NotSetType = NotSet
-        self._created_at: Attribute[datetime] | _NotSetType = NotSet
-        self._last_activity_at: Attribute[datetime] | _NotSetType = NotSet
-        self._last_activity_editor: Attribute[str] | _NotSetType = NotSet
-        self._last_authenticated_at: Attribute[datetime] = NotSet
-        self._organization: Attribute[Organization] = NotSet
-        self._pending_cancellation_date: Attribute[datetime] | _NotSetType = NotSet
-        self._plan_type: Attribute[str] | _NotSetType = NotSet
-        self._updated_at: Attribute[datetime] | _NotSetType = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"assignee": self._assignee.value})
 
     @property
     def assignee(self) -> github.NamedUser.NamedUser:
-        return self._assignee.value
+        pass
 
     @property
     def assigning_team(self) -> github.Team.Team:
-        return self._assigning_team.value
+        pass
 
     @property
     def created_at(self) -> datetime:
-        return self._created_at.value
+        pass
 
     @property
     def last_activity_at(self) -> datetime:
-        return self._last_activity_at.value
+        pass
 
     @property
     def last_activity_editor(self) -> str:
-        return self._last_activity_editor.value
+        pass
 
     @property
     def last_authenticated_at(self) -> datetime:
-        return self._last_authenticated_at.value
+        pass
 
     @property
     def organization(self) -> Organization:
-        return self._organization.value
+        pass
 
     @property
     def pending_cancellation_date(self) -> datetime:
-        return self._pending_cancellation_date.value
+        pass
 
     @property
     def plan_type(self) -> str:
-        return self._plan_type.value
+        pass
 
     @property
     def updated_at(self) -> datetime:
-        return self._updated_at.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "assignee" in attributes:
-            self._assignee = self._makeClassAttribute(github.NamedUser.NamedUser, attributes["assignee"])
-        if "assigning_team" in attributes:
-            self._assigning_team = self._makeClassAttribute(github.Team.Team, attributes["assigning_team"])
-        if "created_at" in attributes:
-            self._created_at = self._makeDatetimeAttribute(attributes["created_at"])
-        if "last_activity_at" in attributes:
-            self._last_activity_at = self._makeDatetimeAttribute(attributes["last_activity_at"])
-        if "last_activity_editor" in attributes:
-            self._last_activity_editor = self._makeStringAttribute(attributes["last_activity_editor"])
-        if "last_authenticated_at" in attributes:  # pragma no branch
-            self._last_authenticated_at = self._makeDatetimeAttribute(attributes["last_authenticated_at"])
-        if "organization" in attributes:  # pragma no branch
-            self._organization = self._makeClassAttribute(github.Organization.Organization, attributes["organization"])
-        if "pending_cancellation_date" in attributes:
-            self._pending_cancellation_date = self._makeDatetimeAttribute(attributes["pending_cancellation_date"])
-        if "plan_type" in attributes:
-            self._plan_type = self._makeStringAttribute(attributes["plan_type"])
-        if "updated_at" in attributes:
-            self._updated_at = self._makeDatetimeAttribute(attributes["updated_at"])
+        pass

@@ -65,43 +65,30 @@ class Tag(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._commit: Attribute[Commit] = NotSet
-        self._name: Attribute[str] = NotSet
-        self._node_id: Attribute[str] = NotSet
-        self._tarball_url: Attribute[str] = NotSet
-        self._zipball_url: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"name": self._name.value, "commit": self._commit.value})
 
     @property
     def commit(self) -> Commit:
-        return self._commit.value
+        pass
 
     @property
     def name(self) -> str:
-        return self._name.value
+        pass
 
     @property
     def node_id(self) -> str:
-        return self._node_id.value
+        pass
 
     @property
     def tarball_url(self) -> str:
-        return self._tarball_url.value
+        pass
 
     @property
     def zipball_url(self) -> str:
-        return self._zipball_url.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "commit" in attributes:  # pragma no branch
-            self._commit = self._makeClassAttribute(github.Commit.Commit, attributes["commit"])
-        if "name" in attributes:  # pragma no branch
-            self._name = self._makeStringAttribute(attributes["name"])
-        if "node_id" in attributes:  # pragma no branch
-            self._node_id = self._makeStringAttribute(attributes["node_id"])
-        if "tarball_url" in attributes:  # pragma no branch
-            self._tarball_url = self._makeStringAttribute(attributes["tarball_url"])
-        if "zipball_url" in attributes:  # pragma no branch
-            self._zipball_url = self._makeStringAttribute(attributes["zipball_url"])
+        pass

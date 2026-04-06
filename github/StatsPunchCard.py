@@ -62,14 +62,13 @@ class StatsPunchCard(github.GithubObject.NonCompletableGithubObject):
     _dict: dict[tuple[int, int], int]
 
     def _initAttributes(self) -> None:
-        self._dict = {}
+        pass
 
     def get(self, day: int, hour: int) -> int:
         """
         Get a specific element.
         """
-        return self._dict[(day, hour)]
+        pass
 
     def _useAttributes(self, attributes: Any) -> None:
-        for day, hour, commits in attributes:
-            self._dict[(day, hour)] = commits
+        pass

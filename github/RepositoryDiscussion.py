@@ -61,153 +61,54 @@ class RepositoryDiscussion(GraphQlObject, DiscussionBase):
     """
 
     def _initAttributes(self) -> None:
-        super()._initAttributes()
-        self._answer: Attribute[RepositoryDiscussionComment | None] = NotSet
-        self._body_text: Attribute[str] = NotSet
-        self._category: Attribute[RepositoryDiscussionCategory] = NotSet
-        self._comments_page = None
-        self._database_id: Attribute[int] = NotSet
-        self._editor: Attribute[NamedUser] = NotSet
-        self._id: Attribute[str] = NotSet
-        self._labels_page = None
-        self._reactions_page = None
-        self._repository: Attribute[Repository] = NotSet
+        pass
 
     @property
     def answer(self) -> RepositoryDiscussionComment | None:
-        return self._answer.value
+        pass
 
     @property
     def body_text(self) -> str:
-        return self._body_text.value
+        pass
 
     @property
     def category(self) -> RepositoryDiscussionCategory:
-        return self._category.value
+        pass
 
     @property
     def database_id(self) -> int:
-        return self._database_id.value
+        pass
 
     @property
     def editor(self) -> NamedUser:
-        return self._editor.value
+        pass
 
     @property
     def id(self) -> str:
-        return self._id.value
+        pass
 
     @property
     def node_id(self) -> str:
-        return self.id
+        pass
 
     @property
     def repository(self) -> Repository:
-        return self._repository.value
+        pass
 
     def get_comments(self, comment_graphql_schema: str) -> PaginatedList[RepositoryDiscussionComment]:
-        if self._comments_page is not None:
-            return PaginatedList(
-                github.RepositoryDiscussionComment.RepositoryDiscussionComment,
-                self._requester,
-                firstData=self._comments_page,
-                firstHeaders={},
-            )
-
-        if is_undefined(self._id):
-            raise RuntimeError("Retrieving discussion comments requires the discussion field 'id'")
-        if not comment_graphql_schema.startswith("\n"):
-            comment_graphql_schema = f" {comment_graphql_schema} "
-
-        query = (
-            """
-            query Q($discussionId: ID!, $first: Int, $last: Int, $before: String, $after: String) {
-              node(id: $discussionId) {
-                ... on Discussion {
-                  comments(first: $first, last: $last, before: $before, after: $after) {
-                    totalCount
-                    pageInfo {
-                      startCursor
-                      endCursor
-                      hasNextPage
-                      hasPreviousPage
-                    }
-                    nodes {"""
-            + comment_graphql_schema
-            + """}
-                  }
-                }
-              }
-            }"""
-        )
-        variables = {"discussionId": self.node_id}
-        return PaginatedList(
-            github.RepositoryDiscussionComment.RepositoryDiscussionComment,
-            self._requester,
-            graphql_query=query,
-            graphql_variables=variables,
-            list_item=["node", "comments"],
-        )
+        pass
 
     def get_labels(self) -> PaginatedList[Label]:
-        if self._labels_page is None:
-            raise RuntimeError("Fetching labels not implemented")
-        return PaginatedList(github.Label.Label, self._requester, firstData=self._labels_page, firstHeaders={})
+        pass
 
     def get_reactions(self) -> PaginatedList[Reaction]:
-        if self._reactions_page is None:
-            raise RuntimeError("Fetching reactions not implemented")
-        return PaginatedList(github.Reaction.Reaction, self._requester, firstData=self._reactions_page, firstHeaders={})
+        pass
 
     def add_comment(
         self, body: str, reply_to: RepositoryDiscussionComment | str | None = None, output_schema: str = "id"
     ) -> RepositoryDiscussionComment:
-        reply_to_id = (
-            reply_to.id
-            if isinstance(reply_to, github.RepositoryDiscussionComment.RepositoryDiscussionComment)
-            else reply_to
-        )
-        if not output_schema.startswith("\n"):
-            output_schema = f" {output_schema} "
-
-        variables = {"body": body, "discussionId": self.id, "replyToId": reply_to_id}
-        return self._requester.graphql_named_mutation_class(
-            "addDiscussionComment",
-            NotSet.remove_unset_items(variables),
-            f"comment {{{output_schema}}}",
-            "comment",
-            github.RepositoryDiscussionComment.RepositoryDiscussionComment,
-        )
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
         # super class is a REST API GithubObject, attributes are coming from GraphQL
-        super()._useAttributes(as_rest_api_attributes(attributes))
-        if "answer" in attributes:  # pragma no branch
-            self._answer = self._makeClassAttribute(
-                github.RepositoryDiscussionComment.RepositoryDiscussionComment, attributes["answer"]
-            )
-        if "bodyText" in attributes:  # pragma no branch
-            self._body_text = self._makeStringAttribute(attributes["bodyText"])
-        if "category" in attributes:  # pragma no branch
-            self._category = self._makeClassAttribute(
-                github.RepositoryDiscussionCategory.RepositoryDiscussionCategory, attributes["category"]
-            )
-        if "comments" in attributes:  # pragma no branch
-            # comments are GraphQL API objects
-            self._comments_page = attributes["comments"]["nodes"]
-        if "databaseId" in attributes:  # pragma no branch
-            self._database_id = self._makeIntAttribute(attributes["databaseId"])
-        if "editor" in attributes:  # pragma no branch
-            self._editor = self._makeClassAttribute(github.NamedUser.NamedUser, attributes["editor"])
-        if "id" in attributes:  # pragma no branch
-            self._id = self._makeStringAttribute(attributes["id"])
-        if "labels" in attributes:  # pragma no branch
-            # labels are REST API objects
-            self._labels_page = as_rest_api_attributes_list(attributes["labels"]["nodes"])  # type: ignore
-        if "reactions" in attributes:  # pragma no branch
-            # reactions are REST API objects
-            self._reactions_page = as_rest_api_attributes_list(attributes["reactions"]["nodes"])  # type: ignore
-        if "repository" in attributes:  # pragma no branch
-            self._repository = self._makeClassAttribute(
-                github.Repository.Repository, as_rest_api_attributes(attributes["repository"])
-            )
+        pass

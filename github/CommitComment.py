@@ -74,112 +74,79 @@ class CommitComment(CompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._author_association: Attribute[str] = NotSet
-        self._body: Attribute[str] = NotSet
-        self._commit_id: Attribute[str] = NotSet
-        self._created_at: Attribute[datetime] = NotSet
-        self._html_url: Attribute[str] = NotSet
-        self._id: Attribute[int] = NotSet
-        self._line: Attribute[int] = NotSet
-        self._node_id: Attribute[str] = NotSet
-        self._path: Attribute[str] = NotSet
-        self._position: Attribute[int] = NotSet
-        self._reactions: Attribute[dict[str, Any]] = NotSet
-        self._updated_at: Attribute[datetime] = NotSet
-        self._url: Attribute[str] = NotSet
-        self._user: Attribute[NamedUser | Organization] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"id": self._id.value, "user": self._user.value})
 
     @property
     def author_association(self) -> str:
-        self._completeIfNotSet(self._author_association)
-        return self._author_association.value
+        pass
 
     @property
     def body(self) -> str:
-        self._completeIfNotSet(self._body)
-        return self._body.value
+        pass
 
     @property
     def commit_id(self) -> str:
-        self._completeIfNotSet(self._commit_id)
-        return self._commit_id.value
+        pass
 
     @property
     def created_at(self) -> datetime:
-        self._completeIfNotSet(self._created_at)
-        return self._created_at.value
+        pass
 
     @property
     def html_url(self) -> str:
-        self._completeIfNotSet(self._html_url)
-        return self._html_url.value
+        pass
 
     @property
     def id(self) -> int:
-        self._completeIfNotSet(self._id)
-        return self._id.value
+        pass
 
     @property
     def line(self) -> int:
-        self._completeIfNotSet(self._line)
-        return self._line.value
+        pass
 
     @property
     def node_id(self) -> str:
-        self._completeIfNotSet(self._node_id)
-        return self._node_id.value
+        pass
 
     @property
     def path(self) -> str:
-        self._completeIfNotSet(self._path)
-        return self._path.value
+        pass
 
     @property
     def position(self) -> int:
-        self._completeIfNotSet(self._position)
-        return self._position.value
+        pass
 
     @property
     def reactions(self) -> dict[str, Any]:
-        self._completeIfNotSet(self._reactions)
-        return self._reactions.value
+        pass
 
     @property
     def updated_at(self) -> datetime:
-        self._completeIfNotSet(self._updated_at)
-        return self._updated_at.value
+        pass
 
     @property
     def url(self) -> str:
-        self._completeIfNotSet(self._url)
-        return self._url.value
+        pass
 
     @property
     def user(self) -> NamedUser | Organization:
-        self._completeIfNotSet(self._user)
-        return self._user.value
+        pass
 
     def delete(self) -> None:
         """
         :calls: `DELETE /repos/{owner}/{repo}/comments/{comment_id} <https://docs.github.com/en/rest/reference/repos#comments>`_
         :rtype: None
         """
-        headers, data = self._requester.requestJsonAndCheck("DELETE", self.url)
+        pass
 
     def edit(self, body: str) -> None:
         """
         :calls: `PATCH /repos/{owner}/{repo}/comments/{comment_id} <https://docs.github.com/en/rest/reference/repos#comments>`_
         """
-        assert isinstance(body, str), body
-        post_parameters = {
-            "body": body,
-        }
-        headers, data = self._requester.requestJsonAndCheck("PATCH", self.url, input=post_parameters)
-        self._useAttributes(data)
-        self._set_complete()
+        pass
 
     def get_reactions(self) -> PaginatedList[Reaction]:
         """
@@ -187,30 +154,14 @@ class CommitComment(CompletableGithubObject):
                 <https://docs.github.com/en/rest/reference/reactions#list-reactions-for-a-commit-comment>`_
         :return: :class: :class:`github.PaginatedList.PaginatedList` of :class:`github.Reaction.Reaction`
         """
-        return PaginatedList(
-            github.Reaction.Reaction,
-            self._requester,
-            f"{self.url}/reactions",
-            None,
-            headers={"Accept": Consts.mediaTypeReactionsPreview},
-        )
+        pass
 
     def create_reaction(self, reaction_type: str) -> Reaction:
         """
         :calls: `POST /repos/{owner}/{repo}/comments/{comment_id}/reactions
                 <https://docs.github.com/en/rest/reference/reactions#create-reaction-for-a-commit-comment>`_
         """
-        assert isinstance(reaction_type, str), reaction_type
-        post_parameters = {
-            "content": reaction_type,
-        }
-        headers, data = self._requester.requestJsonAndCheck(
-            "POST",
-            f"{self.url}/reactions",
-            input=post_parameters,
-            headers={"Accept": Consts.mediaTypeReactionsPreview},
-        )
-        return github.Reaction.Reaction(self._requester, headers, data)
+        pass
 
     def delete_reaction(self, reaction_id: int) -> bool:
         """
@@ -219,50 +170,7 @@ class CommitComment(CompletableGithubObject):
         :param reaction_id: integer
         :rtype: bool
         """
-        assert isinstance(reaction_id, int), reaction_id
-        status, _, _ = self._requester.requestJson(
-            "DELETE",
-            f"{self.url}/reactions/{reaction_id}",
-            headers={"Accept": Consts.mediaTypeReactionsPreview},
-        )
-        return status == 204
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "author_association" in attributes:  # pragma no branch
-            self._author_association = self._makeStringAttribute(attributes["author_association"])
-        if "body" in attributes:  # pragma no branch
-            self._body = self._makeStringAttribute(attributes["body"])
-        if "commit_id" in attributes:  # pragma no branch
-            self._commit_id = self._makeStringAttribute(attributes["commit_id"])
-        if "created_at" in attributes:  # pragma no branch
-            self._created_at = self._makeDatetimeAttribute(attributes["created_at"])
-        if "html_url" in attributes:  # pragma no branch
-            self._html_url = self._makeStringAttribute(attributes["html_url"])
-        if "id" in attributes:  # pragma no branch
-            self._id = self._makeIntAttribute(attributes["id"])
-        elif "url" in attributes and attributes["url"]:
-            id = attributes["url"].split("/")[-1]
-            if id.isnumeric():
-                self._id = self._makeIntAttribute(int(id))
-        if "line" in attributes:  # pragma no branch
-            self._line = self._makeIntAttribute(attributes["line"])
-        if "node_id" in attributes:  # pragma no branch
-            self._node_id = self._makeStringAttribute(attributes["node_id"])
-        if "path" in attributes:  # pragma no branch
-            self._path = self._makeStringAttribute(attributes["path"])
-        if "position" in attributes:  # pragma no branch
-            self._position = self._makeIntAttribute(attributes["position"])
-        if "reactions" in attributes:  # pragma no branch
-            self._reactions = self._makeDictAttribute(attributes["reactions"])
-        if "updated_at" in attributes:  # pragma no branch
-            self._updated_at = self._makeDatetimeAttribute(attributes["updated_at"])
-        if "url" in attributes:  # pragma no branch
-            self._url = self._makeStringAttribute(attributes["url"])
-        if "user" in attributes:  # pragma no branch
-            self._user = self._makeUnionClassAttributeFromTypeKey(
-                "type",
-                "User",
-                attributes["user"],
-                (github.NamedUser.NamedUser, "User"),
-                (github.Organization.Organization, "Organization"),
-            )
+        pass

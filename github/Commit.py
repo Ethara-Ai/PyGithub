@@ -103,46 +103,30 @@ class Commit(CompletableGithubObjectWithPaginatedProperty):
     """
 
     def _initAttributes(self) -> None:
-        super()._initAttributes()
-        self._author: Attribute[NamedUser] = NotSet
-        self._comments_url: Attribute[str] = NotSet
-        self._commit: Attribute[GitCommit] = NotSet
-        self._committer: Attribute[NamedUser] = NotSet
-        self._files: Attribute[list[File]] = NotSet
-        self._html_url: Attribute[str] = NotSet
-        self._node_id: Attribute[str] = NotSet
-        self._parents: Attribute[list[Commit]] = NotSet
-        self._repository: Attribute[Repository] = NotSet
-        self._sha: Attribute[str] = NotSet
-        self._stats: Attribute[CommitStats] = NotSet
-        self._text_matches: Attribute[dict[str, Any]] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"sha": self._sha.value})
 
     @property
     def _identity(self) -> str:
-        return self.sha
+        pass
 
     @property
     def author(self) -> NamedUser:
-        self._completeIfNotSet(self._author)
-        return self._author.value
+        pass
 
     @property
     def comments_url(self) -> str:
-        self._completeIfNotSet(self._comments_url)
-        return self._comments_url.value
+        pass
 
     @property
     def commit(self) -> GitCommit:
-        self._completeIfNotSet(self._commit)
-        return self._commit.value
+        pass
 
     @property
     def committer(self) -> NamedUser:
-        self._completeIfNotSet(self._committer)
-        return self._committer.value
+        pass
 
     @property
     def files(self) -> PaginatedList[File]:
@@ -157,51 +141,35 @@ class Commit(CompletableGithubObjectWithPaginatedProperty):
 
         At most 3000 files can be retrieved.
         """
-        return PaginatedList(
-            github.File.File,
-            self._requester,
-            self.url,
-            self._pagination_parameters,
-            list_item="files",
-            total_count_item="total_files",
-            firstData=self.raw_data if self.completed else None,
-            firstHeaders=self.raw_headers if self.completed else None,
-        )
+        pass
 
     @property
     def html_url(self) -> str:
-        self._completeIfNotSet(self._html_url)
-        return self._html_url.value
+        pass
 
     @property
     def node_id(self) -> str:
-        self._completeIfNotSet(self._node_id)
-        return self._node_id.value
+        pass
 
     @property
     def parents(self) -> list[Commit]:
-        self._completeIfNotSet(self._parents)
-        return self._parents.value
+        pass
 
     @property
     def repository(self) -> Repository:
-        self._completeIfNotSet(self._repository)
-        return self._repository.value
+        pass
 
     @property
     def sha(self) -> str:
-        self._completeIfNotSet(self._sha)
-        return self._sha.value
+        pass
 
     @property
     def stats(self) -> CommitStats:
-        self._completeIfNotSet(self._stats)
-        return self._stats.value
+        pass
 
     @property
     def text_matches(self) -> dict[str, Any]:
-        self._completeIfNotSet(self._text_matches)
-        return self._text_matches.value
+        pass
 
     def create_comment(
         self,
@@ -213,14 +181,7 @@ class Commit(CompletableGithubObjectWithPaginatedProperty):
         """
         :calls: `POST /repos/{owner}/{repo}/commits/{commit_sha}/comments <https://docs.github.com/en/rest/reference/repos#comments>`_
         """
-        assert isinstance(body, str), body
-        assert is_optional(line, int), line
-        assert is_optional(path, str), path
-        assert is_optional(position, int), position
-        post_parameters = NotSet.remove_unset_items({"body": body, "line": line, "path": path, "position": position})
-
-        headers, data = self._requester.requestJsonAndCheck("POST", f"{self.url}/comments", input=post_parameters)
-        return github.CommitComment.CommitComment(self._requester, headers, data, completed=True)
+        pass
 
     def create_status(
         self,
@@ -232,43 +193,19 @@ class Commit(CompletableGithubObjectWithPaginatedProperty):
         """
         :calls: `POST /repos/{owner}/{repo}/statuses/{sha} <https://docs.github.com/en/rest/reference/repos#statuses>`_
         """
-        assert isinstance(state, str), state
-        assert is_optional(target_url, str), target_url
-        assert is_optional(description, str), description
-        assert is_optional(context, str), context
-        post_parameters = NotSet.remove_unset_items(
-            {
-                "state": state,
-                "target_url": target_url,
-                "description": description,
-                "context": context,
-            }
-        )
-
-        headers, data = self._requester.requestJsonAndCheck(
-            "POST",
-            f"{self._parentUrl(self._parentUrl(self.url))}/statuses/{self.sha}",
-            input=post_parameters,
-        )
-        return github.CommitStatus.CommitStatus(self._requester, headers, data)
+        pass
 
     def get_branches_where_head(self) -> list[Branch]:
         """
         :calls: `GET /repos/{owner}/{repo}/commits/{commit_sha}/branches-where-head <https://docs.github.com/rest/commits/commits#list-branches-for-head-commit>`_
         """
-        headers, data = self._requester.requestJsonAndCheck("GET", f"{self.url}/branches-where-head")
-        return [github.Branch.Branch(self._requester, headers, item) for item in data]
+        pass
 
     def get_comments(self) -> PaginatedList[CommitComment]:
         """
         :calls: `GET /repos/{owner}/{repo}/commits/{commit_sha}/comments <https://docs.github.com/en/rest/reference/repos#comments>`_
         """
-        return PaginatedList(
-            github.CommitComment.CommitComment,
-            self._requester,
-            f"{self.url}/comments",
-            None,
-        )
+        pass
 
     def get_files(self, *, commit_files_per_page: int | None = None) -> PaginatedList[File]:
         """
@@ -282,44 +219,25 @@ class Commit(CompletableGithubObjectWithPaginatedProperty):
                Iterating over the files will fetch pages of this size. The default page size is 300, the maximum is 300.
                At most 3000 files can be retrieved.
         """
-        return PaginatedList(
-            github.File.File,
-            self._requester,
-            self.url,
-            self._pagination_parameters_with(page=1, per_page=commit_files_per_page),
-            headers=None,
-            list_item="files",
-        )
+        pass
 
     def get_statuses(self) -> PaginatedList[CommitStatus]:
         """
         :calls: `GET /repos/{owner}/{repo}/statuses/{sha} <https://docs.github.com/en/rest/reference/repos#statuses>`_
         """
-        return PaginatedList(
-            github.CommitStatus.CommitStatus,
-            self._requester,
-            f"{self._parentUrl(self._parentUrl(self.url))}/statuses/{self.sha}",
-            None,
-        )
+        pass
 
     def get_combined_status(self) -> CommitCombinedStatus:
         """
         :calls: `GET /repos/{owner}/{repo}/commits/{ref}/status <http://docs.github.com/en/rest/reference/repos#statuses>`_
         """
-        headers, data = self._requester.requestJsonAndCheck("GET", f"{self.url}/status")
-        return github.CommitCombinedStatus.CommitCombinedStatus(self._requester, headers, data)
+        pass
 
     def get_pulls(self) -> PaginatedList[PullRequest]:
         """
         :calls: `GET /repos/{owner}/{repo}/commits/{commit_sha}/pulls <https://docs.github.com/en/rest/reference/repos#list-pull-requests-associated-with-a-commit>`_
         """
-        return PaginatedList(
-            github.PullRequest.PullRequest,
-            self._requester,
-            f"{self.url}/pulls",
-            None,
-            headers={"Accept": "application/vnd.github.groot-preview+json"},
-        )
+        pass
 
     def get_check_runs(
         self,
@@ -330,68 +248,16 @@ class Commit(CompletableGithubObjectWithPaginatedProperty):
         """
         :calls: `GET /repos/{owner}/{repo}/commits/{ref}/check-runs <https://docs.github.com/en/rest/reference/checks#list-check-runs-for-a-git-reference>`_
         """
-        assert is_optional(check_name, str), check_name
-        assert is_optional(status, str), status
-        assert is_optional(filter, str), filter
-        url_parameters = NotSet.remove_unset_items({"check_name": check_name, "status": status, "filter": filter})
-
-        return PaginatedList(
-            github.CheckRun.CheckRun,
-            self._requester,
-            f"{self.url}/check-runs",
-            url_parameters,
-            headers={"Accept": "application/vnd.github.v3+json"},
-            list_item="check_runs",
-        )
+        pass
 
     def get_check_suites(self, app_id: Opt[int] = NotSet, check_name: Opt[str] = NotSet) -> PaginatedList[CheckSuite]:
         """
         :class: `GET /repos/{owner}/{repo}/commits/{ref}/check-suites <https://docs.github.com/en/rest/reference/checks#list-check-suites-for-a-git-reference>`_
         """
-        assert is_optional(app_id, int), app_id
-        assert is_optional(check_name, str), check_name
-        parameters = NotSet.remove_unset_items({"app_id": app_id, "check_name": check_name})
-
-        request_headers = {"Accept": "application/vnd.github.v3+json"}
-        return PaginatedList(
-            github.CheckSuite.CheckSuite,
-            self._requester,
-            f"{self.url}/check-suites",
-            parameters,
-            headers=request_headers,
-            list_item="check_suites",
-        )
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        super()._useAttributes(attributes)
-        if "author" in attributes:  # pragma no branch
-            self._author = self._makeClassAttribute(github.NamedUser.NamedUser, attributes["author"])
-        if "comments_url" in attributes:  # pragma no branch
-            self._comments_url = self._makeStringAttribute(attributes["comments_url"])
-        if "commit" in attributes:  # pragma no branch
-            self._commit = self._makeClassAttribute(github.GitCommit.GitCommit, attributes["commit"])
-        if "committer" in attributes:  # pragma no branch
-            self._committer = self._makeClassAttribute(github.NamedUser.NamedUser, attributes["committer"])
-        if "files" in attributes:  # pragma no branch
-            self._files = self._makeListOfClassesAttribute(github.File.File, attributes["files"])
-        if "html_url" in attributes:  # pragma no branch
-            self._html_url = self._makeStringAttribute(attributes["html_url"])
-        if "node_id" in attributes:  # pragma no branch
-            self._node_id = self._makeStringAttribute(attributes["node_id"])
-        if "parents" in attributes:  # pragma no branch
-            self._parents = self._makeListOfClassesAttribute(Commit, attributes["parents"])
-        if "repository" in attributes:  # pragma no branch
-            self._repository = self._makeClassAttribute(github.Repository.Repository, attributes["repository"])
-        if "sha" in attributes:  # pragma no branch
-            self._sha = self._makeStringAttribute(attributes["sha"])
-        elif "url" in attributes and attributes["url"]:
-            quoted_sha = attributes["url"].split("/")[-1]
-            sha = urllib.parse.unquote(quoted_sha)
-            self._sha = self._makeStringAttribute(sha)
-        if "stats" in attributes:  # pragma no branch
-            self._stats = self._makeClassAttribute(github.CommitStats.CommitStats, attributes["stats"])
-        if "text_matches" in attributes:  # pragma no branch
-            self._text_matches = self._makeDictAttribute(attributes["text_matches"])
+        pass
 
 
 class CommitSearchResult(Commit):
@@ -408,18 +274,14 @@ class CommitSearchResult(Commit):
     """
 
     def _initAttributes(self) -> None:
-        super()._initAttributes()
-        self._score: Attribute[float] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"sha": self._sha.value, "score": self._score.value})
 
     @property
     def score(self) -> float:
-        self._completeIfNotSet(self._score)
-        return self._score.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        super()._useAttributes(attributes)
-        if "score" in attributes:  # pragma no branch
-            self._score = self._makeFloatAttribute(attributes["score"])
+        pass

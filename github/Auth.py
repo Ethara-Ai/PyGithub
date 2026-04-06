@@ -85,17 +85,17 @@ class Auth(abc.ABC):
         """
         Add authorization to the headers.
         """
-        headers["Authorization"] = f"{self.token_type} {self.token}"
+        pass
 
     def mask_authentication(self, headers: dict) -> None:
         """
         Mask header, e.g. for logging.
         """
-        headers["Authorization"] = self._masked_token
+        pass
 
     @property
     def _masked_token(self) -> str:
-        return "(unknown auth removed)"
+        pass
 
 
 class HTTPBasicAuth(Auth, abc.ABC):
@@ -115,15 +115,15 @@ class HTTPBasicAuth(Auth, abc.ABC):
 
     @property
     def token_type(self) -> str:
-        return "Basic"
+        pass
 
     @property
     def token(self) -> str:
-        return base64.b64encode(f"{self.username}:{self.password}".encode()).decode("utf-8").replace("\n", "")
+        pass
 
     @property
     def _masked_token(self) -> str:
-        return "Basic (login and password removed)"
+        pass
 
 
 class Login(HTTPBasicAuth):
@@ -142,15 +142,15 @@ class Login(HTTPBasicAuth):
 
     @property
     def login(self) -> str:
-        return self._login
+        pass
 
     @property
     def username(self) -> str:
-        return self.login
+        pass
 
     @property
     def password(self) -> str:
-        return self._password
+        pass
 
 
 class Token(Auth):
@@ -165,15 +165,15 @@ class Token(Auth):
 
     @property
     def token_type(self) -> str:
-        return "token"
+        pass
 
     @property
     def token(self) -> str:
-        return self._token
+        pass
 
     @property
     def _masked_token(self) -> str:
-        return "token (oauth token removed)"
+        pass
 
 
 class JWT(Auth, ABC):
@@ -186,7 +186,7 @@ class JWT(Auth, ABC):
 
     @property
     def token_type(self) -> str:
-        return "Bearer"
+        pass
 
 
 class JwtSigner:
@@ -195,11 +195,7 @@ class JwtSigner:
         self._jwt_algorithm = jwt_algorithm
 
     def jwt_sign(self, payload: dict) -> str | bytes:
-        if callable(self._private_key_or_func):
-            private_key = self._private_key_or_func()
-        else:
-            private_key = self._private_key_or_func
-        return jwt.encode(payload, key=private_key, algorithm=self._jwt_algorithm)
+        pass
 
 
 class AppAuth(JWT):
@@ -212,7 +208,7 @@ class AppAuth(JWT):
 
     @staticmethod
     def create_jwt_sign(private_key_or_func: str | PrivateKeyGenerator, jwt_algorithm: str) -> DictSignFunction:
-        return JwtSigner(private_key_or_func, jwt_algorithm).jwt_sign
+        pass
 
     # v3: move * above private_key
     def __init__(
@@ -244,11 +240,11 @@ class AppAuth(JWT):
 
     @property
     def app_id(self) -> int | str:
-        return self._app_id
+        pass
 
     @property
     def token(self) -> str:
-        return self.create_jwt()
+        pass
 
     def get_installation_auth(
         self,
@@ -265,7 +261,7 @@ class AppAuth(JWT):
         :return:
 
         """
-        return AppInstallationAuth(self, installation_id, token_permissions, requester)
+        pass
 
     def create_jwt(self, expiration: int | None = None) -> str:
         """
@@ -274,22 +270,7 @@ class AppAuth(JWT):
 
         :return string: jwt
         """
-        if expiration is not None:
-            assert isinstance(expiration, int), expiration
-            assert Consts.MIN_JWT_EXPIRY <= expiration <= Consts.MAX_JWT_EXPIRY, expiration
-
-        now = int(time.time())
-        payload = {
-            "iat": now + self._jwt_issued_at,
-            "exp": now + (expiration if expiration is not None else self._jwt_expiry),
-            "iss": self._app_id,
-        }
-        assert self._sign_func is not None
-        encrypted = self._sign_func(payload)
-
-        if isinstance(encrypted, bytes):
-            return encrypted.decode("utf-8")
-        return encrypted
+        pass
 
 
 class AppAuthToken(JWT):
@@ -307,7 +288,7 @@ class AppAuthToken(JWT):
 
     @property
     def token(self) -> str:
-        return self._token
+        pass
 
 
 class AppInstallationAuth(Auth, WithRequester["AppInstallationAuth"]):
@@ -344,54 +325,38 @@ class AppInstallationAuth(Auth, WithRequester["AppInstallationAuth"]):
             self.withRequester(requester)
 
     def withRequester(self, requester: Requester) -> AppInstallationAuth:
-        assert isinstance(requester, Requester), requester
-        super().withRequester(requester.withAuth(self._app_auth))
-
-        # imported here to avoid circular import
-        from github.GithubIntegration import GithubIntegration
-
-        self.__integration = GithubIntegration(**self.requester.kwargs)
-
-        return self
+        pass
 
     @property
     def app_id(self) -> int | str:
-        return self._app_auth.app_id
+        pass
 
     @property
     def installation_id(self) -> int:
-        return self._installation_id
+        pass
 
     @property
     def token_permissions(self) -> dict[str, str] | None:
-        return self._token_permissions
+        pass
 
     @property
     def token_type(self) -> str:
-        return "token"
+        pass
 
     @property
     def token(self) -> str:
-        if self.__installation_authorization is None or self._is_expired:
-            self.__installation_authorization = self._get_installation_authorization()
-        return self.__installation_authorization.token
+        pass
 
     @property
     def _is_expired(self) -> bool:
-        assert self.__installation_authorization is not None
-        token_expires_at = self.__installation_authorization.expires_at - TOKEN_REFRESH_THRESHOLD_TIMEDELTA
-        return token_expires_at < datetime.now(timezone.utc)
+        pass
 
     def _get_installation_authorization(self) -> InstallationAuthorization:
-        assert self.__integration is not None, "Method withRequester(Requester) must be called first"
-        return self.__integration.get_access_token(
-            self._installation_id,
-            permissions=self._token_permissions,
-        )
+        pass
 
     @property
     def _masked_token(self) -> str:
-        return "token (oauth token removed)"
+        pass
 
 
 class AppUserAuth(Auth, WithRequester["AppUserAuth"]):
@@ -451,69 +416,37 @@ class AppUserAuth(Auth, WithRequester["AppUserAuth"]):
 
     @property
     def token_type(self) -> str:
-        return self._type
+        pass
 
     @property
     def token(self) -> str:
-        if self._is_expired:
-            self._refresh()
-        return self._token
+        pass
 
     def withRequester(self, requester: Requester) -> AppUserAuth:
-        assert isinstance(requester, Requester), requester
-        super().withRequester(requester.withAuth(None))
-
-        # imported here to avoid circular import
-        from github.ApplicationOAuth import ApplicationOAuth
-
-        self.__app = ApplicationOAuth(
-            # take requester given to super().withRequester, not given to this method
-            super().requester,
-            headers={},
-            attributes={
-                "client_id": self._client_id,
-                "client_secret": self._client_secret,
-            },
-        )
-
-        return self
+        pass
 
     @property
     def _is_expired(self) -> bool:
-        return self._expires_at is not None and self._expires_at < datetime.now(timezone.utc)
+        pass
 
     def _refresh(self) -> None:
-        if self._refresh_token is None:
-            raise RuntimeError("Cannot refresh expired token because no refresh token has been provided")
-        if self._refresh_expires_at is not None and self._refresh_expires_at < datetime.now(timezone.utc):
-            raise RuntimeError("Cannot refresh expired token because refresh token also expired")
-
-        # refresh token
-        token = self.__app.refresh_access_token(self._refresh_token)
-
-        # update this auth
-        self._token = token.token
-        self._type = token.type
-        self._scope = token.scope
-        self._expires_at = token.expires_at
-        self._refresh_token = token.refresh_token
-        self._refresh_expires_at = token.refresh_expires_at
+        pass
 
     @property
     def expires_at(self) -> datetime | None:
-        return self._expires_at
+        pass
 
     @property
     def refresh_token(self) -> str | None:
-        return self._refresh_token
+        pass
 
     @property
     def refresh_expires_at(self) -> datetime | None:
-        return self._refresh_expires_at
+        pass
 
     @property
     def _masked_token(self) -> str:
-        return "Bearer (jwt removed)"
+        pass
 
 
 class NetrcAuth(HTTPBasicAuth, WithRequester["NetrcAuth"]):
@@ -529,26 +462,15 @@ class NetrcAuth(HTTPBasicAuth, WithRequester["NetrcAuth"]):
 
     @property
     def username(self) -> str:
-        return self.login
+        pass
 
     @property
     def login(self) -> str:
-        assert self._login is not None, "Method withRequester(Requester) must be called first"
-        return self._login
+        pass
 
     @property
     def password(self) -> str:
-        assert self._password is not None, "Method withRequester(Requester) must be called first"
-        return self._password
+        pass
 
     def withRequester(self, requester: Requester) -> NetrcAuth:
-        assert isinstance(requester, Requester), requester
-        super().withRequester(requester)
-
-        auth = utils.get_netrc_auth(requester.base_url, raise_errors=True)
-        if auth is None:
-            raise RuntimeError(f"Could not get credentials from netrc for host {requester.hostname}")
-
-        self._login, self._password = auth
-
-        return self
+        pass

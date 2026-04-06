@@ -59,19 +59,15 @@ class StatsParticipation(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._all: Attribute[list[int]] = NotSet
-        self._owner: Attribute[list[int]] = NotSet
+        pass
 
     @property
     def all(self) -> list[int]:
-        return self._all.value
+        pass
 
     @property
     def owner(self) -> list[int]:
-        return self._owner.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "all" in attributes:  # pragma no branch
-            self._all = self._makeListOfIntsAttribute(attributes["all"])
-        if "owner" in attributes:  # pragma no branch
-            self._owner = self._makeListOfIntsAttribute(attributes["owner"])
+        pass

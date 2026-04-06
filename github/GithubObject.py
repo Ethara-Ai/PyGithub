@@ -88,12 +88,7 @@ def _datetime_from_http_date(value: str) -> datetime:
     Raises ValueError for invalid dates.
 
     """
-
-    dt = email.utils.parsedate_to_datetime(value)
-    if dt.tzinfo is None:
-        # RFC7231 states that UTC is assumed if no timezone info is present
-        return dt.replace(tzinfo=timezone.utc)
-    return dt
+    pass
 
 
 def _datetime_from_github_isoformat(value: str) -> datetime:
@@ -103,13 +98,7 @@ def _datetime_from_github_isoformat(value: str) -> datetime:
     Raises ValueError for invalid timestamps.
 
     """
-
-    # Github always returns YYYY-MM-DDTHH:MM:SSZ, so we can use the stdlib parser
-    # with some minor adjustments for Python < 3.11 which doesn't support "Z"
-    # https://docs.github.com/en/rest/overview/resources-in-the-rest-api#schema
-    if value.endswith("Z"):
-        value = value[:-1] + "+00:00"
-    return datetime.fromisoformat(value)
+    pass
 
 
 class _NotSetType(Attribute[Any]):
@@ -118,11 +107,11 @@ class _NotSetType(Attribute[Any]):
 
     @property
     def value(self) -> Any:
-        return None
+        pass
 
     @staticmethod
     def remove_unset_items(data: dict[str, Any]) -> dict[str, Any]:
-        return {key: value for key, value in data.items() if not isinstance(value, _NotSetType)}
+        pass
 
 
 NotSet = _NotSetType()
@@ -131,19 +120,19 @@ Opt = Union[T, _NotSetType]
 
 
 def is_defined(v: T | _NotSetType) -> TypeGuard[T]:
-    return not isinstance(v, _NotSetType)
+    pass
 
 
 def is_undefined(v: T | _NotSetType) -> TypeGuard[_NotSetType]:
-    return isinstance(v, _NotSetType)
+    pass
 
 
 def is_optional(v: Any, type: type | tuple[type, ...]) -> bool:
-    return isinstance(v, _NotSetType) or isinstance(v, type)
+    pass
 
 
 def is_optional_list(v: Any, type: type | tuple[type, ...]) -> bool:
-    return isinstance(v, _NotSetType) or isinstance(v, list) and all(isinstance(element, type) for element in v)
+    pass
 
 
 camel_to_snake_case_regexp = re.compile(r"(?<!^)(?=[A-Z])")
@@ -170,36 +159,11 @@ def as_rest_api_attributes(graphql_attributes: dict[str, Any] | None) -> dict[st
     GraphQL attribute 'id' is equivalent to REST API attribute 'node_id'.
 
     """
-    if graphql_attributes is None:
-        return None
-
-    attribute_translation = {
-        "id": "node_id",
-        "databaseId": "id",  # must be after 'id': 'node_id'!
-        "url": "html_url",
-    }
-
-    def translate(attr: str) -> str:
-        def un_capitalize(match: re.Match) -> str:
-            return match.group(1) + match.group(2).lower()
-
-        attr = attribute_translation.get(attr, attr)
-        attr = re.sub(r"([A-Z])([A-Z]+)", un_capitalize, attr)
-        attr = camel_to_snake_case_regexp.sub("_", attr)
-        attr = attr.lower()
-
-        return attr
-
-    return {
-        translate(k): as_rest_api_attributes(v)
-        if isinstance(v, dict)
-        else (as_rest_api_attributes_list(v) if isinstance(v, list) else v)
-        for k, v in graphql_attributes.items()
-    }
+    pass
 
 
 def as_rest_api_attributes_list(graphql_attributes: list[dict[str, Any] | None]) -> list[dict[str, Any] | None]:
-    return [as_rest_api_attributes(v) if isinstance(v, dict) else v for v in graphql_attributes]
+    pass
 
 
 class _ValuedAttribute(Attribute[T]):
@@ -208,7 +172,7 @@ class _ValuedAttribute(Attribute[T]):
 
     @property
     def value(self) -> T:
-        return self._value
+        pass
 
 
 class _BadAttribute(Attribute[T]):
@@ -237,15 +201,15 @@ class GithubObject(ABC):
 
     @classmethod
     def is_rest(cls) -> bool:
-        return not cls.is_graphql()
+        pass
 
     @classmethod
     def is_graphql(cls) -> bool:
-        return False
+        pass
 
     @classmethod
     def setCheckAfterInitFlag(cls, flag: bool) -> None:
-        cls.CHECK_AFTER_INIT_FLAG = flag
+        pass
 
     def __init__(
         self,
@@ -265,9 +229,7 @@ class GithubObject(ABC):
     def _storeAndUseAttributes(self, headers: dict[str, str | int], attributes: Any) -> None:
         # Make sure headers are assigned before calling _useAttributes
         # (Some derived classes will use headers in _useAttributes)
-        self._headers = headers
-        self._rawData = attributes
-        self._useAttributes(attributes)
+        pass
 
     @property
     def requester(self) -> Requester:
@@ -277,118 +239,81 @@ class GithubObject(ABC):
         For example, to make requests to API endpoints not yet supported by PyGitHub.
 
         """
-        return self._requester
+        pass
 
     @property
     def raw_data(self) -> dict[str, Any]:
         """
         :type: dict
         """
-        return self._rawData
+        pass
 
     @property
     def raw_headers(self) -> dict[str, str | int]:
         """
         :type: dict
         """
-        return self._headers
+        pass
 
     @staticmethod
     def _parentUrl(url: str) -> str:
-        return "/".join(url.split("/")[:-1])
+        pass
 
     @staticmethod
     def __makeSimpleAttribute(value: Any, type: type[T]) -> Attribute[T]:
-        if value is None or isinstance(value, type):
-            return _ValuedAttribute(value)  # type: ignore
-        else:
-            return _BadAttribute(value, type)  # type: ignore
+        pass
 
     @staticmethod
     def __makeSimpleListAttribute(value: list, type: type[T]) -> Attribute[T]:
-        if isinstance(value, list) and all(isinstance(element, type) for element in value):
-            return _ValuedAttribute(value)  # type: ignore
-        else:
-            return _BadAttribute(value, [type])  # type: ignore
+        pass
 
     @staticmethod
     def __makeTransformedAttribute(value: T, type: type[T], transform: Callable[[T], K]) -> Attribute[K]:
-        if value is None:
-            return _ValuedAttribute(None)  # type: ignore
-        elif isinstance(value, type):
-            try:
-                return _ValuedAttribute(transform(value))
-            except Exception as e:
-                return _BadAttribute(value, type, e)  # type: ignore
-        else:
-            return _BadAttribute(value, type)  # type: ignore
+        pass
 
     @staticmethod
     def _makeStringAttribute(value: int | str | None) -> Attribute[str]:
-        return GithubObject.__makeSimpleAttribute(value, str)
+        pass
 
     @staticmethod
     def _makeIntAttribute(value: int | str | None) -> Attribute[int]:
-        return GithubObject.__makeSimpleAttribute(value, int)
+        pass
 
     @staticmethod
     def _makeDecimalAttribute(value: Decimal | None) -> Attribute[Decimal]:
-        return GithubObject.__makeSimpleAttribute(value, Decimal)
+        pass
 
     @staticmethod
     def _makeFloatAttribute(value: float | None) -> Attribute[float]:
-        return GithubObject.__makeSimpleAttribute(value, float)
+        pass
 
     @staticmethod
     def _makeBoolAttribute(value: bool | None) -> Attribute[bool]:
-        return GithubObject.__makeSimpleAttribute(value, bool)
+        pass
 
     @staticmethod
     def _makeDictAttribute(value: dict[str, Any]) -> Attribute[dict[str, Any]]:
-        return GithubObject.__makeSimpleAttribute(value, dict)
+        pass
 
     @staticmethod
     def _makeTimestampAttribute(value: int) -> Attribute[datetime]:
-        return GithubObject.__makeTransformedAttribute(
-            value,
-            int,
-            lambda t: datetime.fromtimestamp(t, tz=timezone.utc),
-        )
+        pass
 
     @staticmethod
     def _makeDatetimeAttribute(value: str | None) -> Attribute[datetime]:
-        return GithubObject.__makeTransformedAttribute(value, str, _datetime_from_github_isoformat)  # type: ignore
+        pass
 
     @staticmethod
     def _makeHttpDatetimeAttribute(value: str | None) -> Attribute[datetime]:
-        return GithubObject.__makeTransformedAttribute(value, str, _datetime_from_http_date)  # type: ignore
+        pass
 
     def _makeClassAttribute(self, klass: type[T_gh], value: Any) -> Attribute[T_gh]:
-        return GithubObject.__makeTransformedAttribute(
-            value,
-            dict,
-            lambda value: klass(self._requester, self._headers, value),
-        )
+        pass
 
     def _makeUnionClassAttributeFromTypeName(
         self, type_name: str | None, fallback_type: str | None, value: Any, *class_and_names: tuple[type[T_gh], str]
     ) -> Attribute[T_gh]:
-        if value is None or type_name is None:
-            return _ValuedAttribute(None)  # type: ignore
-        fallback_class = None
-        for klass, name in class_and_names:
-            if type_name == name:
-                return self._makeClassAttribute(klass, value)
-            if fallback_type == name:
-                fallback_class = klass
-        if fallback_type is not None:
-            if fallback_class is None:
-                # this is misconfiguration in PyGithub code, not a user's fault
-                raise ValueError(
-                    f"Fallback type {fallback_type} is not among classes and names: {[name for klass, name in class_and_names]}"
-                )
-            return self._makeClassAttribute(fallback_class, value)
-        return _BadAttribute(value, type)  # type: ignore
+        pass
 
     def _makeUnionClassAttributeFromTypeKey(
         self,
@@ -397,11 +322,7 @@ class GithubObject(ABC):
         value: Any,
         *class_and_names: tuple[type[T_gh], str],
     ) -> Attribute[T_gh]:
-        if value is None or not isinstance(value, dict):
-            return _ValuedAttribute(None)  # type: ignore
-        return self._makeUnionClassAttributeFromTypeName(
-            value.get(type_key, default_type), default_type, value, *class_and_names
-        )
+        pass
 
     def _makeUnionClassAttributeFromTypeKeyAndValueKey(
         self,
@@ -411,35 +332,28 @@ class GithubObject(ABC):
         value: Any,
         *class_and_names: tuple[type[T_gh], str],
     ) -> Attribute[T_gh]:
-        if value is None or not isinstance(value, dict):
-            return _ValuedAttribute(None)  # type: ignore
-        return self._makeUnionClassAttributeFromTypeName(
-            value.get(type_key, default_type), default_type, value.get(value_key), *class_and_names
-        )
+        pass
 
     @staticmethod
     def _makeListOfStringsAttribute(value: list[list[str]] | list[str] | list[str | int]) -> Attribute:
-        return GithubObject.__makeSimpleListAttribute(value, str)
+        pass
 
     @staticmethod
     def _makeListOfIntsAttribute(value: list[int]) -> Attribute:
-        return GithubObject.__makeSimpleListAttribute(value, int)
+        pass
 
     @staticmethod
     def _makeListOfDictsAttribute(value: list[dict[str, str | list[dict[str, str | list[int]]]]]) -> Attribute:
-        return GithubObject.__makeSimpleListAttribute(value, dict)
+        pass
 
     @staticmethod
     def _makeListOfListOfStringsAttribute(
         value: list[list[str]],
     ) -> Attribute:
-        return GithubObject.__makeSimpleListAttribute(value, list)
+        pass
 
     def _makeListOfClassesAttribute(self, klass: type[T_gh], value: Any) -> Attribute[list[T_gh]]:
-        if isinstance(value, list) and all(isinstance(element, dict) for element in value):
-            return _ValuedAttribute([klass(self._requester, self._headers, element) for element in value])
-        else:
-            return _BadAttribute(value, [dict])
+        pass
 
     def _makeDictOfStringsToClassesAttribute(
         self,
@@ -449,54 +363,34 @@ class GithubObject(ABC):
             int | dict[str, Any],
         ],
     ) -> Attribute[dict[str, T_gh]]:
-        if isinstance(value, dict) and all(
-            isinstance(key, str) and isinstance(element, dict) for key, element in value.items()
-        ):
-            return _ValuedAttribute(
-                {key: klass(self._requester, self._headers, element) for key, element in value.items()}
-            )
-        else:
-            return _BadAttribute(value, {str: dict})
+        pass
 
     @property
     def etag(self) -> str | None:
         """
         :type: str
         """
-        return self._headers.get(Consts.RES_ETAG)  # type: ignore
+        pass
 
     @property
     def last_modified(self) -> str | None:
         """
         :type: str
         """
-        return self._headers.get(Consts.RES_LAST_MODIFIED)  # type: ignore
+        pass
 
     @property
     def last_modified_datetime(self) -> datetime | None:
         """
         :type: datetime
         """
-        return self._makeHttpDatetimeAttribute(self.last_modified).value  # type: ignore
+        pass
 
     def get__repr__(self, params: dict[str, Any]) -> str:
         """
         Converts the object to a nicely printable string.
         """
-
-        def format_params(params: dict[str, Any]) -> typing.Generator[str, None, None]:
-            items = list(params.items())
-            for k, v in sorted(items, key=itemgetter(0), reverse=True):
-                if isinstance(v, bytes):
-                    v = v.decode("utf-8")
-                if isinstance(v, str):
-                    v = f'"{v}"'
-                yield f"{k}={v}"
-
-        return "{class_name}({params})".format(
-            class_name=self.__class__.__name__,
-            params=", ".join(list(format_params(params))),
-        )
+        pass
 
     def _initAttributes(self) -> None:
         raise NotImplementedError("BUG: Not Implemented _initAttributes")
@@ -508,7 +402,7 @@ class GithubObject(ABC):
 class GraphQlObject:
     @classmethod
     def is_graphql(cls) -> bool:
-        return True
+        pass
 
 
 class NonCompletableGithubObject(GithubObject, ABC):
@@ -570,7 +464,7 @@ class CompletableGithubObject(GithubObject, ABC):
             self.complete()
 
     def _initAttributes(self) -> None:
-        self._url: Attribute[str] = NotSet
+        pass
 
     def __eq__(self, other: Any) -> bool:
         return (
@@ -588,52 +482,40 @@ class CompletableGithubObject(GithubObject, ABC):
 
     @property
     def completed(self) -> bool:
-        return self.__completed
+        pass
 
     @property
     def raw_data(self) -> dict[str, Any]:
         """
         :type: dict
         """
-        self._completeIfNeeded()
-        return super().raw_data
+        pass
 
     @property
     def raw_headers(self) -> dict[str, str | int]:
         """
         :type: dict
         """
-        self._completeIfNeeded()
-        return super().raw_headers
+        pass
 
     @property
     def url(self) -> str:
-        self._completeIfNotSet(self._url)
-        return self._url.value
+        pass
 
     def complete(self) -> Self:
-        self._completeIfNeeded()
-        return self
+        pass
 
     def _completeIfNotSet(self, value: Attribute) -> None:
-        if isinstance(value, _NotSetType):
-            self._completeIfNeeded()
+        pass
 
     def _completeIfNeeded(self) -> None:
-        if not self.__completed:
-            self._complete()
+        pass
 
     def _complete(self, parameters: dict[str, Any] | None = None) -> None:
-        if self._url.value is None:
-            raise IncompletableObject(400, message="Cannot complete object as it contains no URL")
-        headers, data = self._requester.requestJsonAndCheck(
-            "GET", self._url.value, parameters=parameters, headers=self.__completeHeaders
-        )
-        self._storeAndUseAttributes(headers, data)
-        self._set_complete()
+        pass
 
     def _set_complete(self) -> None:
-        self.__completed = True
+        pass
 
     def update(
         self, additional_headers: dict[str, Any] | None = None, parameters: dict[str, Any] | None = None
@@ -662,8 +544,7 @@ class CompletableGithubObject(GithubObject, ABC):
             return True
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "url" in attributes:  # pragma no branch
-            self._url = self._makeStringAttribute(attributes["url"])
+        pass
 
 
 class CompletableGithubObjectWithPaginatedProperty(CompletableGithubObject):
@@ -705,22 +586,14 @@ class CompletableGithubObjectWithPaginatedProperty(CompletableGithubObject):
 
     @property
     def _pagination_parameters(self) -> dict[str, Any]:
-        return self.__pagination_parameters
+        pass
 
     def _pagination_parameters_with(self, page: int, per_page: int | None) -> dict[str, Any]:
-        assert page > 0, page
-        assert per_page is None or isinstance(per_page, int) and per_page > 0, per_page
-        parameters = self._pagination_parameters.copy()
-        parameters["page"] = page
-        if per_page is not None:
-            parameters["per_page"] = per_page
-        return parameters
+        pass
 
     def _complete(self, parameters: dict[str, Any] | None = None) -> None:
         # inject pagination parameters into the complete request
-        parameters = {**parameters} if parameters else {}
-        parameters.update(**self.__pagination_parameters)
-        super()._complete(parameters=parameters)
+        pass
 
     def update(
         self, additional_headers: dict[str, Any] | None = None, parameters: dict[str, Any] | None = None
@@ -740,6 +613,6 @@ def method_returns(
     *, schema_property: str | None = None
 ) -> Callable[[Callable[Param, RetType]], Callable[Param, RetType]]:
     def openapi_method_decorator(fn: Callable[Param, RetType]) -> Callable[Param, RetType]:
-        return fn
+        pass
 
     return openapi_method_decorator

@@ -65,93 +65,68 @@ class Hook(CompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._active: Attribute[bool] = NotSet
-        self._config: Attribute[dict] = NotSet
-        self._created_at: Attribute[datetime] = NotSet
-        self._deliveries_url: Attribute[str] = NotSet
-        self._events: Attribute[list[str]] = NotSet
-        self._id: Attribute[int] = NotSet
-        self._last_response: Attribute[github.HookResponse.HookResponse] = NotSet
-        self._name: Attribute[str] = NotSet
-        self._ping_url: Attribute[str] = NotSet
-        self._test_url: Attribute[str] = NotSet
-        self._type: Attribute[str] = NotSet
-        self._updated_at: Attribute[datetime] = NotSet
-        self._url: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"id": self._id.value, "url": self._url.value})
 
     @property
     def active(self) -> bool:
-        self._completeIfNotSet(self._active)
-        return self._active.value
+        pass
 
     @property
     def config(self) -> dict:
-        self._completeIfNotSet(self._config)
-        return self._config.value
+        pass
 
     @property
     def created_at(self) -> datetime:
-        self._completeIfNotSet(self._created_at)
-        return self._created_at.value
+        pass
 
     @property
     def deliveries_url(self) -> str:
-        self._completeIfNotSet(self._deliveries_url)
-        return self._deliveries_url.value
+        pass
 
     @property
     def events(self) -> list[str]:
-        self._completeIfNotSet(self._events)
-        return self._events.value
+        pass
 
     @property
     def id(self) -> int:
-        self._completeIfNotSet(self._id)
-        return self._id.value
+        pass
 
     @property
     def last_response(self) -> github.HookResponse.HookResponse:
-        self._completeIfNotSet(self._last_response)
-        return self._last_response.value
+        pass
 
     @property
     def name(self) -> str:
-        self._completeIfNotSet(self._name)
-        return self._name.value
+        pass
 
     @property
     def ping_url(self) -> str:
-        self._completeIfNotSet(self._ping_url)
-        return self._ping_url.value
+        pass
 
     @property
     def test_url(self) -> str:
-        self._completeIfNotSet(self._test_url)
-        return self._test_url.value
+        pass
 
     @property
     def type(self) -> str:
-        self._completeIfNotSet(self._type)
-        return self._type.value
+        pass
 
     @property
     def updated_at(self) -> datetime:
-        self._completeIfNotSet(self._updated_at)
-        return self._updated_at.value
+        pass
 
     @property
     def url(self) -> str:
-        self._completeIfNotSet(self._url)
-        return self._url.value
+        pass
 
     def delete(self) -> None:
         """
         :calls: `DELETE /repos/{owner}/{repo}/hooks/{hook_id} <https://docs.github.com/en/rest/reference/repos#webhooks>`_
         """
-        headers, data = self._requester.requestJsonAndCheck("DELETE", self.url)
+        pass
 
     def edit(
         self,
@@ -165,69 +140,19 @@ class Hook(CompletableGithubObject):
         """
         :calls: `PATCH /repos/{owner}/{repo}/hooks/{hook_id} <https://docs.github.com/en/rest/reference/repos#webhooks>`_
         """
-        assert isinstance(name, str), name
-        assert isinstance(config, dict), config
-        assert is_optional_list(events, str), events
-        assert is_optional_list(add_events, str), add_events
-        assert is_optional_list(remove_events, str), remove_events
-        assert is_optional(active, bool), active
-        post_parameters = NotSet.remove_unset_items(
-            {
-                "name": name,
-                "config": config,
-                "events": events,
-                "add_events": add_events,
-                "remove_events": remove_events,
-                "active": active,
-            }
-        )
-
-        headers, data = self._requester.requestJsonAndCheck("PATCH", self.url, input=post_parameters)
-        self._useAttributes(data)
-        self._set_complete()
+        pass
 
     def test(self) -> None:
         """
         :calls: `POST /repos/{owner}/{repo}/hooks/{hook_id}/tests <https://docs.github.com/en/rest/reference/repos#webhooks>`_
         """
-        headers, data = self._requester.requestJsonAndCheck("POST", f"{self.url}/tests")
+        pass
 
     def ping(self) -> None:
         """
         :calls: `POST /repos/{owner}/{repo}/hooks/{hook_id}/pings <https://docs.github.com/en/rest/reference/repos#webhooks>`_
         """
-        headers, data = self._requester.requestJsonAndCheck("POST", f"{self.url}/pings")
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "active" in attributes:  # pragma no branch
-            self._active = self._makeBoolAttribute(attributes["active"])
-        if "config" in attributes:  # pragma no branch
-            self._config = self._makeDictAttribute(attributes["config"])
-        if "created_at" in attributes:  # pragma no branch
-            self._created_at = self._makeDatetimeAttribute(attributes["created_at"])
-        if "deliveries_url" in attributes:  # pragma no branch
-            self._deliveries_url = self._makeStringAttribute(attributes["deliveries_url"])
-        if "events" in attributes:  # pragma no branch
-            self._events = self._makeListOfStringsAttribute(attributes["events"])
-        if "id" in attributes:  # pragma no branch
-            self._id = self._makeIntAttribute(attributes["id"])
-        elif "url" in attributes and attributes["url"]:
-            id = attributes["url"].split("/")[-1]
-            if id.isnumeric():
-                self._id = self._makeIntAttribute(int(id))
-        if "last_response" in attributes:  # pragma no branch
-            self._last_response = self._makeClassAttribute(
-                github.HookResponse.HookResponse, attributes["last_response"]
-            )
-        if "name" in attributes:  # pragma no branch
-            self._name = self._makeStringAttribute(attributes["name"])
-        if "ping_url" in attributes:  # pragma no branch
-            self._ping_url = self._makeStringAttribute(attributes["ping_url"])
-        if "test_url" in attributes:  # pragma no branch
-            self._test_url = self._makeStringAttribute(attributes["test_url"])
-        if "type" in attributes:  # pragma no branch
-            self._type = self._makeStringAttribute(attributes["type"])
-        if "updated_at" in attributes:  # pragma no branch
-            self._updated_at = self._makeDatetimeAttribute(attributes["updated_at"])
-        if "url" in attributes:  # pragma no branch
-            self._url = self._makeStringAttribute(attributes["url"])
+        pass

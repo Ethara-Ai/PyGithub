@@ -60,72 +60,55 @@ class Authorization(github.GithubObject.CompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._app: Attribute[AuthorizationApplication] = NotSet
-        self._created_at: Attribute[datetime] = NotSet
-        self._id: Attribute[int] = NotSet
-        self._note: Attribute[str | None] = NotSet
-        self._note_url: Attribute[str | None] = NotSet
-        self._scopes: Attribute[str] = NotSet
-        self._token: Attribute[str] = NotSet
-        self._updated_at: Attribute[datetime] = NotSet
-        self._url: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"scopes": self._scopes.value})
 
     @property
     def app(self) -> AuthorizationApplication:
-        self._completeIfNotSet(self._app)
-        return self._app.value
+        pass
 
     @property
     def created_at(self) -> datetime:
         """
         :type: datetime.datetime
         """
-        self._completeIfNotSet(self._created_at)
-        return self._created_at.value
+        pass
 
     @property
     def id(self) -> int:
-        self._completeIfNotSet(self._id)
-        return self._id.value
+        pass
 
     @property
     def note(self) -> str | None:
-        self._completeIfNotSet(self._note)
-        return self._note.value
+        pass
 
     @property
     def note_url(self) -> str | None:
-        self._completeIfNotSet(self._note_url)
-        return self._note_url.value
+        pass
 
     @property
     def scopes(self) -> str:
-        self._completeIfNotSet(self._scopes)
-        return self._scopes.value
+        pass
 
     @property
     def token(self) -> str:
-        self._completeIfNotSet(self._token)
-        return self._token.value
+        pass
 
     @property
     def updated_at(self) -> datetime:
-        self._completeIfNotSet(self._updated_at)
-        return self._updated_at.value
+        pass
 
     @property
     def url(self) -> str:
-        self._completeIfNotSet(self._url)
-        return self._url.value
+        pass
 
     def delete(self) -> None:
         """
         :calls: `DELETE /authorizations/{id} <https://docs.github.com/en/developers/apps/authorizing-oauth-apps>`_
         """
-        headers, data = self._requester.requestJsonAndCheck("DELETE", self.url)
+        pass
 
     def edit(
         self,
@@ -144,48 +127,7 @@ class Authorization(github.GithubObject.CompletableGithubObject):
         :param note_url: string
         :rtype: None
         """
-        assert isinstance(scopes, _NotSetType) or all(isinstance(element, str) for element in scopes), scopes
-        assert isinstance(add_scopes, _NotSetType) or all(
-            isinstance(element, str) for element in add_scopes
-        ), add_scopes
-        assert isinstance(remove_scopes, _NotSetType) or all(
-            isinstance(element, str) for element in remove_scopes
-        ), remove_scopes
-        assert isinstance(note, (_NotSetType, str)), note
-        assert isinstance(note_url, (_NotSetType, str)), note_url
-
-        post_parameters = NotSet.remove_unset_items(
-            {
-                "scopes": scopes,
-                "add_scopes": add_scopes,
-                "remove_scopes": remove_scopes,
-                "note": note,
-                "note_url": note_url,
-            }
-        )
-
-        headers, data = self._requester.requestJsonAndCheck("PATCH", self.url, input=post_parameters)
-        self._useAttributes(data)
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "app" in attributes:  # pragma no branch
-            self._app = self._makeClassAttribute(
-                github.AuthorizationApplication.AuthorizationApplication,
-                attributes["app"],
-            )
-        if "created_at" in attributes:  # pragma no branch
-            self._created_at = self._makeDatetimeAttribute(attributes["created_at"])
-        if "id" in attributes:  # pragma no branch
-            self._id = self._makeIntAttribute(attributes["id"])
-        if "note" in attributes:  # pragma no branch
-            self._note = self._makeStringAttribute(attributes["note"])
-        if "note_url" in attributes:  # pragma no branch
-            self._note_url = self._makeStringAttribute(attributes["note_url"])
-        if "scopes" in attributes:  # pragma no branch
-            self._scopes = self._makeListOfStringsAttribute(attributes["scopes"])
-        if "token" in attributes:  # pragma no branch
-            self._token = self._makeStringAttribute(attributes["token"])
-        if "updated_at" in attributes:  # pragma no branch
-            self._updated_at = self._makeDatetimeAttribute(attributes["updated_at"])
-        if "url" in attributes:  # pragma no branch
-            self._url = self._makeStringAttribute(attributes["url"])
+        pass

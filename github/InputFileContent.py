@@ -54,9 +54,4 @@ class InputFileContent:
 
     @property
     def _identity(self) -> dict[str, str]:
-        identity: dict[str, Any] = {
-            "content": self.__content,
-        }
-        if is_defined(self.__newName):
-            identity["filename"] = self.__newName
-        return identity
+        pass

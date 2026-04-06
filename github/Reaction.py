@@ -71,34 +71,30 @@ class Reaction(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._content: Attribute[str] = NotSet
-        self._created_at: Attribute[datetime] = NotSet
-        self._id: Attribute[int] = NotSet
-        self._node_id: Attribute[str] = NotSet
-        self._user: Attribute[NamedUser] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"id": self._id.value, "user": self._user.value})
 
     @property
     def content(self) -> str:
-        return self._content.value
+        pass
 
     @property
     def created_at(self) -> datetime:
-        return self._created_at.value
+        pass
 
     @property
     def id(self) -> int:
-        return self._id.value
+        pass
 
     @property
     def node_id(self) -> str:
-        return self._node_id.value
+        pass
 
     @property
     def user(self) -> NamedUser:
-        return self._user.value
+        pass
 
     @deprecated(
         "Deprecated, use IssueComment.delete_reaction, PullRequestComment.delete_reaction, CommitComment.delete_reaction or Issue.delete_reaction"
@@ -108,20 +104,7 @@ class Reaction(NonCompletableGithubObject):
         :calls: `DELETE /reactions/{id} <https://docs.github.com/en/rest/reference/reactions#delete-a-reaction-legacy>`_
         :rtype: None
         """
-        self._requester.requestJsonAndCheck(
-            "DELETE",
-            f"{self._parentUrl('')}/reactions/{self.id}",
-            headers={"Accept": github.Consts.mediaTypeReactionsPreview},
-        )
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "content" in attributes:  # pragma no branch
-            self._content = self._makeStringAttribute(attributes["content"])
-        if "created_at" in attributes:  # pragma no branch
-            self._created_at = self._makeDatetimeAttribute(attributes["created_at"])
-        if "id" in attributes:  # pragma no branch
-            self._id = self._makeIntAttribute(attributes["id"])
-        if "node_id" in attributes:  # pragma no branch
-            self._node_id = self._makeStringAttribute(attributes["node_id"])
-        if "user" in attributes:  # pragma no branch
-            self._user = self._makeClassAttribute(github.NamedUser.NamedUser, attributes["user"])
+        pass

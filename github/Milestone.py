@@ -70,115 +70,84 @@ class Milestone(CompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._closed_at: Attribute[datetime] = NotSet
-        self._closed_issues: Attribute[int] = NotSet
-        self._created_at: Attribute[datetime] = NotSet
-        self._creator: Attribute[github.NamedUser.NamedUser] = NotSet
-        self._description: Attribute[str] = NotSet
-        self._due_on: Attribute[datetime] = NotSet
-        self._html_url: Attribute[str] = NotSet
-        self._id: Attribute[int] = NotSet
-        self._labels_url: Attribute[str] = NotSet
-        self._node_id: Attribute[str] = NotSet
-        self._number: Attribute[int] = NotSet
-        self._open_issues: Attribute[int] = NotSet
-        self._state: Attribute[str] = NotSet
-        self._title: Attribute[str] = NotSet
-        self._updated_at: Attribute[datetime] = NotSet
-        self._url: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"number": self._number.value, "title": self._title.value})
 
     @property
     def _identity(self) -> int:
-        return self._number.value
+        pass
 
     @property
     def closed_at(self) -> datetime:
-        self._completeIfNotSet(self._closed_at)
-        return self._closed_at.value
+        pass
 
     @property
     def closed_issues(self) -> int:
-        self._completeIfNotSet(self._closed_issues)
-        return self._closed_issues.value
+        pass
 
     @property
     def created_at(self) -> datetime:
-        self._completeIfNotSet(self._created_at)
-        return self._created_at.value
+        pass
 
     @property
     def creator(self) -> github.NamedUser.NamedUser:
-        self._completeIfNotSet(self._creator)
-        return self._creator.value
+        pass
 
     @property
     def description(self) -> str:
-        self._completeIfNotSet(self._description)
-        return self._description.value
+        pass
 
     @property
     def due_on(self) -> datetime | None:
-        self._completeIfNotSet(self._due_on)
-        return self._due_on.value
+        pass
 
     @property
     def html_url(self) -> str:
-        self._completeIfNotSet(self._html_url)
-        return self._html_url.value
+        pass
 
     @property
     def id(self) -> int:
-        self._completeIfNotSet(self._id)
-        return self._id.value
+        pass
 
     @property
     def labels_url(self) -> str:
-        self._completeIfNotSet(self._labels_url)
-        return self._labels_url.value
+        pass
 
     @property
     def node_id(self) -> str:
-        self._completeIfNotSet(self._node_id)
-        return self._node_id.value
+        pass
 
     @property
     def number(self) -> int:
-        self._completeIfNotSet(self._number)
-        return self._number.value
+        pass
 
     @property
     def open_issues(self) -> int:
-        self._completeIfNotSet(self._open_issues)
-        return self._open_issues.value
+        pass
 
     @property
     def state(self) -> str:
-        self._completeIfNotSet(self._state)
-        return self._state.value
+        pass
 
     @property
     def title(self) -> str:
-        self._completeIfNotSet(self._title)
-        return self._title.value
+        pass
 
     @property
     def updated_at(self) -> datetime:
-        self._completeIfNotSet(self._updated_at)
-        return self._updated_at.value
+        pass
 
     @property
     def url(self) -> str:
-        self._completeIfNotSet(self._url)
-        return self._url.value
+        pass
 
     def delete(self) -> None:
         """
         :calls: `DELETE /repos/{owner}/{repo}/milestones/{milestone_number} <https://docs.github.com/en/rest/reference/issues#milestones>`_
         """
-        headers, data = self._requester.requestJsonAndCheck("DELETE", self.url)
+        pass
 
     def edit(
         self, title: str, state: Opt[str] = NotSet, description: Opt[str] = NotSet, due_on: Opt[date] = NotSet
@@ -186,64 +155,13 @@ class Milestone(CompletableGithubObject):
         """
         :calls: `PATCH /repos/{owner}/{repo}/milestones/{milestone_number} <https://docs.github.com/en/rest/reference/issues#milestones>`_
         """
-        assert isinstance(title, str), title
-        assert state is NotSet or isinstance(state, str), state
-        assert description is NotSet or isinstance(description, str), description
-        assert due_on is NotSet or isinstance(due_on, date), due_on
-        post_parameters = NotSet.remove_unset_items(
-            {
-                "title": title,
-                "state": state,
-                "description": description,
-            }
-        )
-
-        if is_defined(due_on):
-            post_parameters["due_on"] = due_on.strftime("%Y-%m-%d")
-
-        headers, data = self._requester.requestJsonAndCheck("PATCH", self.url, input=post_parameters)
-        self._useAttributes(data)
+        pass
 
     def get_labels(self) -> PaginatedList[github.Label.Label]:
         """
         :calls: `GET /repos/{owner}/{repo}/milestones/{milestone_number}/labels <https://docs.github.com/en/rest/reference/issues#labels>`_
         """
-        return PaginatedList(github.Label.Label, self._requester, f"{self.url}/labels", None)
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "closed_at" in attributes:  # pragma no branch
-            self._closed_at = self._makeDatetimeAttribute(attributes["closed_at"])
-        if "closed_issues" in attributes:  # pragma no branch
-            self._closed_issues = self._makeIntAttribute(attributes["closed_issues"])
-        if "created_at" in attributes:  # pragma no branch
-            self._created_at = self._makeDatetimeAttribute(attributes["created_at"])
-        if "creator" in attributes:  # pragma no branch
-            self._creator = self._makeClassAttribute(github.NamedUser.NamedUser, attributes["creator"])
-        if "description" in attributes:  # pragma no branch
-            self._description = self._makeStringAttribute(attributes["description"])
-        if "due_on" in attributes:  # pragma no branch
-            self._due_on = self._makeDatetimeAttribute(attributes["due_on"])
-        if "html_url" in attributes:  # pragma no branch
-            self._html_url = self._makeStringAttribute(attributes["html_url"])
-        if "id" in attributes:  # pragma no branch
-            self._id = self._makeIntAttribute(attributes["id"])
-        if "labels_url" in attributes:  # pragma no branch
-            self._labels_url = self._makeStringAttribute(attributes["labels_url"])
-        if "node_id" in attributes:  # pragma no branch
-            self._node_id = self._makeStringAttribute(attributes["node_id"])
-        if "number" in attributes:  # pragma no branch
-            self._number = self._makeIntAttribute(attributes["number"])
-        elif "url" in attributes and attributes["url"]:
-            number = attributes["url"].split("/")[-1]
-            if number.isnumeric():
-                self._number = self._makeIntAttribute(int(number))
-        if "open_issues" in attributes:  # pragma no branch
-            self._open_issues = self._makeIntAttribute(attributes["open_issues"])
-        if "state" in attributes:  # pragma no branch
-            self._state = self._makeStringAttribute(attributes["state"])
-        if "title" in attributes:  # pragma no branch
-            self._title = self._makeStringAttribute(attributes["title"])
-        if "updated_at" in attributes:  # pragma no branch
-            self._updated_at = self._makeDatetimeAttribute(attributes["updated_at"])
-        if "url" in attributes:  # pragma no branch
-            self._url = self._makeStringAttribute(attributes["url"])
+        pass

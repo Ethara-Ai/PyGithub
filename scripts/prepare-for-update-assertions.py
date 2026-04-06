@@ -36,73 +36,47 @@ class SingleLineStatementTransformer(cst.CSTTransformer):
         self.in_function = False
 
     def visit_FunctionDef(self, node: cst.FunctionDef):
-        if node.name.value == self.function:
-            self.in_function = True
+        pass
 
     def leave_FunctionDef(self, original_node: cst.FunctionDef, updated_node: cst.FunctionDef):
-        self.in_function = False
-        return updated_node
+        pass
 
     def leave_Call(self, original_node: cst.Call, updated_node: cst.Call) -> cst.BaseExpression:
-        if self.in_function:
-            return updated_node.with_changes(
-                whitespace_after_func=SimpleWhitespace(""), whitespace_before_args=SimpleWhitespace("")
-            )
-        return updated_node
+        pass
 
     def leave_Arg(
         self, original_node: cst.Arg, updated_node: cst.Arg
     ) -> Union[cst.Arg, cst.FlattenSentinel[cst.Arg], cst.RemovalSentinel]:
-        if self.in_function:
-            return updated_node.with_changes(
-                whitespace_after_star=SimpleWhitespace(""), whitespace_after_arg=SimpleWhitespace("")
-            )
-        return updated_node
+        pass
 
     def leave_LeftParen(self, original_node: cst.LeftParen, updated_node: cst.LeftParen) -> cst.LeftParen:
-        if self.in_function:
-            return updated_node.with_changes(whitespace_after=SimpleWhitespace(""))
-        return updated_node
+        pass
 
     def leave_RightParen(self, original_node: cst.RightParen, updated_node: cst.RightParen) -> cst.RightParen:
-        if self.in_function:
-            return updated_node.with_changes(whitespace_before=SimpleWhitespace(""))
-        return updated_node
+        pass
 
     def leave_LeftCurlyBrace(
         self, original_node: cst.LeftCurlyBrace, updated_node: cst.LeftCurlyBrace
     ) -> cst.LeftCurlyBrace:
-        if self.in_function:
-            return updated_node.with_changes(whitespace_after=SimpleWhitespace(""))
-        return updated_node
+        pass
 
     def leave_RightCurlyBrace(
         self, original_node: cst.RightCurlyBrace, updated_node: cst.RightCurlyBrace
     ) -> cst.RightCurlyBrace:
-        if self.in_function:
-            return updated_node.with_changes(whitespace_before=SimpleWhitespace(""))
-        return updated_node
+        pass
 
     def leave_LeftSquareBracket(
         self, original_node: cst.LeftSquareBracket, updated_node: cst.LeftSquareBracket
     ) -> cst.LeftSquareBracket:
-        if self.in_function:
-            return updated_node.with_changes(whitespace_after=SimpleWhitespace(""))
-        return updated_node
+        pass
 
     def leave_RightSquareBracket(
         self, original_node: cst.RightSquareBracket, updated_node: cst.RightSquareBracket
     ) -> cst.RightSquareBracket:
-        if self.in_function:
-            return updated_node.with_changes(whitespace_before=SimpleWhitespace(""))
-        return updated_node
+        pass
 
     def leave_Comma(self, original_node: cst.Comma, updated_node: cst.Comma) -> Union[cst.Comma, cst.MaybeSentinel]:
-        if self.in_function:
-            return updated_node.with_changes(
-                whitespace_before=SimpleWhitespace(""), whitespace_after=SimpleWhitespace(" ")
-            )
-        return updated_node
+        pass
 
 
 def main(filename: str, function: str, dry_run: bool) -> bool:

@@ -65,43 +65,30 @@ class CheckRunOutput(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._annotations_count: Attribute[int] = NotSet
-        self._annotations_url: Attribute[str] = NotSet
-        self._summary: Attribute[str] = NotSet
-        self._text: Attribute[str] = NotSet
-        self._title: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"title": self._title.value})
 
     @property
     def annotations_count(self) -> int:
-        return self._annotations_count.value
+        pass
 
     @property
     def annotations_url(self) -> str:
-        return self._annotations_url.value
+        pass
 
     @property
     def summary(self) -> str:
-        return self._summary.value
+        pass
 
     @property
     def text(self) -> str:
-        return self._text.value
+        pass
 
     @property
     def title(self) -> str:
-        return self._title.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "annotations_count" in attributes:  # pragma no branch
-            self._annotations_count = self._makeIntAttribute(attributes["annotations_count"])
-        if "annotations_url" in attributes:  # pragma no branch
-            self._annotations_url = self._makeStringAttribute(attributes["annotations_url"])
-        if "summary" in attributes:  # pragma no branch
-            self._summary = self._makeStringAttribute(attributes["summary"])
-        if "text" in attributes:  # pragma no branch
-            self._text = self._makeStringAttribute(attributes["text"])
-        if "title" in attributes:  # pragma no branch
-            self._title = self._makeStringAttribute(attributes["title"])
+        pass

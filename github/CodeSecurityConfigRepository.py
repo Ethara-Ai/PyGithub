@@ -48,22 +48,18 @@ class CodeSecurityConfigRepository(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._repository: Attribute[Repository] = NotSet
-        self._status: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.repository.__repr__()
 
     @property
     def repository(self) -> Repository:
-        return self._repository.value
+        pass
 
     @property
     def status(self) -> str:
-        return self._status.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "repository" in attributes:  # pragma no branch
-            self._repository = self._makeClassAttribute(github.Repository.Repository, attributes["repository"])
-        if "status" in attributes:  # pragma no branch
-            self._status = self._makeStringAttribute(attributes["status"])
+        pass

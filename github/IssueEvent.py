@@ -80,216 +80,98 @@ class IssueEvent(CompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._actor: Attribute[NamedUser | Organization] = NotSet
-        self._assignee: Attribute[NamedUser | Organization] = NotSet
-        self._assigner: Attribute[NamedUser | Organization] = NotSet
-        self._author_association: Attribute[dict[str, Any]] = NotSet
-        self._commit_id: Attribute[str] = NotSet
-        self._commit_url: Attribute[str] = NotSet
-        self._created_at: Attribute[datetime] = NotSet
-        self._dismissed_review: Attribute[dict] = NotSet
-        self._event: Attribute[str] = NotSet
-        self._id: Attribute[int] = NotSet
-        self._issue: Attribute[Issue] = NotSet
-        self._label: Attribute[Label] = NotSet
-        self._lock_reason: Attribute[str] = NotSet
-        self._milestone: Attribute[Milestone] = NotSet
-        self._node_id: Attribute[str] = NotSet
-        self._performed_via_github_app: Attribute[GithubApp] = NotSet
-        self._project_card: Attribute[dict[str, Any]] = NotSet
-        self._rename: Attribute[dict] = NotSet
-        self._requested_reviewer: Attribute[NamedUser | Organization] = NotSet
-        self._requested_team: Attribute[Team] = NotSet
-        self._review_requester: Attribute[NamedUser | Organization] = NotSet
-        self._url: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"id": self._id.value})
 
     @property
     def actor(self) -> NamedUser | Organization:
-        self._completeIfNotSet(self._actor)
-        return self._actor.value
+        pass
 
     @property
     def assignee(self) -> NamedUser | Organization:
-        self._completeIfNotSet(self._assignee)
-        return self._assignee.value
+        pass
 
     @property
     def assigner(self) -> NamedUser | Organization:
-        self._completeIfNotSet(self._assigner)
-        return self._assigner.value
+        pass
 
     @property
     def author_association(self) -> dict[str, Any]:
-        self._completeIfNotSet(self._author_association)
-        return self._author_association.value
+        pass
 
     @property
     def commit_id(self) -> str:
-        self._completeIfNotSet(self._commit_id)
-        return self._commit_id.value
+        pass
 
     @property
     def commit_url(self) -> str:
-        self._completeIfNotSet(self._commit_url)
-        return self._commit_url.value
+        pass
 
     @property
     def created_at(self) -> datetime:
-        self._completeIfNotSet(self._created_at)
-        return self._created_at.value
+        pass
 
     @property
     def dismissed_review(self) -> dict:
-        self._completeIfNotSet(self._dismissed_review)
-        return self._dismissed_review.value
+        pass
 
     @property
     def event(self) -> str:
-        self._completeIfNotSet(self._event)
-        return self._event.value
+        pass
 
     @property
     def id(self) -> int:
-        self._completeIfNotSet(self._id)
-        return self._id.value
+        pass
 
     @property
     def issue(self) -> Issue:
-        self._completeIfNotSet(self._issue)
-        return self._issue.value
+        pass
 
     @property
     def label(self) -> Label:
-        self._completeIfNotSet(self._label)
-        return self._label.value
+        pass
 
     @property
     def lock_reason(self) -> str:
-        self._completeIfNotSet(self._lock_reason)
-        return self._lock_reason.value
+        pass
 
     @property
     def milestone(self) -> Milestone:
-        self._completeIfNotSet(self._milestone)
-        return self._milestone.value
+        pass
 
     @property
     def node_id(self) -> str:
-        self._completeIfNotSet(self._node_id)
-        return self._node_id.value
+        pass
 
     @property
     def performed_via_github_app(self) -> GithubApp:
-        self._completeIfNotSet(self._performed_via_github_app)
-        return self._performed_via_github_app.value
+        pass
 
     @property
     def project_card(self) -> dict[str, Any]:
-        self._completeIfNotSet(self._project_card)
-        return self._project_card.value
+        pass
 
     @property
     def rename(self) -> dict:
-        self._completeIfNotSet(self._rename)
-        return self._rename.value
+        pass
 
     @property
     def requested_reviewer(self) -> NamedUser | Organization:
-        self._completeIfNotSet(self._requested_reviewer)
-        return self._requested_reviewer.value
+        pass
 
     @property
     def requested_team(self) -> Team:
-        self._completeIfNotSet(self._requested_team)
-        return self._requested_team.value
+        pass
 
     @property
     def review_requester(self) -> NamedUser | Organization:
-        self._completeIfNotSet(self._review_requester)
-        return self._review_requester.value
+        pass
 
     @property
     def url(self) -> str:
-        self._completeIfNotSet(self._url)
-        return self._url.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "actor" in attributes:  # pragma no branch
-            self._actor = self._makeUnionClassAttributeFromTypeKey(
-                "type",
-                "User",
-                attributes["actor"],
-                (github.NamedUser.NamedUser, "User"),
-                (github.Organization.Organization, "Organization"),
-            )
-        if "assignee" in attributes:  # pragma no branch
-            self._assignee = self._makeUnionClassAttributeFromTypeKey(
-                "type",
-                "User",
-                attributes["assignee"],
-                (github.NamedUser.NamedUser, "User"),
-                (github.Organization.Organization, "Organization"),
-            )
-        if "assigner" in attributes:  # pragma no branch
-            self._assigner = self._makeUnionClassAttributeFromTypeKey(
-                "type",
-                "User",
-                attributes["assigner"],
-                (github.NamedUser.NamedUser, "User"),
-                (github.Organization.Organization, "Organization"),
-            )
-        if "author_association" in attributes:  # pragma no branch
-            self._author_association = self._makeDictAttribute(attributes["author_association"])
-        if "commit_id" in attributes:  # pragma no branch
-            self._commit_id = self._makeStringAttribute(attributes["commit_id"])
-        if "commit_url" in attributes:  # pragma no branch
-            self._commit_url = self._makeStringAttribute(attributes["commit_url"])
-        if "created_at" in attributes:  # pragma no branch
-            self._created_at = self._makeDatetimeAttribute(attributes["created_at"])
-        if "dismissed_review" in attributes:  # pragma no branch
-            self._dismissed_review = self._makeDictAttribute(attributes["dismissed_review"])
-        if "event" in attributes:  # pragma no branch
-            self._event = self._makeStringAttribute(attributes["event"])
-        if "id" in attributes:  # pragma no branch
-            self._id = self._makeIntAttribute(attributes["id"])
-        if "issue" in attributes:  # pragma no branch
-            self._issue = self._makeClassAttribute(github.Issue.Issue, attributes["issue"])
-        if "label" in attributes:  # pragma no branch
-            self._label = self._makeClassAttribute(github.Label.Label, attributes["label"])
-        if "lock_reason" in attributes:  # pragma no branch
-            self._lock_reason = self._makeStringAttribute(attributes["lock_reason"])
-        if "milestone" in attributes:  # pragma no branch
-            self._milestone = self._makeClassAttribute(github.Milestone.Milestone, attributes["milestone"])
-        if "node_id" in attributes:  # pragma no branch
-            self._node_id = self._makeStringAttribute(attributes["node_id"])
-        if "performed_via_github_app" in attributes:  # pragma no branch
-            self._performed_via_github_app = self._makeClassAttribute(
-                github.GithubApp.GithubApp, attributes["performed_via_github_app"]
-            )
-        if "project_card" in attributes:  # pragma no branch
-            self._project_card = self._makeDictAttribute(attributes["project_card"])
-        if "rename" in attributes:  # pragma no branch
-            self._rename = self._makeDictAttribute(attributes["rename"])
-        if "requested_reviewer" in attributes:  # pragma no branch
-            self._requested_reviewer = self._makeUnionClassAttributeFromTypeKey(
-                "type",
-                "User",
-                attributes["requested_reviewer"],
-                (github.NamedUser.NamedUser, "User"),
-                (github.Organization.Organization, "Organization"),
-            )
-        if "requested_team" in attributes:  # pragma no branch
-            self._requested_team = self._makeClassAttribute(github.Team.Team, attributes["requested_team"])
-        if "review_requester" in attributes:  # pragma no branch
-            self._review_requester = self._makeUnionClassAttributeFromTypeKey(
-                "type",
-                "User",
-                attributes["review_requester"],
-                (github.NamedUser.NamedUser, "User"),
-                (github.Organization.Organization, "Organization"),
-            )
-        if "url" in attributes:  # pragma no branch
-            self._url = self._makeStringAttribute(attributes["url"])
+        pass

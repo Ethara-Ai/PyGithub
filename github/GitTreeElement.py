@@ -54,50 +54,34 @@ class GitTreeElement(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._mode: Attribute[str] = NotSet
-        self._path: Attribute[str] = NotSet
-        self._sha: Attribute[str] = NotSet
-        self._size: Attribute[int] = NotSet
-        self._type: Attribute[str] = NotSet
-        self._url: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"sha": self._sha.value, "path": self._path.value})
 
     @property
     def mode(self) -> str:
-        return self._mode.value
+        pass
 
     @property
     def path(self) -> str:
-        return self._path.value
+        pass
 
     @property
     def sha(self) -> str:
-        return self._sha.value
+        pass
 
     @property
     def size(self) -> int:
-        return self._size.value
+        pass
 
     @property
     def type(self) -> str:
-        return self._type.value
+        pass
 
     @property
     def url(self) -> str:
-        return self._url.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "mode" in attributes:  # pragma no branch
-            self._mode = self._makeStringAttribute(attributes["mode"])
-        if "path" in attributes:  # pragma no branch
-            self._path = self._makeStringAttribute(attributes["path"])
-        if "sha" in attributes:  # pragma no branch
-            self._sha = self._makeStringAttribute(attributes["sha"])
-        if "size" in attributes:  # pragma no branch
-            self._size = self._makeIntAttribute(attributes["size"])
-        if "type" in attributes:  # pragma no branch
-            self._type = self._makeStringAttribute(attributes["type"])
-        if "url" in attributes:  # pragma no branch
-            self._url = self._makeStringAttribute(attributes["url"])
+        pass

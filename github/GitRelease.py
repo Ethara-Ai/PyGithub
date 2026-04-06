@@ -88,190 +88,134 @@ class GitRelease(CompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._assets: Attribute[list[github.GitReleaseAsset.GitReleaseAsset]] = NotSet
-        self._assets_url: Attribute[str] = NotSet
-        self._author: Attribute[github.NamedUser.NamedUser] = NotSet
-        self._body: Attribute[str] = NotSet
-        self._body_html: Attribute[str] = NotSet
-        self._body_text: Attribute[str] = NotSet
-        self._created_at: Attribute[datetime] = NotSet
-        self._discussion_url: Attribute[str] = NotSet
-        self._documentation_url: Attribute[str] = NotSet
-        self._draft: Attribute[bool] = NotSet
-        self._generate_release_notes: Attribute[bool] = NotSet
-        self._html_url: Attribute[str] = NotSet
-        self._id: Attribute[int] = NotSet
-        self._immutable: Attribute[bool] = NotSet
-        self._mentions_count: Attribute[int] = NotSet
-        self._message: Attribute[str] = NotSet
-        self._name: Attribute[str] = NotSet
-        self._node_id: Attribute[str] = NotSet
-        self._prerelease: Attribute[bool] = NotSet
-        self._published_at: Attribute[datetime] = NotSet
-        self._reactions: Attribute[dict[str, Any]] = NotSet
-        self._status: Attribute[str] = NotSet
-        self._tag_name: Attribute[str] = NotSet
-        self._tarball_url: Attribute[str] = NotSet
-        self._target_commitish: Attribute[str] = NotSet
-        self._updated_at: Attribute[datetime] = NotSet
-        self._upload_url: Attribute[str] = NotSet
-        self._url: Attribute[str] = NotSet
-        self._zipball_url: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"name": self._name.value})
 
     @property
     def assets(self) -> list[github.GitReleaseAsset.GitReleaseAsset]:
-        self._completeIfNotSet(self._assets)
-        return self._assets.value
+        pass
 
     @property
     def assets_url(self) -> str:
-        self._completeIfNotSet(self._assets_url)
-        return self._assets_url.value
+        pass
 
     @property
     def author(self) -> github.NamedUser.NamedUser:
-        self._completeIfNotSet(self._author)
-        return self._author.value
+        pass
 
     @property
     def body(self) -> str:
-        self._completeIfNotSet(self._body)
-        return self._body.value
+        pass
 
     @property
     def body_html(self) -> str:
-        self._completeIfNotSet(self._body_html)
-        return self._body_html.value
+        pass
 
     @property
     def body_text(self) -> str:
-        self._completeIfNotSet(self._body_text)
-        return self._body_text.value
+        pass
 
     @property
     def created_at(self) -> datetime:
-        self._completeIfNotSet(self._created_at)
-        return self._created_at.value
+        pass
 
     @property
     def discussion_url(self) -> str:
-        self._completeIfNotSet(self._discussion_url)
-        return self._discussion_url.value
+        pass
 
     @property
     def documentation_url(self) -> str:
-        self._completeIfNotSet(self._documentation_url)
-        return self._documentation_url.value
+        pass
 
     @property
     def draft(self) -> bool:
-        self._completeIfNotSet(self._draft)
-        return self._draft.value
+        pass
 
     @property
     def html_url(self) -> str:
-        self._completeIfNotSet(self._html_url)
-        return self._html_url.value
+        pass
 
     @property
     def id(self) -> int:
-        self._completeIfNotSet(self._id)
-        return self._id.value
+        pass
 
     @property
     def immutable(self) -> bool:
-        self._completeIfNotSet(self._immutable)
-        return self._immutable.value
+        pass
 
     @property
     def mentions_count(self) -> int:
-        self._completeIfNotSet(self._mentions_count)
-        return self._mentions_count.value
+        pass
 
     @property
     def message(self) -> str:
-        self._completeIfNotSet(self._message)
-        return self._message.value
+        pass
 
     @property
     def name(self) -> str:
-        self._completeIfNotSet(self._name)
-        return self._name.value
+        pass
 
     @property
     def node_id(self) -> str:
-        self._completeIfNotSet(self._node_id)
-        return self._node_id.value
+        pass
 
     @property
     def prerelease(self) -> bool:
-        self._completeIfNotSet(self._prerelease)
-        return self._prerelease.value
+        pass
 
     @property
     def published_at(self) -> datetime:
-        self._completeIfNotSet(self._published_at)
-        return self._published_at.value
+        pass
 
     @property
     def reactions(self) -> dict[str, Any]:
-        self._completeIfNotSet(self._reactions)
-        return self._reactions.value
+        pass
 
     @property
     def status(self) -> str:
-        self._completeIfNotSet(self._status)
-        return self._status.value
+        pass
 
     @property
     def tag_name(self) -> str:
-        self._completeIfNotSet(self._tag_name)
-        return self._tag_name.value
+        pass
 
     @property
     def tarball_url(self) -> str:
-        self._completeIfNotSet(self._tarball_url)
-        return self._tarball_url.value
+        pass
 
     @property
     def target_commitish(self) -> str:
-        self._completeIfNotSet(self._target_commitish)
-        return self._target_commitish.value
+        pass
 
     @property
     @deprecated("Use name instead")
     def title(self) -> str:
         # alias for name
-        return self.name
+        pass
 
     @property
     def updated_at(self) -> datetime:
-        self._completeIfNotSet(self._updated_at)
-        return self._updated_at.value
+        pass
 
     @property
     def upload_url(self) -> str:
-        self._completeIfNotSet(self._upload_url)
-        return self._upload_url.value
+        pass
 
     @property
     def url(self) -> str:
-        self._completeIfNotSet(self._url)
-        return self._url.value
+        pass
 
     @property
     def zipball_url(self) -> str:
-        self._completeIfNotSet(self._zipball_url)
-        return self._zipball_url.value
+        pass
 
     def delete_release(self) -> None:
         """
         :calls: `DELETE /repos/{owner}/{repo}/releases/{release_id} <https://docs.github.com/en/rest/releases/releases?apiVersion=2022-11-28#delete-a-release>`_
         """
-        headers, data = self._requester.requestJsonAndCheck("DELETE", self.url)
+        pass
 
     def update_release(
         self,
@@ -287,34 +231,7 @@ class GitRelease(CompletableGithubObject):
         """
         :calls: `PATCH /repos/{owner}/{repo}/releases/{release_id} <https://docs.github.com/en/rest/releases/releases?apiVersion=2022-11-28#update-a-release>`_
         """
-        assert isinstance(name, str), name
-        assert isinstance(message, str), message
-        assert isinstance(draft, bool), draft
-        assert isinstance(prerelease, bool), prerelease
-        assert is_optional(tag_name, str), "tag_name must be a str/unicode object"
-        assert is_optional(target_commitish, str), "target_commitish must be a str/unicode object"
-        assert make_latest in ["true", "false", "legacy", NotSet], make_latest
-        assert is_optional(discussion_category_name, str), discussion_category_name
-        # default tag_name with instance attribute if not given to the method
-        if tag_name is NotSet:
-            tag_name = self.tag_name
-        post_parameters = {
-            "tag_name": tag_name,
-            "name": name,
-            "body": message,
-            "draft": draft,
-            "prerelease": prerelease,
-        }
-        # Do not set target_commitish to self.target_commitish when omitted, just don't send it
-        # altogether in that case, in order to match the Github API behaviour. Only send it when set.
-        if target_commitish is not NotSet:
-            post_parameters["target_commitish"] = target_commitish
-        if make_latest is not NotSet:
-            post_parameters["make_latest"] = make_latest
-        if discussion_category_name is not NotSet:
-            post_parameters["discussion_category_name"] = discussion_category_name
-        headers, data = self._requester.requestJsonAndCheck("PATCH", self.url, input=post_parameters)
-        return github.GitRelease.GitRelease(self._requester, headers, data, completed=True)
+        pass
 
     def upload_asset(
         self, path: str, label: str = "", content_type: Opt[str] = NotSet, name: Opt[str] = NotSet
@@ -322,26 +239,7 @@ class GitRelease(CompletableGithubObject):
         """
         :calls: `POST /repos/{owner}/{repo}/releases/{release_id}/assets <https://docs.github.com/en/rest/releases/assets?apiVersion=2022-11-28#upload-a-release-assett>`__
         """
-        assert isinstance(path, str), path
-        assert isinstance(label, str), label
-        assert name is NotSet or isinstance(name, str), name
-
-        post_parameters: dict[str, Any] = {"label": label}
-        if name is NotSet:
-            post_parameters["name"] = basename(path)
-        else:
-            post_parameters["name"] = name
-        headers: dict[str, Any] = {}
-        if content_type is not NotSet:
-            headers["Content-Type"] = content_type
-        resp_headers, data = self._requester.requestBlobAndCheck(
-            "POST",
-            self.upload_url.split("{?")[0],
-            parameters=post_parameters,
-            headers=headers,
-            input=path,
-        )
-        return github.GitReleaseAsset.GitReleaseAsset(self._requester, resp_headers, data, completed=True)
+        pass
 
     def upload_asset_from_memory(
         self,
@@ -361,100 +259,13 @@ class GitRelease(CompletableGithubObject):
         :param file_size: int, size in bytes of ``file_like``
 
         """
-        assert isinstance(name, str), name
-        assert isinstance(file_size, int), file_size
-        assert isinstance(label, str), label
-
-        post_parameters = {"label": label, "name": name}
-        content_type = content_type if content_type is not NotSet else Consts.defaultMediaType
-        headers = {"Content-Type": content_type, "Content-Length": str(file_size)}
-
-        resp_headers, data = self._requester.requestMemoryBlobAndCheck(
-            "POST",
-            self.upload_url.split("{?")[0],
-            parameters=post_parameters,
-            headers=headers,
-            file_like=file_like,
-        )
-        return github.GitReleaseAsset.GitReleaseAsset(self._requester, resp_headers, data, completed=True)
+        pass
 
     def get_assets(self) -> PaginatedList[github.GitReleaseAsset.GitReleaseAsset]:
         """
         :calls: `GET /repos/{owner}/{repo}/releases/{release_id}/assets <https://docs.github.com/en/rest/releases/assets?apiVersion=2022-11-28#get-a-release-asset>`_
         """
-        return github.PaginatedList.PaginatedList(
-            github.GitReleaseAsset.GitReleaseAsset,
-            self._requester,
-            f"{self.url}/assets",
-            None,
-        )
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "assets" in attributes:
-            self._assets = self._makeListOfClassesAttribute(
-                github.GitReleaseAsset.GitReleaseAsset, attributes["assets"]
-            )
-        if "assets_url" in attributes:  # pragma no branch
-            self._assets_url = self._makeStringAttribute(attributes["assets_url"])
-        if "author" in attributes:
-            self._author = self._makeClassAttribute(github.NamedUser.NamedUser, attributes["author"])
-        if "body" in attributes:
-            self._body = self._makeStringAttribute(attributes["body"])
-        if "body_html" in attributes:  # pragma no branch
-            self._body_html = self._makeStringAttribute(attributes["body_html"])
-        if "body_text" in attributes:  # pragma no branch
-            self._body_text = self._makeStringAttribute(attributes["body_text"])
-        if "created_at" in attributes:
-            self._created_at = self._makeDatetimeAttribute(attributes["created_at"])
-        if "discussion_url" in attributes:  # pragma no branch
-            self._discussion_url = self._makeStringAttribute(attributes["discussion_url"])
-        if "documentation_url" in attributes:  # pragma no branch
-            self._documentation_url = self._makeStringAttribute(attributes["documentation_url"])
-        if "draft" in attributes:
-            self._draft = self._makeBoolAttribute(attributes["draft"])
-        if "generate_release_notes" in attributes:
-            self._generate_release_notes = self._makeBoolAttribute(attributes["generate_release_notes"])
-        if "html_url" in attributes:
-            self._html_url = self._makeStringAttribute(attributes["html_url"])
-        if "id" in attributes:
-            self._id = self._makeIntAttribute(attributes["id"])
-        elif "url" in attributes and attributes["url"]:
-            id = attributes["url"].split("/")[-1]
-            if id.isnumeric():
-                self._id = self._makeIntAttribute(int(id))
-        if "immutable" in attributes:  # pragma no branch
-            self._immutable = self._makeBoolAttribute(attributes["immutable"])
-        if "mentions_count" in attributes:  # pragma no branch
-            self._mentions_count = self._makeIntAttribute(attributes["mentions_count"])
-        if "message" in attributes:  # pragma no branch
-            self._message = self._makeStringAttribute(attributes["message"])
-        if "name" in attributes:
-            self._name = self._makeStringAttribute(attributes["name"])
-        if "node_id" in attributes:  # pragma no branch
-            self._node_id = self._makeStringAttribute(attributes["node_id"])
-        if "prerelease" in attributes:
-            self._prerelease = self._makeBoolAttribute(attributes["prerelease"])
-        if "published_at" in attributes:
-            self._published_at = self._makeDatetimeAttribute(attributes["published_at"])
-        if "reactions" in attributes:  # pragma no branch
-            self._reactions = self._makeDictAttribute(attributes["reactions"])
-        if "status" in attributes:  # pragma no branch
-            self._status = self._makeStringAttribute(attributes["status"])
-        if "tag_name" in attributes:
-            self._tag_name = self._makeStringAttribute(attributes["tag_name"])
-        elif "url" in attributes and attributes["url"] and isinstance(attributes["url"], str):
-            quoted_tag_name = attributes["url"].split("/")[-1]
-            tag_name = urllib.parse.unquote(quoted_tag_name)
-            self._tag_name = self._makeStringAttribute(tag_name)
-        if "tarball_url" in attributes:
-            self._tarball_url = self._makeStringAttribute(attributes["tarball_url"])
-        if "target_commitish" in attributes:
-            self._target_commitish = self._makeStringAttribute(attributes["target_commitish"])
-        if "updated_at" in attributes:  # pragma no branch
-            self._updated_at = self._makeDatetimeAttribute(attributes["updated_at"])
-        if "upload_url" in attributes:
-            self._upload_url = self._makeStringAttribute(attributes["upload_url"])
-        if "url" in attributes:
-            self._url = self._makeStringAttribute(attributes["url"])
-        if "zipball_url" in attributes:
-            self._zipball_url = self._makeStringAttribute(attributes["zipball_url"])
+        pass

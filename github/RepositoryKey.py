@@ -67,99 +67,56 @@ class RepositoryKey(CompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._added_by: Attribute[str] = NotSet
-        self._created_at: Attribute[datetime] = NotSet
-        self._enabled: Attribute[bool] = NotSet
-        self._id: Attribute[int] = NotSet
-        self._key: Attribute[str] = NotSet
-        self._last_used: Attribute[datetime] = NotSet
-        self._read_only: Attribute[bool] = NotSet
-        self._title: Attribute[str] = NotSet
-        self._url: Attribute[str] = NotSet
-        self._verified: Attribute[bool] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"id": self._id.value, "title": self._title.value})
 
     @property
     def added_by(self) -> str:
-        self._completeIfNotSet(self._added_by)
-        return self._added_by.value
+        pass
 
     @property
     def created_at(self) -> datetime:
-        self._completeIfNotSet(self._created_at)
-        return self._created_at.value
+        pass
 
     @property
     def enabled(self) -> bool:
-        self._completeIfNotSet(self._enabled)
-        return self._enabled.value
+        pass
 
     @property
     def id(self) -> int:
-        self._completeIfNotSet(self._id)
-        return self._id.value
+        pass
 
     @property
     def key(self) -> str:
-        self._completeIfNotSet(self._key)
-        return self._key.value
+        pass
 
     @property
     def last_used(self) -> datetime:
-        self._completeIfNotSet(self._last_used)
-        return self._last_used.value
+        pass
 
     @property
     def read_only(self) -> bool:
-        self._completeIfNotSet(self._read_only)
-        return self._read_only.value
+        pass
 
     @property
     def title(self) -> str:
-        self._completeIfNotSet(self._title)
-        return self._title.value
+        pass
 
     @property
     def url(self) -> str:
-        self._completeIfNotSet(self._url)
-        return self._url.value
+        pass
 
     @property
     def verified(self) -> bool:
-        self._completeIfNotSet(self._verified)
-        return self._verified.value
+        pass
 
     def delete(self) -> None:
         """
         :calls: `DELETE /repos/{owner}/{repo}/keys/{key_id} <https://docs.github.com/en/rest/reference/repos#deploy-keys>`_
         """
-        headers, data = self._requester.requestJsonAndCheck("DELETE", self.url)
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "added_by" in attributes:  # pragma no branch
-            self._added_by = self._makeStringAttribute(attributes["added_by"])
-        if "created_at" in attributes:  # pragma no branch
-            self._created_at = self._makeDatetimeAttribute(attributes["created_at"])
-        if "enabled" in attributes:  # pragma no branch
-            self._enabled = self._makeBoolAttribute(attributes["enabled"])
-        if "id" in attributes:  # pragma no branch
-            self._id = self._makeIntAttribute(attributes["id"])
-        elif "url" in attributes and attributes["url"]:
-            id = attributes["url"].split("/")[-1]
-            if id.isnumeric():
-                self._id = self._makeIntAttribute(int(id))
-        if "key" in attributes:  # pragma no branch
-            self._key = self._makeStringAttribute(attributes["key"])
-        if "last_used" in attributes:  # pragma no branch
-            assert attributes["last_used"] is None or isinstance(attributes["last_used"], str), attributes["last_used"]
-            self._last_used = self._makeDatetimeAttribute(attributes["last_used"])
-        if "read_only" in attributes:  # pragma no branch
-            self._read_only = self._makeBoolAttribute(attributes["read_only"])
-        if "title" in attributes:  # pragma no branch
-            self._title = self._makeStringAttribute(attributes["title"])
-        if "url" in attributes:  # pragma no branch
-            self._url = self._makeStringAttribute(attributes["url"])
-        if "verified" in attributes:  # pragma no branch
-            self._verified = self._makeBoolAttribute(attributes["verified"])
+        pass

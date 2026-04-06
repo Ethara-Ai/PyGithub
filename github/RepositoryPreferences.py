@@ -63,19 +63,15 @@ class RepositoryPreferences(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._preferences: Attribute[dict[str, list[dict[str, bool | int]]]] = NotSet
-        self._repository: Attribute[Repository] = NotSet
+        pass
 
     @property
     def preferences(self) -> dict[str, list[dict[str, bool | int]]]:
-        return self._preferences.value
+        pass
 
     @property
     def repository(self) -> Repository:
-        return self._repository.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "preferences" in attributes:  # pragma no branch
-            self._preferences = self._makeDictAttribute(attributes["preferences"])
-        if "repository" in attributes:  # pragma no branch
-            self._repository = self._makeClassAttribute(github.Repository.Repository, attributes["repository"])
+        pass

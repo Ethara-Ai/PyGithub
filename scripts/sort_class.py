@@ -42,169 +42,31 @@ class SortMethodsTransformer(cst.CSTTransformer):
 
     @property
     def current_class_name(self) -> str:
-        return ".".join(self.visit_class_name)
+        pass
 
     def visit_ClassDef(self, node: cst.ClassDef):
-        self.visit_class_name.append(node.name.value)
+        pass
 
     def leave_ClassDef(self, original_node: cst.ClassDef, updated_node: cst.ClassDef):
-        try:
-            if self.class_name is not None and self.current_class_name != self.class_name:
-                return updated_node
-            if not any(
-                base.value.value.endswith("GithubObject")
-                if isinstance(base.value, cst.Name)
-                else (
-                    base.value.value.value.endswith("GithubObject")
-                    if isinstance(base.value.value, cst.Name)
-                    else base.value.value.attr.value.endswith("GithubObject")
-                )
-                for base in updated_node.bases
-            ):
-                return updated_node
-
-            statements = list(updated_node.body.body)
-            if sum(1 for s in statements if isinstance(s, cst.FunctionDef)) == 0:
-                raise ValueError(f"There are no functions in class {self.current_class_name}")
-            first = next(idx for idx, s in enumerate(statements) if isinstance(s, cst.FunctionDef))
-            last = len(statements) - next(
-                idx for idx, s in enumerate(reversed(statements)) if isinstance(s, cst.FunctionDef)
-            )
-            if any(not isinstance(s, cst.FunctionDef) for s in statements[first:last]):
-                raise ValueError(f"There is no consecutive block of functions in class {self.current_class_name}")
-
-            # noinspection PyTypeChecker
-            function_defs: list[cst.FunctionDef] = statements[first:last]
-            prolog = statements[:first]
-
-            init = self.find_func(function_defs, "__init__")
-            init = [init] if init is not None else []
-
-            init_attrs = self.find_func(function_defs, "_initAttributes")
-            init_attrs = [init_attrs] if init_attrs is not None else []
-
-            dunders = list(
-                s
-                for s in function_defs
-                if s.name.value.startswith("__") and s.name.value.endswith("__") and s.name.value != "__init__"
-            )
-            properties = list(s for s in function_defs if self.contains_decorator(s.decorators, "property"))
-
-            use_attrs = self.find_func(function_defs, "_useAttributes")
-            use_attrs = [use_attrs] if use_attrs is not None else []
-
-            funcs = list(s for s in function_defs if s not in init + init_attrs + use_attrs + dunders + properties)
-            epilog = statements[last:]
-
-            sorted_dunders = self.sort_func_defs(dunders)
-            sorted_properties = self.sort_func_defs(properties)
-            maybe_sorted_funcs = self.sort_func_defs(funcs) if self.sort_funcs else funcs
-            sorted_functions = (
-                prolog
-                + init
-                + init_attrs
-                + sorted_dunders
-                + sorted_properties
-                + maybe_sorted_funcs
-                + use_attrs
-                + epilog
-            )
-            return updated_node.with_changes(body=updated_node.body.with_changes(body=sorted_functions))
-
-        finally:
-            self.visit_class_name.pop()
+        pass
 
     def find_func(self, funcs: Sequence[cst.FunctionDef], func_name: str) -> cst.FunctionDef | None:
-        funcs = list(s for s in funcs if s.name.value == func_name)
-        if len(funcs) == 0:
-            return None
-        if len(funcs) > 1:
-            raise ValueError(f"Multiple functions {func_name} exist in class {self.current_class_name}")
-        return funcs[0]
+        pass
 
     @staticmethod
     def contains_decorator(seq: Sequence[cst.Decorator], decorator_name: str):
-        return any(d.decorator.value == decorator_name for d in seq if isinstance(d.decorator, cst.Name))
+        pass
 
     @staticmethod
     def sort_func_defs(funcs: list[cst.FunctionDef]) -> list[cst.FunctionDef]:
-        return sorted(funcs, key=lambda d: d.name.value)
+        pass
 
     def leave_FunctionDef(self, original_node: cst.FunctionDef, updated_node: cst.FunctionDef):
-        if self.class_name is not None and self.current_class_name != self.class_name:
-            return updated_node
-        if updated_node.name.value == "_initAttributes":
-            attrs = list(
-                [
-                    idx
-                    for idx, stmt in enumerate(updated_node.body.body)
-                    if isinstance(stmt, cst.SimpleStatementLine) and isinstance(stmt.body[0], cst.AnnAssign)
-                ]
-            )
-            if attrs:
-                start_attr, end_attr = attrs[0], attrs[-1] + 1
-                stmts = updated_node.body.body
-                attrs = sorted(
-                    stmts[start_attr:end_attr],
-                    key=lambda stmt: stmt.body[0].target.attr.value
-                    if isinstance(stmt.body[0], cst.AnnAssign)
-                    else stmt.body[0].targets[0].target.attr.value,
-                )
-                updated_node = updated_node.with_changes(
-                    body=updated_node.body.with_changes(
-                        body=tuple(stmts[:start_attr]) + tuple(attrs) + tuple(stmts[end_attr:])
-                    )
-                )
-        if updated_node.name.value == "_useAttributes":
-            ifs = list([idx for idx, stmt in enumerate(updated_node.body.body) if isinstance(stmt, cst.If)])
-            if ifs:
-                start_if, end_if = ifs[0], ifs[-1] + 1
-                stmts = updated_node.body.body
-                ifs = sorted(
-                    stmts[start_if:end_if],
-                    key=lambda stmt: stmt.test.left.value
-                    if isinstance(stmt.test, cst.Comparison)
-                    else stmt.test.children[0].left.value,
-                )
-                updated_node = updated_node.with_changes(
-                    body=updated_node.body.with_changes(
-                        body=tuple(stmts[:start_if]) + tuple(ifs) + tuple(stmts[end_if:])
-                    )
-                )
-        return updated_node
+        pass
 
 
 def sort_class(class_name: str, filename: str, dry_run: bool, locks: dict[str, multiprocessing.Lock]):
-    print(f"Sorting {class_name} ({filename})")
-
-    file_lock = locks.get(filename) if not dry_run else None
-    stdout_lock = locks.get("stdout")
-
-    if file_lock:
-        file_lock.acquire()
-    try:
-        with open(filename) as r:
-            code = "".join(r.readlines())
-
-        tree = cst.parse_module(code)
-        transformer = SortMethodsTransformer(class_name)
-        tree_updated = tree.visit(transformer)
-
-        if dry_run:
-            diff = "".join(difflib.unified_diff(code.splitlines(1), tree_updated.code.splitlines(1)))
-            if diff:
-                stdout_lock.acquire()
-                print(f"Diff of {class_name}:")
-                print(diff)
-                print()
-                stdout_lock.release()
-        else:
-            if not tree_updated.deep_equals(tree):
-                with open(filename, "w") as w:
-                    w.write(tree_updated.code)
-    finally:
-        if file_lock:
-            file_lock.release()
+    pass
 
 
 class SortFileWorker:
@@ -213,8 +75,7 @@ class SortFileWorker:
         self.locks = locks
 
     def sort(self, class_name_and_file: tuple[str, str]):
-        class_name, filename = class_name_and_file
-        sort_class(class_name, filename, self.dry_run, self.locks)
+        pass
 
 
 def main(index_filename: str, class_names: list[str], dry_run: bool):

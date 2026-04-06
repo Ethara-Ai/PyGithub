@@ -56,80 +56,46 @@ class DiscussionCommentBase(CompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._author: Attribute[github.NamedUser.NamedUser | None] = NotSet
-        self._body: Attribute[str] = NotSet
-        self._body_html: Attribute[str] = NotSet
-        self._created_at: Attribute[datetime] = NotSet
-        self._html_url: Attribute[str] = NotSet
-        self._last_edited_at: Attribute[datetime] = NotSet
-        self._node_id: Attribute[str] = NotSet
-        self._updated_at: Attribute[datetime] = NotSet
-        self._url: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"node_id": self._node_id.value})
 
     @property
     def author(self) -> github.NamedUser.NamedUser | None:
-        self._completeIfNotSet(self._author)
-        return self._author.value
+        pass
 
     @property
     def body(self) -> str:
-        self._completeIfNotSet(self._body)
-        return self._body.value
+        pass
 
     @property
     def body_html(self) -> str:
-        self._completeIfNotSet(self._body_html)
-        return self._body_html.value
+        pass
 
     @property
     def created_at(self) -> datetime:
-        self._completeIfNotSet(self._created_at)
-        return self._created_at.value
+        pass
 
     @property
     def html_url(self) -> str:
-        self._completeIfNotSet(self._html_url)
-        return self._html_url.value
+        pass
 
     @property
     def last_edited_at(self) -> datetime:
-        self._completeIfNotSet(self._last_edited_at)
-        return self._last_edited_at.value
+        pass
 
     @property
     def node_id(self) -> str:
-        self._completeIfNotSet(self._node_id)
-        return self._node_id.value
+        pass
 
     @property
     def updated_at(self) -> datetime:
-        self._completeIfNotSet(self._updated_at)
-        return self._updated_at.value
+        pass
 
     @property
     def url(self) -> str:
-        self._completeIfNotSet(self._url)
-        return self._url.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "author" in attributes:  # pragma no branch
-            self._author = self._makeClassAttribute(github.NamedUser.NamedUser, attributes["author"])
-        if "body" in attributes:  # pragma no branch
-            self._body = self._makeStringAttribute(attributes["body"])
-        if "body_html" in attributes:  # pragma no branch
-            self._body_html = self._makeStringAttribute(attributes["body_html"])
-        if "created_at" in attributes:  # pragma no branch
-            self._created_at = self._makeDatetimeAttribute(attributes["created_at"])
-        if "html_url" in attributes:  # pragma no branch
-            self._html_url = self._makeStringAttribute(attributes["html_url"])
-        if "last_edited_at" in attributes:  # pragma no branch
-            self._last_edited_at = self._makeDatetimeAttribute(attributes["last_edited_at"])
-        if "node_id" in attributes:  # pragma no branch
-            self._node_id = self._makeStringAttribute(attributes["node_id"])
-        if "updated_at" in attributes:  # pragma no branch
-            self._updated_at = self._makeDatetimeAttribute(attributes["updated_at"])
-        if "url" in attributes:  # pragma no branch
-            self._url = self._makeStringAttribute(attributes["url"])
+        pass

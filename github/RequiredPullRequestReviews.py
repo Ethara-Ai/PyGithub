@@ -75,32 +75,25 @@ class BypassPullRequestAllowances(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._apps: Attribute[list[GithubApp]] = NotSet
-        self._teams: Attribute[list[Team]] = NotSet
-        self._users: Attribute[list[NamedUser]] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"apps": self._apps.value, "teams": self._teams.value, "users": self._users.value})
 
     @property
     def apps(self) -> list[GithubApp]:
-        return self._apps.value
+        pass
 
     @property
     def teams(self) -> list[Team]:
-        return self._teams.value
+        pass
 
     @property
     def users(self) -> list[NamedUser]:
-        return self._users.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "apps" in attributes:  # pragma no branch
-            self._apps = self._makeListOfClassesAttribute(github.GithubApp.GithubApp, attributes["apps"])
-        if "teams" in attributes:  # pragma no branch
-            self._teams = self._makeListOfClassesAttribute(github.Team.Team, attributes["teams"])
-        if "users" in attributes:  # pragma no branch
-            self._users = self._makeListOfClassesAttribute(github.NamedUser.NamedUser, attributes["users"])
+        pass
 
 
 class DismissalRestrictions(NonCompletableGithubObject):
@@ -118,53 +111,37 @@ class DismissalRestrictions(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._apps: Attribute[list[GithubApp]] = NotSet
-        self._teams: Attribute[list[Team]] = NotSet
-        self._teams_url: Attribute[str] = NotSet
-        self._url: Attribute[str] = NotSet
-        self._users: Attribute[list[NamedUser]] = NotSet
-        self._users_url: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"apps": self._apps.value, "teams": self._teams.value, "users": self._users.value})
 
     @property
     def apps(self) -> list[GithubApp]:
-        return self._apps.value
+        pass
 
     @property
     def teams(self) -> list[Team]:
-        return self._teams.value
+        pass
 
     @property
     def teams_url(self) -> str:
-        return self._teams_url.value
+        pass
 
     @property
     def url(self) -> str:
-        return self._url.value
+        pass
 
     @property
     def users(self) -> list[NamedUser]:
-        return self._users.value
+        pass
 
     @property
     def users_url(self) -> str:
-        return self._users_url.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "apps" in attributes:  # pragma no branch
-            self._apps = self._makeListOfClassesAttribute(github.GithubApp.GithubApp, attributes["apps"])
-        if "teams" in attributes:  # pragma no branch
-            self._teams = self._makeListOfClassesAttribute(github.Team.Team, attributes["teams"])
-        if "teams_url" in attributes:  # pragma no branch
-            self._teams_url = self._makeStringAttribute(attributes["teams_url"])
-        if "url" in attributes:  # pragma no branch
-            self._url = self._makeStringAttribute(attributes["url"])
-        if "users" in attributes:  # pragma no branch
-            self._users = self._makeListOfClassesAttribute(github.NamedUser.NamedUser, attributes["users"])
-        if "users_url" in attributes:  # pragma no branch
-            self._users_url = self._makeStringAttribute(attributes["users_url"])
+        pass
 
 
 class RequiredPullRequestReviews(CompletableGithubObject):
@@ -182,13 +159,7 @@ class RequiredPullRequestReviews(CompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._bypass_pull_request_allowances: Attribute[BypassPullRequestAllowances] = NotSet
-        self._dismiss_stale_reviews: Attribute[bool] = NotSet
-        self._dismissal_restrictions: Attribute[DismissalRestrictions] = NotSet
-        self._require_code_owner_reviews: Attribute[bool] = NotSet
-        self._require_last_push_approval: Attribute[bool] = NotSet
-        self._required_approving_review_count: Attribute[int] = NotSet
-        self._url: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__(
@@ -202,67 +173,41 @@ class RequiredPullRequestReviews(CompletableGithubObject):
 
     @property
     def bypass_pull_request_allowances(self) -> BypassPullRequestAllowances:
-        self._completeIfNotSet(self._bypass_pull_request_allowances)
-        return self._bypass_pull_request_allowances.value
+        pass
 
     @property
     def dismiss_stale_reviews(self) -> bool:
-        self._completeIfNotSet(self._dismiss_stale_reviews)
-        return self._dismiss_stale_reviews.value
+        pass
 
     @property
     def dismissal_restrictions(self) -> DismissalRestrictions:
-        self._completeIfNotSet(self._dismissal_restrictions)
-        return self._dismissal_restrictions.value
+        pass
 
     @property
     @deprecated("Use dismissal_restrictions.teams")
     def dismissal_teams(self) -> list[Team]:
-        return self.dismissal_restrictions.teams if self.dismissal_restrictions is not None else None
+        pass
 
     @property
     @deprecated("Use dismissal_restrictions.users")
     def dismissal_users(self) -> list[NamedUser]:
-        return self.dismissal_restrictions.users if self.dismissal_restrictions is not None else None
+        pass
 
     @property
     def require_code_owner_reviews(self) -> bool:
-        self._completeIfNotSet(self._require_code_owner_reviews)
-        return self._require_code_owner_reviews.value
+        pass
 
     @property
     def require_last_push_approval(self) -> bool:
-        self._completeIfNotSet(self._require_last_push_approval)
-        return self._require_last_push_approval.value
+        pass
 
     @property
     def required_approving_review_count(self) -> int:
-        self._completeIfNotSet(self._required_approving_review_count)
-        return self._required_approving_review_count.value
+        pass
 
     @property
     def url(self) -> str:
-        self._completeIfNotSet(self._url)
-        return self._url.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "bypass_pull_request_allowances" in attributes:  # pragma no branch
-            self._bypass_pull_request_allowances = self._makeClassAttribute(
-                BypassPullRequestAllowances, attributes["bypass_pull_request_allowances"]
-            )
-        if "dismiss_stale_reviews" in attributes:  # pragma no branch
-            self._dismiss_stale_reviews = self._makeBoolAttribute(attributes["dismiss_stale_reviews"])
-        if "dismissal_restrictions" in attributes:  # pragma no branch
-            self._dismissal_restrictions = self._makeClassAttribute(
-                DismissalRestrictions, attributes["dismissal_restrictions"]
-            )
-        if "require_code_owner_reviews" in attributes:  # pragma no branch
-            self._require_code_owner_reviews = self._makeBoolAttribute(attributes["require_code_owner_reviews"])
-        if "require_last_push_approval" in attributes:  # pragma no branch
-            self._require_last_push_approval = self._makeBoolAttribute(attributes["require_last_push_approval"])
-        if "required_approving_review_count" in attributes:  # pragma no branch
-            self._required_approving_review_count = self._makeIntAttribute(
-                attributes["required_approving_review_count"]
-            )
-        if "url" in attributes:  # pragma no branch
-            self._url = self._makeStringAttribute(attributes["url"])
+        pass

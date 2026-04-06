@@ -109,175 +109,122 @@ class Team(CompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._created_at: Attribute[datetime] = NotSet
-        self._description: Attribute[str] = NotSet
-        self._enterprise_id: Attribute[int] = NotSet
-        self._group_id: Attribute[int] = NotSet
-        self._group_name: Attribute[str] = NotSet
-        self._html_url: Attribute[str] = NotSet
-        self._id: Attribute[int] = NotSet
-        self._ldap_dn: Attribute[str] = NotSet
-        self._members_count: Attribute[int] = NotSet
-        self._members_url: Attribute[str] = NotSet
-        self._name: Attribute[str] = NotSet
-        self._node_id: Attribute[str] = NotSet
-        self._notification_setting: Attribute[str] = NotSet
-        self._organization: Attribute[Organization] = NotSet
-        self._organization_id: Attribute[int] = NotSet
-        self._organization_selection_type: Attribute[str] = NotSet
-        self._parent: Attribute[github.Team.Team] = NotSet
-        self._permission: Attribute[str] = NotSet
-        self._permissions: Attribute[Permissions] = NotSet
-        self._privacy: Attribute[str] = NotSet
-        self._repos_count: Attribute[int] = NotSet
-        self._repositories_url: Attribute[str] = NotSet
-        self._slug: Attribute[str] = NotSet
-        self._sync_to_organizations: Attribute[str] = NotSet
-        self._type: Attribute[str] = NotSet
-        self._updated_at: Attribute[datetime] = NotSet
-        self._url: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"id": self._id.value, "name": self._name.value})
 
     @property
     def _identity(self) -> int:
-        return self.id
+        pass
 
     @property
     def created_at(self) -> datetime:
-        self._completeIfNotSet(self._created_at)
-        return self._created_at.value
+        pass
 
     @property
     def description(self) -> str:
-        self._completeIfNotSet(self._description)
-        return self._description.value
+        pass
 
     @property
     def enterprise_id(self) -> int:
-        self._completeIfNotSet(self._enterprise_id)
-        return self._enterprise_id.value
+        pass
 
     @property
     def group_id(self) -> int:
-        self._completeIfNotSet(self._group_id)
-        return self._group_id.value
+        pass
 
     @property
     def group_name(self) -> str:
-        self._completeIfNotSet(self._group_name)
-        return self._group_name.value
+        pass
 
     @property
     def html_url(self) -> str:
-        self._completeIfNotSet(self._html_url)
-        return self._html_url.value
+        pass
 
     @property
     def id(self) -> int:
-        self._completeIfNotSet(self._id)
-        return self._id.value
+        pass
 
     @property
     def ldap_dn(self) -> str:
-        self._completeIfNotSet(self._ldap_dn)
-        return self._ldap_dn.value
+        pass
 
     @property
     def members_count(self) -> int:
-        self._completeIfNotSet(self._members_count)
-        return self._members_count.value
+        pass
 
     @property
     def members_url(self) -> str:
-        self._completeIfNotSet(self._members_url)
-        return self._members_url.value
+        pass
 
     @property
     def name(self) -> str:
-        self._completeIfNotSet(self._name)
-        return self._name.value
+        pass
 
     @property
     def node_id(self) -> str:
-        self._completeIfNotSet(self._node_id)
-        return self._node_id.value
+        pass
 
     @property
     def notification_setting(self) -> str:
-        self._completeIfNotSet(self._notification_setting)
-        return self._notification_setting.value
+        pass
 
     @property
     def organization(self) -> Organization:
-        self._completeIfNotSet(self._organization)
-        return self._organization.value
+        pass
 
     @property
     def organization_id(self) -> int:
-        self._completeIfNotSet(self._organization_id)
-        return self._organization_id.value
+        pass
 
     @property
     def organization_selection_type(self) -> str:
-        self._completeIfNotSet(self._organization_selection_type)
-        return self._organization_selection_type.value
+        pass
 
     @property
     def parent(self) -> Team:
-        self._completeIfNotSet(self._parent)
-        return self._parent.value
+        pass
 
     @property
     def permission(self) -> str:
-        self._completeIfNotSet(self._permission)
-        return self._permission.value
+        pass
 
     @property
     def permissions(self) -> Permissions:
-        self._completeIfNotSet(self._permissions)
-        return self._permissions.value
+        pass
 
     @property
     def privacy(self) -> str:
-        self._completeIfNotSet(self._privacy)
-        return self._privacy.value
+        pass
 
     @property
     def repos_count(self) -> int:
-        self._completeIfNotSet(self._repos_count)
-        return self._repos_count.value
+        pass
 
     @property
     def repositories_url(self) -> str:
-        self._completeIfNotSet(self._repositories_url)
-        return self._repositories_url.value
+        pass
 
     @property
     def slug(self) -> str:
-        self._completeIfNotSet(self._slug)
-        return self._slug.value
+        pass
 
     @property
     def sync_to_organizations(self) -> str:
-        self._completeIfNotSet(self._sync_to_organizations)
-        return self._sync_to_organizations.value
+        pass
 
     @property
     def type(self) -> str:
-        self._completeIfNotSet(self._type)
-        return self._type.value
+        pass
 
     @property
     def updated_at(self) -> datetime:
-        self._completeIfNotSet(self._updated_at)
-        return self._updated_at.value
+        pass
 
     @property
     def url(self) -> str:
-        self._completeIfNotSet(self._url)
-        return self._url.value
+        pass
 
     @deprecated("Use add_membership instead")
     def add_to_members(self, member: NamedUser) -> None:
@@ -287,64 +234,32 @@ class Team(CompletableGithubObject):
 
         :calls: `PUT /teams/{team_id}/members/{username} <https://docs.github.com/en/rest/reference/teams>`_
         """
-        assert isinstance(member, github.NamedUser.NamedUser), member
-        headers, data = self._requester.requestJsonAndCheck("PUT", f"{self.url}/members/{member._identity}")
+        pass
 
     def add_membership(self, member: NamedUser, role: Opt[str] = NotSet) -> None:
         """
         :calls: `PUT /teams/{team_id}/memberships/{username} <https://docs.github.com/en/rest/reference/teams>`_
         """
-        assert isinstance(member, github.NamedUser.NamedUser), member
-        assert role is NotSet or isinstance(role, str), role
-        if role is not NotSet:
-            assert role in ["member", "maintainer"]
-            put_parameters = {
-                "role": role,
-            }
-        else:
-            put_parameters = {
-                "role": "member",
-            }
-        headers, data = self._requester.requestJsonAndCheck(
-            "PUT", f"{self.url}/memberships/{member._identity}", input=put_parameters
-        )
+        pass
 
     def get_team_membership(self, member: str | NamedUser) -> Membership:
         """
         :calls: `GET /orgs/{org}/teams/{team_slug}/memberships/{username} <https://docs.github.com/en/rest/reference/teams#get-team-membership-for-a-user>`_
         """
-        assert isinstance(member, str) or isinstance(member, github.NamedUser.NamedUser), member
-        if isinstance(member, github.NamedUser.NamedUser):
-            member = member._identity
-        else:
-            member = urllib.parse.quote(member, safe="")
-        headers, data = self._requester.requestJsonAndCheck("GET", f"{self.url}/memberships/{member}")
-        return github.Membership.Membership(self._requester, headers, data, completed=True)
+        pass
 
     def add_to_repos(self, repo: str | Repository) -> None:
         """
         :calls: `PUT /teams/{team_id}/repos/{owner}/{repo} <https://docs.github.com/en/rest/reference/teams>`_
         """
-        assert isinstance(repo, (str, github.Repository.Repository)), repo
-        headers, data = self._requester.requestJsonAndCheck(
-            "PUT", f"{self.url}/repos/{github.Repository.Repository.as_url_param(repo)}"
-        )
+        pass
 
     @method_returns(schema_property="permissions")
     def get_repo_permission(self, repo: str | Repository) -> Permissions | None:
         """
         :calls: `GET /teams/{team_id}/repos/{owner}/{repo} <https://docs.github.com/en/rest/reference/teams>`_
         """
-        assert isinstance(repo, (str, github.Repository.Repository)), repo
-        try:
-            headers, data = self._requester.requestJsonAndCheck(
-                "GET",
-                f"{self.url}/repos/{github.Repository.Repository.as_url_param(repo)}",
-                headers={"Accept": Consts.teamRepositoryPermissions},
-            )
-            return github.Permissions.Permissions(self._requester, headers, data["permissions"])
-        except UnknownObjectException:
-            return None
+        pass
 
     @deprecated(
         """
@@ -358,35 +273,19 @@ class Team(CompletableGithubObject):
         :param permission: string
         :rtype: None
         """
-        assert isinstance(repo, (str, github.Repository.Repository)), repo
-        put_parameters = {
-            "permission": permission,
-        }
-        headers, data = self._requester.requestJsonAndCheck(
-            "PUT", f"{self.url}/repos/{github.Repository.Repository.as_url_param(repo)}", input=put_parameters
-        )
+        pass
 
     def update_team_repository(self, repo: str | Repository, permission: str) -> bool:
         """
         :calls: `PUT /orgs/{org}/teams/{team_slug}/repos/{owner}/{repo} <https://docs.github.com/en/rest/reference/teams#check-team-permissions-for-a-repository>`_
         """
-        assert isinstance(repo, (str, github.Repository.Repository)), repo
-        assert isinstance(permission, str), permission
-        put_parameters = {
-            "permission": permission,
-        }
-        status, _, _ = self._requester.requestJson(
-            "PUT",
-            f"{self.organization.url}/teams/{self.slug}/repos/{github.Repository.Repository.as_url_param(repo)}",
-            input=put_parameters,
-        )
-        return status == 204
+        pass
 
     def delete(self) -> None:
         """
         :calls: `DELETE /teams/{team_id} <https://docs.github.com/en/rest/reference/teams#delete-a-team>`_
         """
-        headers, data = self._requester.requestJsonAndCheck("DELETE", self.url)
+        pass
 
     def edit(
         self,
@@ -400,110 +299,55 @@ class Team(CompletableGithubObject):
         """
         :calls: `PATCH /teams/{team_id} <https://docs.github.com/en/rest/reference/teams#update-a-team>`_
         """
-        assert isinstance(name, str), name
-        assert description is NotSet or isinstance(description, str), description
-        assert permission is NotSet or isinstance(permission, str), permission
-        assert privacy is NotSet or isinstance(privacy, str), privacy
-        assert parent_team_id is NotSet or isinstance(parent_team_id, (int, type(None))), parent_team_id
-        assert notification_setting in ["notifications_enabled", "notifications_disabled", NotSet], notification_setting
-        post_parameters = NotSet.remove_unset_items(
-            {
-                "name": name,
-                "description": description,
-                "permission": permission,
-                "privacy": privacy,
-                "parent_team_id": parent_team_id,
-                "notification_setting": notification_setting,
-            }
-        )
-
-        headers, data = self._requester.requestJsonAndCheck("PATCH", self.url, input=post_parameters)
-        self._useAttributes(data)
-        self._set_complete()
+        pass
 
     def get_teams(self) -> PaginatedList[Team]:
         """
         :calls: `GET /teams/{team_id}/teams <https://docs.github.com/en/rest/reference/teams#list-teams>`_
         """
-        return github.PaginatedList.PaginatedList(
-            github.Team.Team,
-            self._requester,
-            f"{self.url}/teams",
-            None,
-        )
+        pass
 
     def get_discussions(self) -> PaginatedList[TeamDiscussion]:
         """
         :calls: `GET /teams/{team_id}/discussions <https://docs.github.com/en/rest/reference/teams#list-discussions>`_
         """
-        return github.PaginatedList.PaginatedList(
-            github.TeamDiscussion.TeamDiscussion,
-            self._requester,
-            f"{self.url}/discussions",
-            None,
-            headers={"Accept": Consts.mediaTypeTeamDiscussionsPreview},
-        )
+        pass
 
     def get_members(self, role: Opt[str] = NotSet) -> PaginatedList[NamedUser]:
         """
         :calls: `GET /teams/{team_id}/members <https://docs.github.com/en/rest/reference/teams#list-team-members>`_
         """
-        assert role is NotSet or isinstance(role, str), role
-        url_parameters: dict[str, Any] = {}
-        if role is not NotSet:
-            assert role in ["member", "maintainer", "all"]
-            url_parameters["role"] = role
-        return github.PaginatedList.PaginatedList(
-            github.NamedUser.NamedUser,
-            self._requester,
-            f"{self.url}/members",
-            url_parameters,
-        )
+        pass
 
     def get_repos(self) -> PaginatedList[Repository]:
         """
         :calls: `GET /teams/{team_id}/repos <https://docs.github.com/en/rest/reference/teams>`_
         """
-        return github.PaginatedList.PaginatedList(
-            github.Repository.Repository, self._requester, f"{self.url}/repos", None
-        )
+        pass
 
     def invitations(self) -> PaginatedList[OrganizationInvitation]:
         """
         :calls: `GET /teams/{team_id}/invitations <https://docs.github.com/en/rest/reference/teams#members>`_
         """
-        return github.PaginatedList.PaginatedList(
-            github.NamedUser.OrganizationInvitation,
-            self._requester,
-            f"{self.url}/invitations",
-            None,
-            headers={"Accept": Consts.mediaTypeOrganizationInvitationPreview},
-        )
+        pass
 
     def has_in_members(self, member: NamedUser) -> bool:
         """
         :calls: `GET /teams/{team_id}/members/{username} <https://docs.github.com/en/rest/reference/teams>`_
         """
-        assert isinstance(member, github.NamedUser.NamedUser), member
-        status, headers, data = self._requester.requestJson("GET", f"{self.url}/members/{member._identity}")
-        return status == 204
+        pass
 
     def has_in_repos(self, repo: str | Repository) -> bool:
         """
         :calls: `GET /teams/{team_id}/repos/{owner}/{repo} <https://docs.github.com/en/rest/reference/teams>`_
         """
-        assert isinstance(repo, (str, github.Repository.Repository)), repo
-        status, headers, data = self._requester.requestJson(
-            "GET", f"{self.url}/repos/{github.Repository.Repository.as_url_param(repo)}"
-        )
-        return status == 204
+        pass
 
     def remove_membership(self, member: NamedUser) -> None:
         """
         :calls: `DELETE /teams/{team_id}/memberships/{username} <https://docs.github.com/en/rest/reference/teams#remove-team-membership-for-a-user>`_
         """
-        assert isinstance(member, github.NamedUser.NamedUser), member
-        headers, data = self._requester.requestJsonAndCheck("DELETE", f"{self.url}/memberships/{member._identity}")
+        pass
 
     @deprecated("Use remove_membership instead")
     def remove_from_members(self, member: NamedUser) -> None:
@@ -513,74 +357,13 @@ class Team(CompletableGithubObject):
 
         :calls: `DELETE /teams/{team_id}/members/{username} <https://docs.github.com/en/rest/reference/teams>`_
         """
-        assert isinstance(member, github.NamedUser.NamedUser), member
-        headers, data = self._requester.requestJsonAndCheck("DELETE", f"{self.url}/members/{member._identity}")
+        pass
 
     def remove_from_repos(self, repo: str | Repository) -> None:
         """
         :calls: `DELETE /teams/{team_id}/repos/{owner}/{repo} <https://docs.github.com/en/rest/reference/teams>`_
         """
-        assert isinstance(repo, (str, github.Repository.Repository)), repo
-        headers, data = self._requester.requestJsonAndCheck(
-            "DELETE", f"{self.url}/repos/{github.Repository.Repository.as_url_param(repo)}"
-        )
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "created_at" in attributes:  # pragma no branch
-            self._created_at = self._makeDatetimeAttribute(attributes["created_at"])
-        if "description" in attributes:  # pragma no branch
-            self._description = self._makeStringAttribute(attributes["description"])
-        if "enterprise_id" in attributes:  # pragma no branch
-            self._enterprise_id = self._makeIntAttribute(attributes["enterprise_id"])
-        if "group_id" in attributes:  # pragma no branch
-            self._group_id = self._makeIntAttribute(attributes["group_id"])
-        if "group_name" in attributes:  # pragma no branch
-            self._group_name = self._makeStringAttribute(attributes["group_name"])
-        if "html_url" in attributes:
-            self._html_url = self._makeStringAttribute(attributes["html_url"])
-        if "id" in attributes:  # pragma no branch
-            self._id = self._makeIntAttribute(attributes["id"])
-        elif "url" in attributes and attributes["url"]:
-            id = attributes["url"].split("/")[-1]
-            if id.isnumeric():
-                self._id = self._makeIntAttribute(int(id))
-        if "ldap_dn" in attributes:  # pragma no branch
-            self._ldap_dn = self._makeStringAttribute(attributes["ldap_dn"])
-        if "members_count" in attributes:  # pragma no branch
-            self._members_count = self._makeIntAttribute(attributes["members_count"])
-        if "members_url" in attributes:  # pragma no branch
-            self._members_url = self._makeStringAttribute(attributes["members_url"])
-        if "name" in attributes:  # pragma no branch
-            self._name = self._makeStringAttribute(attributes["name"])
-        if "node_id" in attributes:  # pragma no branch
-            self._node_id = self._makeStringAttribute(attributes["node_id"])
-        if "notification_setting" in attributes:  # pragma no branch
-            self._notification_setting = self._makeStringAttribute(attributes["notification_setting"])
-        if "organization" in attributes:  # pragma no branch
-            self._organization = self._makeClassAttribute(github.Organization.Organization, attributes["organization"])
-        if "organization_id" in attributes:  # pragma no branch
-            self._organization_id = self._makeIntAttribute(attributes["organization_id"])
-        if "organization_selection_type" in attributes:  # pragma no branch
-            self._organization_selection_type = self._makeStringAttribute(attributes["organization_selection_type"])
-        if "parent" in attributes:  # pragma no branch
-            self._parent = self._makeClassAttribute(github.Team.Team, attributes["parent"])
-        if "permission" in attributes:  # pragma no branch
-            self._permission = self._makeStringAttribute(attributes["permission"])
-        if "permissions" in attributes:  # pragma no branch
-            self._permissions = self._makeClassAttribute(github.Permissions.Permissions, attributes["permissions"])
-        if "privacy" in attributes:  # pragma no branch
-            self._privacy = self._makeStringAttribute(attributes["privacy"])
-        if "repos_count" in attributes:  # pragma no branch
-            self._repos_count = self._makeIntAttribute(attributes["repos_count"])
-        if "repositories_url" in attributes:  # pragma no branch
-            self._repositories_url = self._makeStringAttribute(attributes["repositories_url"])
-        if "slug" in attributes:  # pragma no branch
-            self._slug = self._makeStringAttribute(attributes["slug"])
-        if "sync_to_organizations" in attributes:  # pragma no branch
-            self._sync_to_organizations = self._makeStringAttribute(attributes["sync_to_organizations"])
-        if "type" in attributes:  # pragma no branch
-            self._type = self._makeStringAttribute(attributes["type"])
-        if "updated_at" in attributes:  # pragma no branch
-            self._updated_at = self._makeDatetimeAttribute(attributes["updated_at"])
-        if "url" in attributes:  # pragma no branch
-            self._url = self._makeStringAttribute(attributes["url"])
+        pass

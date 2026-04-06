@@ -187,9 +187,7 @@ class GithubIntegration:
         :return: new Github instance
 
         """
-        kwargs = self.__requester.kwargs
-        kwargs.update(lazy=lazy)
-        return GithubIntegration(**kwargs)
+        pass
 
     def close(self) -> None:
         """Close connections to the server. Alternatively, use the
@@ -200,7 +198,7 @@ class GithubIntegration:
           with github.GithubIntegration(...) as gi:
             # do something
         """
-        self.__requester.close()
+        pass
 
     def __enter__(self) -> GithubIntegration:
         return self
@@ -212,8 +210,7 @@ class GithubIntegration:
         self, installation_id: int, token_permissions: dict[str, str] | None = None
     ) -> github.Github:
         # The installation has to authenticate as an installation, not an app
-        auth = self.auth.get_installation_auth(installation_id, token_permissions, self.__requester)
-        return github.Github(**self.__requester.withAuth(auth).kwargs)
+        pass
 
     @property
     def requester(self) -> Requester:
@@ -223,27 +220,19 @@ class GithubIntegration:
         For example, to make requests to API endpoints not yet supported by PyGitHub.
 
         """
-        return self.__requester
+        pass
 
     def _get_headers(self) -> dict[str, str]:
         """
         Get headers for the requests.
         """
-        return {
-            "Accept": Consts.mediaTypeIntegrationPreview,
-        }
+        pass
 
     def _get_installed_app(self, url: str) -> Installation:
         """
         Get installation for the given URL.
         """
-        headers, response = self.__requester.requestJsonAndCheck("GET", url, headers=self._get_headers())
-
-        return Installation(
-            requester=self.__requester,
-            headers=headers,
-            attributes=response,
-        )
+        pass
 
     @deprecated(
         "Use github.Github(auth=github.Auth.AppAuth), github.Auth.AppAuth.token or github.Auth.AppAuth.create_jwt(expiration) instead"
@@ -253,7 +242,7 @@ class GithubIntegration:
         Create a signed JWT
         https://docs.github.com/en/developers/apps/building-github-apps/authenticating-with-github-apps#authenticating-as-a-github-app
         """
-        return self.auth.create_jwt(expiration)
+        pass
 
     def get_access_token(
         self, installation_id: int, permissions: dict[str, str] | None = None
@@ -261,25 +250,7 @@ class GithubIntegration:
         """
         :calls: `POST /app/installations/{installation_id}/access_tokens <https://docs.github.com/en/rest/apps/apps#create-an-installation-access-token-for-an-app>`
         """
-        if permissions is None:
-            permissions = {}
-
-        if not isinstance(permissions, dict):
-            raise GithubException(status=400, data={"message": "Invalid permissions"}, headers=None)
-
-        body = {"permissions": permissions}
-        headers, response = self.__requester.requestJsonAndCheck(
-            "POST",
-            f"/app/installations/{installation_id}/access_tokens",
-            headers=self._get_headers(),
-            input=body,
-        )
-
-        return InstallationAuthorization(
-            requester=self.__requester,
-            headers=headers,
-            attributes=response,
-        )
+        pass
 
     @deprecated("Use get_repo_installation")
     def get_installation(self, owner: str, repo: str) -> Installation:
@@ -290,55 +261,40 @@ class GithubIntegration:
         installation-for-the-authenticated-app>`
 
         """
-        owner = urllib.parse.quote(owner)
-        repo = urllib.parse.quote(repo)
-        return self._get_installed_app(url=f"/repos/{owner}/{repo}/installation")
+        pass
 
     def get_installations(self) -> PaginatedList[Installation]:
         """
         :calls: GET /app/installations <https://docs.github.com/en/rest/reference/apps#list-installations-for-the-authenticated-app>
         """
-        return PaginatedList(
-            contentClass=Installation,
-            requester=self.__requester,
-            firstUrl="/app/installations",
-            firstParams=None,
-            headers=self._get_headers(),
-            list_item="installations",
-        )
+        pass
 
     def get_org_installation(self, org: str) -> Installation:
         """
         :calls: `GET /orgs/{org}/installation <https://docs.github.com/en/rest/apps/apps#get-an-organization-installation-for-the-authenticated-app>`
         """
-        org = urllib.parse.quote(org, safe="")
-        return self._get_installed_app(url=f"/orgs/{org}/installation")
+        pass
 
     def get_repo_installation(self, owner: str, repo: str) -> Installation:
         """
         :calls: `GET /repos/{owner}/{repo}/installation <https://docs.github.com/en/rest/reference/apps#get-a-repository-installation-for-the-authenticated-app>`
         """
-        owner = urllib.parse.quote(owner)
-        repo = urllib.parse.quote(repo)
-        return self._get_installed_app(url=f"/repos/{owner}/{repo}/installation")
+        pass
 
     def get_user_installation(self, username: str) -> Installation:
         """
         :calls: `GET /users/{username}/installation <https://docs.github.com/en/rest/apps/apps#get-a-user-installation-for-the-authenticated-app>`
         """
-        username = urllib.parse.quote(username)
-        return self._get_installed_app(url=f"/users/{username}/installation")
+        pass
 
     def get_app_installation(self, installation_id: int) -> Installation:
         """
         :calls: `GET /app/installations/{installation_id} <https://docs.github.com/en/rest/apps/apps#get-an-installation-for-the-authenticated-app>`
         """
-        return self._get_installed_app(url=f"/app/installations/{installation_id}")
+        pass
 
     def get_app(self) -> GithubApp:
         """
         :calls: `GET /app <https://docs.github.com/en/rest/reference/apps#get-the-authenticated-app>`_
         """
-
-        headers, data = self.__requester.requestJsonAndCheck("GET", "/app", headers=self._get_headers())
-        return GithubApp(requester=self.__requester, headers=headers, attributes=data, completed=True)
+        pass

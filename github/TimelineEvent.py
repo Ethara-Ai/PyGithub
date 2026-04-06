@@ -67,92 +67,55 @@ class TimelineEvent(NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._actor: Attribute[github.NamedUser.NamedUser] = NotSet
-        self._commit_id: Attribute[str] = NotSet
-        self._commit_url: Attribute[str] = NotSet
-        self._created_at: Attribute[datetime] = NotSet
-        self._event: Attribute[str] = NotSet
-        self._id: Attribute[int] = NotSet
-        self._node_id: Attribute[str] = NotSet
-        self._source: Attribute[github.TimelineEventSource.TimelineEventSource] = NotSet
-        self._url: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"id": self._id.value})
 
     @property
     def actor(self) -> github.NamedUser.NamedUser:
-        return self._actor.value
+        pass
 
     @property
     def author_association(self) -> str | None:
-        if self.event == "commented" and self._author_association is not NotSet:
-            return self._author_association.value
-        return None
+        pass
 
     @property
     def body(self) -> str | None:
-        if self.event == "commented" and self._body is not NotSet:
-            return self._body.value
-        return None
+        pass
 
     @property
     def commit_id(self) -> str:
-        return self._commit_id.value
+        pass
 
     @property
     def commit_url(self) -> str:
-        return self._commit_url.value
+        pass
 
     @property
     def created_at(self) -> datetime:
-        return self._created_at.value
+        pass
 
     @property
     def event(self) -> str:
-        return self._event.value
+        pass
 
     @property
     def id(self) -> int:
-        return self._id.value
+        pass
 
     @property
     def node_id(self) -> str:
-        return self._node_id.value
+        pass
 
     @property
     def source(self) -> github.TimelineEventSource.TimelineEventSource | None:
         # only available on `cross-referenced` events.
-        if self.event == "cross-referenced" and self._source is not NotSet:
-            return self._source.value
-        return None
+        pass
 
     @property
     def url(self) -> str:
-        return self._url.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "actor" in attributes:  # pragma no branch
-            self._actor = self._makeClassAttribute(github.NamedUser.NamedUser, attributes["actor"])
-        if "author_association" in attributes:  # pragma no branch
-            self._author_association = self._makeStringAttribute(attributes["author_association"])
-        if "body" in attributes:  # pragma no branch
-            self._body = self._makeStringAttribute(attributes["body"])
-        if "commit_id" in attributes:  # pragma no branch
-            self._commit_id = self._makeStringAttribute(attributes["commit_id"])
-        if "commit_url" in attributes:  # pragma no branch
-            self._commit_url = self._makeStringAttribute(attributes["commit_url"])
-        if "created_at" in attributes:  # pragma no branch
-            self._created_at = self._makeDatetimeAttribute(attributes["created_at"])
-        if "event" in attributes:  # pragma no branch
-            self._event = self._makeStringAttribute(attributes["event"])
-        if "id" in attributes:  # pragma no branch
-            self._id = self._makeIntAttribute(attributes["id"])
-        if "node_id" in attributes:  # pragma no branch
-            self._node_id = self._makeStringAttribute(attributes["node_id"])
-        if "source" in attributes:  # pragma no branch
-            self._source = self._makeClassAttribute(
-                github.TimelineEventSource.TimelineEventSource, attributes["source"]
-            )
-        if "url" in attributes:  # pragma no branch
-            self._url = self._makeStringAttribute(attributes["url"])
+        pass

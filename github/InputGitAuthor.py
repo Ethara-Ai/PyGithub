@@ -61,10 +61,4 @@ class InputGitAuthor:
 
     @property
     def _identity(self) -> dict[str, str]:
-        identity: dict[str, Any] = {
-            "name": self.__name,
-            "email": self.__email,
-        }
-        if is_defined(self.__date):
-            identity["date"] = self.__date
-        return identity
+        pass

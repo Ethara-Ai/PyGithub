@@ -56,19 +56,15 @@ class CWE(CompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._cwe_id: Attribute[str] = NotSet
-        self._name: Attribute[str] = NotSet
+        pass
 
     @property
     def cwe_id(self) -> str:
-        return self._cwe_id.value
+        pass
 
     @property
     def name(self) -> str:
-        return self._name.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "cwe_id" in attributes:  # pragma no branch
-            self._cwe_id = self._makeStringAttribute(attributes["cwe_id"])
-        if "name" in attributes:  # pragma no branch
-            self._name = self._makeStringAttribute(attributes["name"])
+        pass

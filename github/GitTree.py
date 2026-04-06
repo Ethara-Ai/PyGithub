@@ -67,44 +67,30 @@ class GitTree(CompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._sha: Attribute[str] = NotSet
-        self._tree: Attribute[list[GitTreeElement]] = NotSet
-        self._truncated: Attribute[bool] = NotSet
-        self._url: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"sha": self._sha.value})
 
     @property
     def _identity(self) -> str:
-        return self.sha
+        pass
 
     @property
     def sha(self) -> str:
-        self._completeIfNotSet(self._sha)
-        return self._sha.value
+        pass
 
     @property
     def tree(self) -> list[GitTreeElement]:
-        self._completeIfNotSet(self._tree)
-        return self._tree.value
+        pass
 
     @property
     def truncated(self) -> bool:
-        self._completeIfNotSet(self._truncated)
-        return self._truncated.value
+        pass
 
     @property
     def url(self) -> str:
-        self._completeIfNotSet(self._url)
-        return self._url.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "sha" in attributes:  # pragma no branch
-            self._sha = self._makeStringAttribute(attributes["sha"])
-        if "tree" in attributes:  # pragma no branch
-            self._tree = self._makeListOfClassesAttribute(github.GitTreeElement.GitTreeElement, attributes["tree"])
-        if "truncated" in attributes:  # pragma no branch
-            self._truncated = self._makeBoolAttribute(attributes["truncated"])
-        if "url" in attributes:  # pragma no branch
-            self._url = self._makeStringAttribute(attributes["url"])
+        pass

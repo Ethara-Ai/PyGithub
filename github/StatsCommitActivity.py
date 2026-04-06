@@ -60,26 +60,19 @@ class StatsCommitActivity(github.GithubObject.NonCompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._days: Attribute[int] = github.GithubObject.NotSet
-        self._total: Attribute[int] = github.GithubObject.NotSet
-        self._week: Attribute[datetime] = github.GithubObject.NotSet
+        pass
 
     @property
     def days(self) -> int:
-        return self._days.value
+        pass
 
     @property
     def total(self) -> int:
-        return self._total.value
+        pass
 
     @property
     def week(self) -> datetime:
-        return self._week.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "days" in attributes:  # pragma no branch
-            self._days = self._makeListOfIntsAttribute(attributes["days"])
-        if "total" in attributes:  # pragma no branch
-            self._total = self._makeIntAttribute(attributes["total"])
-        if "week" in attributes:  # pragma no branch
-            self._week = self._makeTimestampAttribute(attributes["week"])
+        pass

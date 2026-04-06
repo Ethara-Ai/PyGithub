@@ -57,56 +57,34 @@ class WorkflowStep(CompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._completed_at: Attribute[datetime] = NotSet
-        self._conclusion: Attribute[str] = NotSet
-        self._name: Attribute[str] = NotSet
-        self._number: Attribute[int] = NotSet
-        self._started_at: Attribute[datetime] = NotSet
-        self._status: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"number": self._number.value, "name": self._name.value})
 
     @property
     def completed_at(self) -> datetime:
-        self._completeIfNotSet(self._completed_at)
-        return self._completed_at.value
+        pass
 
     @property
     def conclusion(self) -> str:
-        self._completeIfNotSet(self._conclusion)
-        return self._conclusion.value
+        pass
 
     @property
     def name(self) -> str:
-        self._completeIfNotSet(self._name)
-        return self._name.value
+        pass
 
     @property
     def number(self) -> int:
-        self._completeIfNotSet(self._number)
-        return self._number.value
+        pass
 
     @property
     def started_at(self) -> datetime:
-        self._completeIfNotSet(self._started_at)
-        return self._started_at.value
+        pass
 
     @property
     def status(self) -> str:
-        self._completeIfNotSet(self._status)
-        return self._status.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "completed_at" in attributes:  # pragma no branch
-            self._completed_at = self._makeDatetimeAttribute(attributes["completed_at"])
-        if "conclusion" in attributes:  # pragma no branch
-            self._conclusion = self._makeStringAttribute(attributes["conclusion"])
-        if "name" in attributes:  # pragma no branch
-            self._name = self._makeStringAttribute(attributes["name"])
-        if "number" in attributes:  # pragma no branch
-            self._number = self._makeIntAttribute(attributes["number"])
-        if "started_at" in attributes:  # pragma no branch
-            self._started_at = self._makeDatetimeAttribute(attributes["started_at"])
-        if "status" in attributes:  # pragma no branch
-            self._status = self._makeStringAttribute(attributes["status"])
+        pass

@@ -71,130 +71,70 @@ class DeploymentStatus(CompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._created_at: Attribute[datetime] = NotSet
-        self._creator: Attribute[NamedUser] = NotSet
-        self._deployment_url: Attribute[str] = NotSet
-        self._description: Attribute[str] = NotSet
-        self._environment: Attribute[str] = NotSet
-        self._environment_url: Attribute[str] = NotSet
-        self._id: Attribute[int] = NotSet
-        self._log_url: Attribute[str] = NotSet
-        self._node_id: Attribute[str] = NotSet
-        self._performed_via_github_app: Attribute[GithubApp] = NotSet
-        self._repository_url: Attribute[str] = NotSet
-        self._state: Attribute[str] = NotSet
-        self._target_url: Attribute[str] = NotSet
-        self._updated_at: Attribute[datetime] = NotSet
-        self._url: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"id": self._id.value, "url": self._url.value})
 
     @property
     def created_at(self) -> datetime:
-        self._completeIfNotSet(self._created_at)
-        return self._created_at.value
+        pass
 
     @property
     def creator(self) -> NamedUser:
-        self._completeIfNotSet(self._creator)
-        return self._creator.value
+        pass
 
     @property
     def deployment_url(self) -> str:
-        self._completeIfNotSet(self._deployment_url)
-        return self._deployment_url.value
+        pass
 
     @property
     def description(self) -> str:
-        self._completeIfNotSet(self._description)
-        return self._description.value
+        pass
 
     @property
     def environment(self) -> str:
-        self._completeIfNotSet(self._environment)
-        return self._environment.value
+        pass
 
     @property
     def environment_url(self) -> str:
-        self._completeIfNotSet(self._environment_url)
-        return self._environment_url.value
+        pass
 
     @property
     def id(self) -> int:
-        self._completeIfNotSet(self._id)
-        return self._id.value
+        pass
 
     @property
     def log_url(self) -> str:
-        self._completeIfNotSet(self._log_url)
-        return self._log_url.value
+        pass
 
     @property
     def node_id(self) -> str:
-        self._completeIfNotSet(self._node_id)
-        return self._node_id.value
+        pass
 
     @property
     def performed_via_github_app(self) -> GithubApp:
-        self._completeIfNotSet(self._performed_via_github_app)
-        return self._performed_via_github_app.value
+        pass
 
     @property
     def repository_url(self) -> str:
-        self._completeIfNotSet(self._repository_url)
-        return self._repository_url.value
+        pass
 
     @property
     def state(self) -> str:
-        self._completeIfNotSet(self._state)
-        return self._state.value
+        pass
 
     @property
     def target_url(self) -> str:
-        self._completeIfNotSet(self._target_url)
-        return self._target_url.value
+        pass
 
     @property
     def updated_at(self) -> datetime:
-        self._completeIfNotSet(self._updated_at)
-        return self._updated_at.value
+        pass
 
     @property
     def url(self) -> str:
-        self._completeIfNotSet(self._url)
-        return self._url.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "created_at" in attributes:  # pragma no branch
-            self._created_at = self._makeDatetimeAttribute(attributes["created_at"])
-        if "creator" in attributes:  # pragma no branch
-            self._creator = self._makeClassAttribute(github.NamedUser.NamedUser, attributes["creator"])
-        if "deployment_url" in attributes:  # pragma no branch
-            self._deployment_url = self._makeStringAttribute(attributes["deployment_url"])
-        if "description" in attributes:  # pragma no branch
-            self._description = self._makeStringAttribute(attributes["description"])
-        if "environment" in attributes:  # pragma no branch
-            self._environment = self._makeStringAttribute(attributes["environment"])
-        if "environment_url" in attributes:  # pragma no branch
-            self._environment_url = self._makeStringAttribute(attributes["environment_url"])
-        if "id" in attributes:  # pragma no branch
-            self._id = self._makeIntAttribute(attributes["id"])
-        if "log_url" in attributes:  # pragma no branch
-            self._log_url = self._makeStringAttribute(attributes["log_url"])
-        if "node_id" in attributes:  # pragma no branch
-            self._node_id = self._makeStringAttribute(attributes["node_id"])
-        if "performed_via_github_app" in attributes:  # pragma no branch
-            self._performed_via_github_app = self._makeClassAttribute(
-                github.GithubApp.GithubApp, attributes["performed_via_github_app"]
-            )
-        if "repository_url" in attributes:  # pragma no branch
-            self._repository_url = self._makeStringAttribute(attributes["repository_url"])
-        if "state" in attributes:  # pragma no branch
-            self._state = self._makeStringAttribute(attributes["state"])
-        if "target_url" in attributes:  # pragma no branch
-            self._target_url = self._makeStringAttribute(attributes["target_url"])
-        if "updated_at" in attributes:  # pragma no branch
-            self._updated_at = self._makeDatetimeAttribute(attributes["updated_at"])
-        if "url" in attributes:  # pragma no branch
-            self._url = self._makeStringAttribute(attributes["url"])
+        pass

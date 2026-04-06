@@ -59,64 +59,38 @@ class GitBlob(CompletableGithubObject):
     """
 
     def _initAttributes(self) -> None:
-        self._content: Attribute[str] = NotSet
-        self._encoding: Attribute[str] = NotSet
-        self._highlighted_content: Attribute[str] = NotSet
-        self._node_id: Attribute[str] = NotSet
-        self._sha: Attribute[str] = NotSet
-        self._size: Attribute[int] = NotSet
-        self._url: Attribute[str] = NotSet
+        pass
 
     def __repr__(self) -> str:
         return self.get__repr__({"sha": self._sha.value})
 
     @property
     def content(self) -> str:
-        self._completeIfNotSet(self._content)
-        return self._content.value
+        pass
 
     @property
     def encoding(self) -> str:
-        self._completeIfNotSet(self._encoding)
-        return self._encoding.value
+        pass
 
     @property
     def highlighted_content(self) -> str:
-        self._completeIfNotSet(self._highlighted_content)
-        return self._highlighted_content.value
+        pass
 
     @property
     def node_id(self) -> str:
-        self._completeIfNotSet(self._node_id)
-        return self._node_id.value
+        pass
 
     @property
     def sha(self) -> str:
-        self._completeIfNotSet(self._sha)
-        return self._sha.value
+        pass
 
     @property
     def size(self) -> int:
-        self._completeIfNotSet(self._size)
-        return self._size.value
+        pass
 
     @property
     def url(self) -> str:
-        self._completeIfNotSet(self._url)
-        return self._url.value
+        pass
 
     def _useAttributes(self, attributes: dict[str, Any]) -> None:
-        if "content" in attributes:  # pragma no branch
-            self._content = self._makeStringAttribute(attributes["content"])
-        if "encoding" in attributes:  # pragma no branch
-            self._encoding = self._makeStringAttribute(attributes["encoding"])
-        if "highlighted_content" in attributes:  # pragma no branch
-            self._highlighted_content = self._makeStringAttribute(attributes["highlighted_content"])
-        if "node_id" in attributes:  # pragma no branch
-            self._node_id = self._makeStringAttribute(attributes["node_id"])
-        if "sha" in attributes:  # pragma no branch
-            self._sha = self._makeStringAttribute(attributes["sha"])
-        if "size" in attributes:  # pragma no branch
-            self._size = self._makeIntAttribute(attributes["size"])
-        if "url" in attributes:  # pragma no branch
-            self._url = self._makeStringAttribute(attributes["url"])
+        pass
